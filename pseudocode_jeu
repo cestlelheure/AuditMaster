@@ -1,0 +1,92 @@
+tab tabpole% : [20,10.0,1]
+tab nb_? = [0,0,0]
+
+scoreGlobal = min(tabpole%)
+
+int player.competence = 0
+
+tab[0] = 20  // %tage du departement Pédagogie 
+tab[1] = 10.0 // %tage du departement Culture
+
+
+genere_% :
+    for (i=0; i<tab.length; i++) {
+        tab[i] = random(0,100)
+    }
+
+click_Culture : 
+    if (tab[0] < 80 && 
+        nb_?[0] < min(formule de math pr dire que toute les 20% on a un "?" de + (=> (100-tab[O])/20])) &&
+        audit == SUCCES) 
+    {
+        nb_?[0] ++
+    }
+
+click_Pédagogie : 
+    if (tab[1] < 80 && 
+        nb_?[1] < min(formule de math pr dire que toute les 20% on a un "?" de + (=> (100-tab[O])/20])) &&
+        audit == SUCCES) 
+    {
+        nb_?[1] ++
+    }
+    
+    
+
+
+audit(id_pole) :
+    if (player.competence >= required_competence_for_audit(id_pole)) {
+        audit = SUCCES
+        player.competence ++
+    } else {
+        audit = ECHEC
+        player.competence -= give_malus(id_pole) 
+    }
+    
+    
+    
+required_competence_for_audit(id_pole) :
+    if(tab[id_pole] >=80) {
+        return 0
+    }
+     if (tab[id_pole] >= 60 ) {
+        return 1
+    }
+     if (tab[id_pole] >= 40) {
+        return 2
+    }
+     if (tab[id_pole] >= 20) {
+        return 3
+    }
+     if (tab[id_pole] >= 5) {
+        return 4
+    }
+     if (tab[id_pole] >= 0) {
+        return 5
+    }
+    
+give_malus(id_pole) :
+    if(tab[id_pole] >=80) {
+        return 0
+    }
+     if (tab[id_pole] >= 60 ) {
+        return 0
+    }
+     if (tab[id_pole] >= 40) {
+        return 1
+    }
+     if (tab[id_pole] >= 20) {
+        return 1
+    }
+     if (tab[id_pole] >= 5) {
+        return 2
+    }
+     if (tab[id_pole] >= 0) {
+        return 2
+    }
+    
+/* partie dylan */
+
+zpkpz
+zegzkegpzk
+egpkzepgkzepgk
+/* Fin partie dylan */
