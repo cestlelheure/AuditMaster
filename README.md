@@ -15,7 +15,7 @@
 
 ## Procédures d'installation et d'exécution
 
-# Cahier des charges - Simulateur d'Audit (Version 2)
+## Cahier des charges - Simulateur d'Audit (Version 2)
 
 > Ce cahier des charges n'est pas rigide.  
 > Laissez parler votre créativité et ajustez/ajoutez des éléments si vous le souhaitez.
