@@ -1,0 +1,58 @@
+[gd_scene load_steps=4 format=3 uid="uid://pbo7lot1sq3p"]
+
+[ext_resource type="Script" uid="uid://bagshw3rad6yl" path="res://Scenes/choix_personnage.gd" id="1_ipq3e"]
+
+[sub_resource type="Gradient" id="Gradient_rf7tn"]
+offsets = PackedFloat32Array(0, 0.1845238, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_m6g7s"]
+gradient = SubResource("Gradient_rf7tn")
+
+[node name="ChoixPersonnage" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ipq3e")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_m6g7s")
+
+[node name="ContenantDescriptionPersos" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 64.0
+offset_right = 1051.0
+offset_bottom = 392.0
+
+[node name="ContenantFichesPersos" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -475.0
+offset_top = 45.0
+offset_right = 475.0
+offset_bottom = 405.0
+grow_horizontal = 2
+
+[node name="Resistant" type="VBoxContainer" parent="ContenantFichesPersos"]
+layout_mode = 2
+
+[node name="Expert" type="VBoxContainer" parent="ContenantFichesPersos"]
+layout_mode = 2
+
+[node name="Fiable" type="VBoxContainer" parent="ContenantFichesPersos"]
+layout_mode = 2
+
+[node name="AnalysteGenie" type="VBoxContainer" parent="ContenantFichesPersos"]
+layout_mode = 2
