@@ -27,12 +27,40 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture1D_m6g7s")
 
+[node name="Fiable" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 898.0
+offset_top = 45.0
+offset_right = 1051.0
+offset_bottom = 100.0
+
+[node name="AnalysteGenie" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 898.0
+offset_top = 45.0
+offset_right = 1051.0
+offset_bottom = 45.0
+
+[node name="Expert" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 502.0
+offset_right = 310.0
+offset_bottom = 502.0
+
+[node name="Resistant" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 898.0
+offset_top = 45.0
+offset_right = 1051.0
+offset_bottom = 45.0
+
 [node name="ContenantDescriptionPersos" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 101.0
-offset_top = 64.0
+offset_top = 45.0
 offset_right = 1051.0
-offset_bottom = 392.0
+offset_bottom = 193.0
 
 [node name="ContenantFichesPersos" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -44,15 +72,3 @@ offset_top = 45.0
 offset_right = 475.0
 offset_bottom = 405.0
 grow_horizontal = 2
-
-[node name="Resistant" type="VBoxContainer" parent="ContenantFichesPersos"]
-layout_mode = 2
-
-[node name="Expert" type="VBoxContainer" parent="ContenantFichesPersos"]
-layout_mode = 2
-
-[node name="Fiable" type="VBoxContainer" parent="ContenantFichesPersos"]
-layout_mode = 2
-
-[node name="AnalysteGenie" type="VBoxContainer" parent="ContenantFichesPersos"]
-layout_mode = 2
