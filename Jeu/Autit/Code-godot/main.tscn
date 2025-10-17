@@ -1,4 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bxsdj3ha3bnh2"]
+[gd_scene load_steps=4 format=3 uid="uid://bxsdj3ha3bnh2"]
+
+[ext_resource type="Script" uid="uid://2osg0xxuatf" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b0gypm0uchsb8" path="res://qcm_popup.tscn" id="2_0xm2m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dm0k"]
 border_color = Color(0.08468992, 0.08468994, 0.08468986, 1)
@@ -9,6 +12,7 @@ corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 
 [node name="Main" type="Node2D"]
+script = ExtResource("1_ig7tw")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = 1.0
@@ -17,7 +21,7 @@ offset_right = 1149.0
 offset_bottom = 647.0
 color = Color(0.253546, 0.0002390173, 0.76294464, 1)
 
-[node name="Button2" type="Button" parent="."]
+[node name="Button1" type="Button" parent="."]
 offset_left = 220.0
 offset_top = 123.0
 offset_right = 300.19064
@@ -26,25 +30,25 @@ scale = Vector2(1.0350333, 1.7019367)
 theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
 text = "1"
 
-[node name="Button3" type="Button" parent="."]
+[node name="Button2" type="Button" parent="."]
 offset_left = 317.0
 offset_top = 431.0
 offset_right = 397.19067
 offset_bottom = 497.39496
 scale = Vector2(1.0350333, 1.7019367)
 theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
-text = "6"
+text = "2"
 
-[node name="Button4" type="Button" parent="."]
+[node name="Button3" type="Button" parent="."]
 offset_left = 718.0
 offset_top = 404.0
 offset_right = 798.1907
 offset_bottom = 470.39496
 scale = Vector2(1.0350333, 1.7019367)
 theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
-text = "5"
+text = "3"
 
-[node name="Button5" type="Button" parent="."]
+[node name="Button4" type="Button" parent="."]
 offset_left = 503.0
 offset_top = 256.0
 offset_right = 583.1907
@@ -53,23 +57,23 @@ scale = Vector2(1.0350333, 1.7019367)
 theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
 text = "4"
 
-[node name="Button6" type="Button" parent="."]
+[node name="Button5" type="Button" parent="."]
 offset_left = 865.0
 offset_top = 208.0
 offset_right = 945.1907
 offset_bottom = 274.39496
 scale = Vector2(1.0350333, 1.7019367)
 theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
-text = "3"
+text = "5"
 
-[node name="Button7" type="Button" parent="."]
+[node name="Button6" type="Button" parent="."]
 offset_left = 594.0
 offset_top = 55.0
 offset_right = 674.1907
 offset_bottom = 121.39496
 scale = Vector2(1.0350333, 1.7019367)
 theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
-text = "2"
+text = "6"
 
 [node name="Line2D2" type="Line2D" parent="."]
 position = Vector2(418, 200)
@@ -113,3 +117,11 @@ points = PackedVector2Array(2, -7, 294, -49)
 width = 3.0
 default_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
 texture_mode = 2
+
+[node name="QCM_Popup" parent="." instance=ExtResource("2_0xm2m")]
+offset_left = 392.0
+offset_top = 161.0
+offset_right = 792.0
+offset_bottom = 461.0
+
+[connection signal="button_down" from="Button1" to="." method="_on_button_1_button_down"]
