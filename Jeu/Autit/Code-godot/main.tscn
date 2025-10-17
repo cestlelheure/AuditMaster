@@ -1,0 +1,115 @@
+[gd_scene load_steps=2 format=3 uid="uid://bxsdj3ha3bnh2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dm0k"]
+border_color = Color(0.08468992, 0.08468994, 0.08468986, 1)
+border_blend = true
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="Main" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1149.0
+offset_bottom = 647.0
+color = Color(0.253546, 0.0002390173, 0.76294464, 1)
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 220.0
+offset_top = 123.0
+offset_right = 300.19064
+offset_bottom = 189.39496
+scale = Vector2(1.0350333, 1.7019367)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
+text = "1"
+
+[node name="Button3" type="Button" parent="."]
+offset_left = 317.0
+offset_top = 431.0
+offset_right = 397.19067
+offset_bottom = 497.39496
+scale = Vector2(1.0350333, 1.7019367)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
+text = "6"
+
+[node name="Button4" type="Button" parent="."]
+offset_left = 718.0
+offset_top = 404.0
+offset_right = 798.1907
+offset_bottom = 470.39496
+scale = Vector2(1.0350333, 1.7019367)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
+text = "5"
+
+[node name="Button5" type="Button" parent="."]
+offset_left = 503.0
+offset_top = 256.0
+offset_right = 583.1907
+offset_bottom = 322.39496
+scale = Vector2(1.0350333, 1.7019367)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
+text = "4"
+
+[node name="Button6" type="Button" parent="."]
+offset_left = 865.0
+offset_top = 208.0
+offset_right = 945.1907
+offset_bottom = 274.39496
+scale = Vector2(1.0350333, 1.7019367)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
+text = "3"
+
+[node name="Button7" type="Button" parent="."]
+offset_left = 594.0
+offset_top = 55.0
+offset_right = 674.1907
+offset_bottom = 121.39496
+scale = Vector2(1.0350333, 1.7019367)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7dm0k")
+text = "2"
+
+[node name="Line2D2" type="Line2D" parent="."]
+position = Vector2(418, 200)
+points = PackedVector2Array(99, 157, -33, 239)
+width = 3.0
+default_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+texture_mode = 2
+
+[node name="Line2D3" type="Line2D" parent="."]
+position = Vector2(511.98938, 210.5)
+scale = Vector2(0.79787236, 0.6111111)
+points = PackedVector2Array(354.70667, 367.36365, 476.28003, 172.63635)
+width = 3.0
+default_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+texture_mode = 2
+
+[node name="Line2D6" type="Line2D" parent="."]
+position = Vector2(836, 400)
+points = PackedVector2Array(40, -180, -160, -282)
+width = 3.0
+default_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+texture_mode = 2
+
+[node name="Line2D4" type="Line2D" parent="."]
+position = Vector2(418, 200)
+points = PackedVector2Array(197, -35, 142, 62)
+width = 3.0
+default_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+texture_mode = 2
+
+[node name="Line2D5" type="Line2D" parent="."]
+position = Vector2(600, 342)
+points = PackedVector2Array(-14, -28, 267, -66)
+width = 3.0
+default_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+texture_mode = 2
+
+[node name="Line2D" type="Line2D" parent="."]
+position = Vector2(300, 171)
+points = PackedVector2Array(2, -7, 294, -49)
+width = 3.0
+default_color = Color(0.36282945, 0.36282945, 0.36282945, 1)
+texture_mode = 2

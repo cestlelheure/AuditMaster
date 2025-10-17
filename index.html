@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit of Legends - Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Accueil / Préparation -->
+        <section id="screen-start" class="screen active">
+            <div class="card">
+                <h1>Audit of Legends</h1>
+                <p class="subtitle">Un jeu sérieux sur l'audit interne universitaire</p>
+                <div id="subject-select" class="stack">
+                    <label for="subject">Sujet d'audit</label>
+                    <div class="row gap">
+                        <select id="subject"></select>
+                        <button id="randomize-subject" class="secondary">Aléatoire</button>
+                    </div>
+                </div>
+                <div class="stack">
+                    <label for="difficulty">Difficulté</label>
+                    <select id="difficulty">
+                        <option value="easy">Facile</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="hard">Difficile</option>
+                    </select>
+                </div>
+                <button id="start-btn" class="primary">Démarrer l'audit</button>
+                <div class="hint">
+                    Phases: préparation → réalisation → communication du rapport
+                </div>
+            </div>
+        </section>
+
+        <!-- Réalisation / Interactions -->
+        <section id="screen-play" class="screen">
+            <header class="hud">
+                <div class="hud-item">
+                    <span class="hud-label">Sujet</span>
+                    <span id="hud-subject" class="hud-value"></span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Temps</span>
+                    <div class="meter" title="Actions restantes">
+                        <div id="time-meter" class="meter-fill"></div>
+                    </div>
+                    <span id="time-remaining" class="hud-value"></span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">Phase</span>
+                    <span id="hud-phase" class="hud-value">Réalisation</span>
+                </div>
+            </header>
+
+            <main class="layout">
+                <aside class="sidebar">
+                    <h3>Employés</h3>
+                    <ul id="employee-list" class="employee-list"></ul>
+                    <div class="legend">
+                        <span class="dot green"></span><span>Confiant</span>
+                        <span class="dot yellow"></span><span>Neutre</span>
+                        <span class="dot red"></span><span>Méfiant</span>
+                    </div>
+                    <h3>Objectifs</h3>
+                    <ul id="objective-list" class="objective-list"></ul>
+                </aside>
+
+                <section class="dialogue">
+                    <div id="npc-card" class="card npc">
+                        <div class="row space-between center">
+                            <h2 id="npc-name">—</h2>
+                            <div class="trust">
+                                <span>Confiance</span>
+                                <div class="meter small" title="Niveau de confiance">
+                                    <div id="trust-meter" class="meter-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="npc-role" class="muted">—</p>
+                        <div id="npc-behavior" class="badge">—</div>
+                        <div id="dialogue-log" class="log"></div>
+                        <div id="choices" class="choices"></div>
+                    </div>
+                </section>
+
+                <aside class="notes">
+                    <h3>Notes & Indices</h3>
+                    <div id="notes" class="notes-box"></div>
+                    <div class="row gap">
+                        <button id="verify-btn" class="secondary">Vérifier une info</button>
+                        <button id="end-btn" class="ghost">Conclure l'audit</button>
+                    </div>
+                </aside>
+            </main>
+        </section>
+
+        <!-- Communication / Rapport -->
+        <section id="screen-report" class="screen">
+            <div class="card">
+                <h2>Rapport d'audit</h2>
+                <p class="muted" id="report-subject"></p>
+                <div id="report-content" class="report"></div>
+                <div id="evaluation" class="evaluation"></div>
+                <div class="row gap">
+                    <button id="restart-btn" class="primary">Nouvelle partie</button>
+                    <button id="export-btn" class="secondary">Exporter en texte</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <noscript>Ce jeu nécessite JavaScript.</noscript>
+    
+</body>
+</html>
+
+
