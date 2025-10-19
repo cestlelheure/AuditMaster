@@ -15,3 +15,8 @@ run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 <<<<<<<HEADrun/main_scene="res://main.tscn"
+
+[autoload]
+
+ScoreManager="*res://ScoreManager.gd"
+QuestionManager="*res://QuestionManager.gd"

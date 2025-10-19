@@ -1,0 +1,72 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsug4gtf1ovxi"]
+
+[ext_resource type="Script" uid="uid://binl0ftrkhwhe" path="res://aide_popup.gd" id="1_gsecp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gsecp"]
+bg_color = Color(0.73620164, 0.99999994, 0.92088455, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icc4g"]
+bg_color = Color(0.33240694, 0.34122816, 0.39103702, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="AidePopup" type="PanelContainer"]
+custom_minimum_size = Vector2(500, 300)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -385.0
+offset_top = -165.5
+offset_right = 385.0
+offset_bottom = 165.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gsecp")
+script = ExtResource("1_gsecp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="TitreLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Concept du jeu"
+horizontal_alignment = 1
+
+[node name="TexteLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Bienvenue, Auditeur/Auditrice !
+Vous avez été mandaté(e) pour réaliser un audit complet de cette université. Votre mission est d'évaluer la conformité et l'efficacité de plusieurs bâtiments clés du campus.
+
+Comment jouer ?
+
+Cliquez sur un bâtiment sur la carte pour commencer son audit.
+Répondez correctement aux questions à choix multiples (QCM) qui vous seront posées.
+Chaque bonne réponse améliore le score d'audit du campus.
+Votre objectif est d'identifier les points forts et les faiblesses de l'établissement. Bonne chance !"
+autowrap_mode = 3
+
+[node name="FermerButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_icc4g")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_icc4g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_icc4g")
+text = "Fermer"
