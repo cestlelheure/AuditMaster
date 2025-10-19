@@ -48,3 +48,7 @@ func _on_qcm_reponse_choisie(reponse):
 func _on_score_updated(new_score, max_score):
 	progress_bar.max_value = max_score
 	progress_bar.value = new_score
+
+
+func _on_quit_button_pressed():
+	get_tree().change_scene_to_file("res://Scenes/EcranAcceuil.tscn")
