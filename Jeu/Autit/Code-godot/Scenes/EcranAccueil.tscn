@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://bdiy4favdy40o"]
 
-[ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_acceuil.gd" id="1_2mcab"]
+[ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_accueil.gd" id="1_my308"]
 
 [sub_resource type="Gradient" id="Gradient_jwgy0"]
 offsets = PackedFloat32Array(0, 0.4702381, 0.99404764, 1)
@@ -19,7 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_2mcab")
+script = ExtResource("1_my308")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
