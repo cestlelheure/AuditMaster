@@ -18,5 +18,6 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+ScoreManager="*res://ScoreManager.gd"
 QuestionManager="*res://QuestionManager.gd"
 PlayerStats="*res://PlayerStats.gd"
