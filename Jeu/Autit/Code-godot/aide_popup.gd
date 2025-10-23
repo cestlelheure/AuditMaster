@@ -1,13 +1,10 @@
 extends PanelContainer
 
+@onready var fermer_button = $VBoxContainer/FermerButton
+
 func _ready() -> void:
-	# On s'assure qu'il est bien caché au démarrage.
+	fermer_button.pressed.connect(hide)
 	hide()
 
-# Une fonction simple pour montrer la fenêtre
 func afficher() -> void:
 	show()
-
-func _on_fermer_button_button_down() -> void:
-	# Cache la fenêtre et émet un signal si besoin
-	hide()

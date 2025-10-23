@@ -1,4 +1,3 @@
-# echec_popup.gd
 extends PanelContainer
 
 @onready var message_label = $VBoxContainer/MessageLabel

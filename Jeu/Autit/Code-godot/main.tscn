@@ -191,9 +191,9 @@ offset_bottom = 534.0
 [node name="ProgressBar" type="ProgressBar" parent="."]
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 25.0
+offset_left = 42.0
 offset_top = 18.0
-offset_right = 277.0
+offset_right = 294.0
 offset_bottom = 45.0
 grow_horizontal = 2
 

@@ -1,4 +1,3 @@
-# qcm_popup.gd (version simple, sans feedback)
 extends PanelContainer
 
 signal reponse_choisie(reponse_texte)
@@ -42,5 +41,4 @@ func _on_reponse_pressed(bouton_presse):
 func _on_confirm_pressed():
 	if selected_answer != null:
 		emit_signal("reponse_choisie", selected_answer)
-		# On ferme la fenêtre immédiatement
 		hide()
