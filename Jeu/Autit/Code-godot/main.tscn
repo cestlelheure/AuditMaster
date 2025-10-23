@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://c0egpbffi0n86" path="res://Images/bu.png" id="3_lquwl"]
 [ext_resource type="Texture2D" uid="uid://b7772437oajhr" path="res://Images/help.png" id="8_4c57u"]
 [ext_resource type="PackedScene" uid="uid://dsug4gtf1ovxi" path="res://aide_popup.tscn" id="8_kek77"]
-[ext_resource type="PackedScene" uid="uid://bjjtevo0jo88t" path="res://EchecPopup.tscn" id="11_dg77c"]
+[ext_resource type="PackedScene" path="res://EchecPopup.tscn" id="11_dg77c"]
 
 [sub_resource type="Gradient" id="Gradient_4c57u"]
 offsets = PackedFloat32Array(0, 0.18032789, 0.36475408, 0.41803277, 0.4385246, 0.57377046, 0.65163934, 0.77459013, 1)

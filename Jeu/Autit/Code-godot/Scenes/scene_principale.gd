@@ -30,10 +30,8 @@ func _on_btn_retour_options_pressed() -> void:
 func _on_btn_quitter_pressed() -> void:
 	panel_quitter.visible = true
 
-
 func _on_btn_quitter_oui_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
-
 
 func _on_btn_quitter_non_pressed() -> void:
 	_ready()
