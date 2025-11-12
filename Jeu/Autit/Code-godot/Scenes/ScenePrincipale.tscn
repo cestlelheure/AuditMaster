@@ -1,8 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=14 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
-[ext_resource type="Texture2D" uid="uid://crj7v618eby8h" path="res://Assets/pngtree-exit-close-button-for-game-user-interface-icon-png-image_3806346.jpg" id="2_6uppt"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
+[ext_resource type="Script" uid="uid://di3hxry2bcwer" path="res://Scenes/audio_control.gd" id="4_rok6q"]
+[ext_resource type="Script" uid="uid://jbyjkjhxtcbp" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
+[ext_resource type="Texture2D" uid="uid://c0egpbffi0n86" path="res://Images/bu.png" id="6_2pwh4"]
+[ext_resource type="Texture2D" uid="uid://bvn4xeia61nfd" path="res://Images/IconeSon.png" id="6_7s5k2"]
 
 [sub_resource type="Gradient" id="Gradient_23qug"]
 offsets = PackedFloat32Array(1)
@@ -10,6 +13,35 @@ colors = PackedColorArray(0, 0, 0, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_t2pxv"]
 gradient = SubResource("Gradient_23qug")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s5k2"]
+bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2pwh4"]
+bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_acu7q"]
+color = Color(1, 1, 1, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rok6q"]
+color = Color(0.4323965, 0.0023236563, 0.7705071, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r6b3u"]
+bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 
 [node name="ScenePrincipale" type="Control"]
 layout_mode = 3
@@ -46,17 +78,25 @@ text = "HELP"
 [node name="btnOptions" type="Button" parent="TextureRect/MainBtns"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "PARAMETRE"
+text = "OPTIONS"
 
 [node name="btnToMenu" type="Button" parent="TextureRect/MainBtns"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "QUITTER"
-icon = ExtResource("2_6uppt")
 expand_icon = true
+
+[node name="ProgressBar" type="ProgressBar" parent="TextureRect"]
+layout_mode = 1
+offset_left = 28.0
+offset_top = 21.0
+offset_right = 315.0
+offset_bottom = 78.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_acu7q")
+autoplay = true
+bus = &"AmbiantMusic"
 
 [node name="PanelAide" type="Panel" parent="."]
 visible = false
@@ -66,12 +106,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -414.0
-offset_top = -234.0
-offset_right = 414.0
-offset_bottom = 234.0
+offset_left = -234.0
+offset_top = -131.0
+offset_right = 234.0
+offset_bottom = 131.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7s5k2")
 
 [node name="lbl_title_help" type="Label" parent="PanelAide"]
 layout_mode = 1
@@ -109,12 +150,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -414.0
-offset_top = -234.0
-offset_right = 414.0
-offset_bottom = 234.0
+offset_left = -284.0
+offset_top = -171.0
+offset_right = 284.0
+offset_bottom = 171.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2pwh4")
 
 [node name="lbl_title_options" type="Label" parent="PanelOptions"]
 layout_mode = 1
@@ -144,6 +186,61 @@ theme_override_font_sizes/font_size = 32
 text = "Retour"
 expand_icon = true
 
+[node name="AudioControl" type="HSlider" parent="PanelOptions"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -60.0
+offset_right = 173.0
+offset_bottom = -8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_acu7q")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_rok6q")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_rok6q")
+max_value = 1.0
+step = 0.05
+value = 0.5
+script = ExtResource("4_rok6q")
+audio_bus_name = "AmbiantMusic"
+
+[node name="cbtnPetitEcran" type="CheckButton" parent="PanelOptions"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = 14.0
+offset_right = 130.5
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 29
+text = "Petit écran"
+script = ExtResource("5_6f48g")
+
+[node name="IconeSon" type="TextureRect" parent="PanelOptions"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -181.0
+offset_top = -61.0
+offset_right = -92.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_7s5k2")
+expand_mode = 2
+
 [node name="PanelQuitter" type="Panel" parent="."]
 visible = false
 layout_mode = 1
@@ -152,40 +249,41 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -221.0
+offset_left = -222.0
 offset_top = -132.0
-offset_right = 221.0
+offset_right = 222.0
 offset_bottom = 132.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
 
 [node name="lbl_title_quitter" type="Label" parent="PanelQuitter"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 112.0
+offset_bottom = 88.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 50
 text = "Quitter"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label" type="Label" parent="PanelQuitter"]
+[node name="lbl_confirmation" type="Label" parent="PanelQuitter"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -174.0
-offset_top = -28.5
-offset_right = 174.0
-offset_bottom = 28.5
+offset_left = -175.0
+offset_top = -12.0
+offset_right = 175.0
+offset_bottom = 45.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 19
 text = "Êtes vous sûr de vouloir quitter ?
-(Aucune donnée ne sera sauvagarder)"
+(Aucune donnée ne sera sauvegardée)"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelQuitter"]
@@ -214,10 +312,147 @@ theme_override_font_sizes/font_size = 32
 text = "Non"
 expand_icon = true
 
+[node name="btnTestAudit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 277.0
+offset_top = 199.0
+offset_right = 401.0
+offset_bottom = 321.0
+texture_normal = ExtResource("6_2pwh4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PanelTestAudit" type="Panel" parent="btnTestAudit"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -132.0
+offset_right = 222.0
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
+
+[node name="lbl_title_audit" type="Label" parent="btnTestAudit/PanelTestAudit"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Bibliothèque universitaire"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_confirmation" type="Label" parent="btnTestAudit/PanelTestAudit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -12.0
+offset_right = 175.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 19
+text = "Test"
+horizontal_alignment = 1
+
+[node name="btnTestValidationAudit" type="Button" parent="btnTestAudit/PanelTestAudit"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -53.0
+offset_right = 125.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Valider réponse"
+expand_icon = true
+
+[node name="PanelVictoire" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -132.0
+offset_right = 222.0
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
+
+[node name="lbl_victoire" type="Label" parent="PanelVictoire"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "VICTOIRE !"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_description" type="Label" parent="PanelVictoire"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -12.0
+offset_right = 175.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 19
+text = "Bravo, vous avez réalisé l'audit de l'université
+ de strasbourg avec succès !"
+horizontal_alignment = 1
+
+[node name="btnRetourMenu" type="Button" parent="PanelVictoire"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -53.0
+offset_right = 125.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Retourner au menu"
+expand_icon = true
+
 [connection signal="pressed" from="TextureRect/MainBtns/btnHelp" to="." method="_on_btn_help_pressed"]
 [connection signal="pressed" from="TextureRect/MainBtns/btnOptions" to="." method="_on_btn_options_pressed"]
 [connection signal="pressed" from="TextureRect/MainBtns/btnToMenu" to="." method="_on_btn_quitter_pressed"]
+[connection signal="value_changed" from="TextureRect/ProgressBar" to="." method="_on_progress_bar_value_changed"]
 [connection signal="pressed" from="PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
 [connection signal="pressed" from="PanelOptions/btnRetour" to="." method="_on_btn_retour_options_pressed"]
+[connection signal="value_changed" from="PanelOptions/AudioControl" to="PanelOptions/AudioControl" method="_on_value_changed"]
+[connection signal="toggled" from="PanelOptions/cbtnPetitEcran" to="PanelOptions/cbtnPetitEcran" method="_on_toggled"]
 [connection signal="pressed" from="PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
 [connection signal="pressed" from="PanelQuitter/HBoxContainer/btnNon" to="." method="_on_btn_quitter_non_pressed"]
+[connection signal="pressed" from="btnTestAudit" to="." method="_on_btnTestAudit_pressed"]
+[connection signal="pressed" from="btnTestAudit/PanelTestAudit/btnTestValidationAudit" to="." method="_on_btn_valider_qcm_pressed"]
+[connection signal="pressed" from="PanelVictoire/btnRetourMenu" to="." method="_on_btn_quitter_oui_pressed"]
