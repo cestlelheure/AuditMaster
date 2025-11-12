@@ -79,7 +79,13 @@ theme_override_constants/separation = 32
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ta1iy")
-text = "START"
+text = "Commencer"
+
+[node name="btnCredits" type="Button" parent="btnsAcc"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ta1iy")
+text = "Crédits"
 
 [node name="btnQuitter" type="Button" parent="btnsAcc"]
 layout_mode = 2
@@ -88,7 +94,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ne1ap")
 text = "Quitter"
 
 [node name="PanelQuitter" type="Panel" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -128,8 +133,7 @@ offset_bottom = 45.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 19
-text = "Êtes vous sûr de vouloir quitter ?
-(Aucune donnée ne sera sauvegardée)"
+text = "Êtes vous sûr de vouloir quitter ?"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelQuitter"]
@@ -159,6 +163,7 @@ text = "Non"
 expand_icon = true
 
 [connection signal="button_down" from="btnsAcc/btnStart" to="." method="_on_btn_start_button_down"]
+[connection signal="pressed" from="btnsAcc/btnCredits" to="." method="_on_btn_credits_pressed"]
 [connection signal="pressed" from="btnsAcc/btnQuitter" to="." method="_on_btn_quitter_pressed"]
 [connection signal="pressed" from="PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
 [connection signal="pressed" from="PanelQuitter/HBoxContainer/btnNon" to="." method="_on_btn_quitter_non_pressed"]
