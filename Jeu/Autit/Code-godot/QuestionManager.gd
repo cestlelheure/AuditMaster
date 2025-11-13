@@ -105,7 +105,6 @@ func get_building_data(id: String):
 	if buildings.has(id):
 		return buildings[id]
 	return null
-
 func get_random_question(id: String):
 	var building_data = get_building_data(id)
 	if building_data and not building_data.questions.is_empty():

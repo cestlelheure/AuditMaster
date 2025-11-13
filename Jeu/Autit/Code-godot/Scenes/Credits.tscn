@@ -1,0 +1,134 @@
+[gd_scene load_steps=8 format=3 uid="uid://dk4ragvbm7vpq"]
+
+[ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Images/Logo.png" id="1_i8h6y"]
+[ext_resource type="Script" uid="uid://bqdekdg7d2g0v" path="res://Scenes/credits.gd" id="1_xbebw"]
+
+[sub_resource type="Gradient" id="Gradient_msqbs"]
+offsets = PackedFloat32Array(0.44642857, 0.9880952, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_i8h6y"]
+gradient = SubResource("Gradient_msqbs")
+
+[sub_resource type="Animation" id="Animation_xbebw"]
+resource_name = "descente"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(109.5, 600), Vector2(109.5, -1530)]
+}
+
+[sub_resource type="Animation" id="Animation_7xmno"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(109.5, 600)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uy3b0"]
+_data = {
+&"RESET": SubResource("Animation_7xmno"),
+&"descente": SubResource("Animation_xbebw")
+}
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xbebw")
+
+[node name="Fond" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_i8h6y")
+
+[node name="VBoxCredits" type="VBoxContainer" parent="Fond"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -466.5
+offset_top = 276.0
+offset_right = 466.5
+offset_bottom = 1787.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Fond/VBoxCredits"]
+layout_mode = 2
+texture = ExtResource("1_i8h6y")
+
+[node name="lblCredits" type="Label" parent="Fond/VBoxCredits"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "Développé par  l'équipe Fork Games
+
+Arthur Alexandre
+Omar Farouk
+Ilian Akgul
+Andy Phan
+
+Moteur de jeu :
+Godot Engine (Licence MIT)
+
+Éléments graphiques :
+Créés avec l’aide d’outils d’IA générative (gemini)
+
+Licence :
+Audit Master © Fork Games – Licence MIT
+
+Remerciements :
+Merci à la communauté Godot
+et à toute les vidéos sur youtube"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Animation" type="AnimationPlayer" parent="Fond/VBoxCredits"]
+root_node = NodePath("../lblCredits")
+libraries = {
+&"": SubResource("AnimationLibrary_uy3b0")
+}
+autoplay = "descente"
+
+[node name="btnRetourMenu" type="Button" parent="Fond"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -219.0
+offset_top = 28.0
+offset_right = -36.0
+offset_bottom = 81.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 32
+text = "Retour"
+expand_icon = true
+
+[connection signal="pressed" from="Fond/btnRetourMenu" to="." method="_on_btn_retour_menu_pressed"]

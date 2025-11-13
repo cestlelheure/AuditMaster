@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bdiy4favdy40o"]
+[gd_scene load_steps=7 format=3 uid="uid://bdiy4favdy40o"]
 
 [ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_accueil.gd" id="1_my308"]
 [ext_resource type="Texture2D" uid="uid://bncymg6b6r5nd" path="res://Images/EcranAccueil.png" id="2_ljy4p"]
@@ -17,6 +17,13 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sfr3n"]
+bg_color = Color(0.19434929, 0.19434926, 0.19434926, 0.8901961)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 
 [node name="EcranAcceuil" type="Control"]
 layout_mode = 3
@@ -39,7 +46,7 @@ texture = ExtResource("2_ljy4p")
 expand_mode = 3
 stretch_mode = 6
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="Logo" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -53,7 +60,7 @@ texture = ExtResource("3_ta1iy")
 expand_mode = 2
 stretch_mode = 6
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="btnsAcc" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -68,17 +75,95 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 32
 
-[node name="btnStart" type="Button" parent="VBoxContainer"]
+[node name="btnStart" type="Button" parent="btnsAcc"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ta1iy")
-text = "START"
+text = "Commencer"
 
-[node name="btnQuitter" type="Button" parent="VBoxContainer"]
+[node name="btnCredits" type="Button" parent="btnsAcc"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ta1iy")
+text = "Crédits"
+
+[node name="btnQuitter" type="Button" parent="btnsAcc"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ne1ap")
 text = "Quitter"
 
-[connection signal="button_down" from="VBoxContainer/btnStart" to="." method="_on_btn_start_button_down"]
-[connection signal="button_down" from="VBoxContainer/btnQuitter" to="." method="_on_btn_quitter_button_down"]
+[node name="PanelQuitter" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -221.0
+offset_top = -56.0
+offset_right = 221.0
+offset_bottom = 208.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sfr3n")
+
+[node name="lbl_title_quitter" type="Label" parent="PanelQuitter"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Quitter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_confirmation" type="Label" parent="PanelQuitter"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -12.0
+offset_right = 175.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 19
+text = "Êtes vous sûr de vouloir quitter ?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelQuitter"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -162.0
+offset_top = -53.0
+offset_right = 162.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="btnOui" type="Button" parent="PanelQuitter/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Oui"
+expand_icon = true
+
+[node name="btnNon" type="Button" parent="PanelQuitter/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Non"
+expand_icon = true
+
+[connection signal="button_down" from="btnsAcc/btnStart" to="." method="_on_btn_start_button_down"]
+[connection signal="pressed" from="btnsAcc/btnCredits" to="." method="_on_btn_credits_pressed"]
+[connection signal="pressed" from="btnsAcc/btnQuitter" to="." method="_on_btn_quitter_pressed"]
+[connection signal="pressed" from="PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
+[connection signal="pressed" from="PanelQuitter/HBoxContainer/btnNon" to="." method="_on_btn_quitter_non_pressed"]

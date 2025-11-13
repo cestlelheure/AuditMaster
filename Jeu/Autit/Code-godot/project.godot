@@ -21,3 +21,8 @@ config/icon="res://icon.svg"
 ScoreManager="*res://ScoreManager.gd"
 QuestionManager="*res://QuestionManager.gd"
 PlayerStats="*res://PlayerStats.gd"
+
+[display]
+
+window/size/mode=3
+window/stretch/mode="canvas_items"
