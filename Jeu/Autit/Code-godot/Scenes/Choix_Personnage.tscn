@@ -1,17 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://25lwqnwc0vef"]
+[gd_scene load_steps=7 format=3 uid="uid://25lwqnwc0vef"]
 
 [ext_resource type="Texture2D" uid="uid://b0vjj01qmau0p" path="res://Images/T3_expert_analytique.png" id="1_23r3i"]
 [ext_resource type="Script" uid="uid://bagshw3rad6yl" path="res://Scenes/choix_personnage.gd" id="1_jyvlr"]
+[ext_resource type="Texture2D" uid="uid://ca3vnppj72ccl" path="res://Assets/Images/Fonds/background_choix_personnage.png" id="2_d3hee"]
 [ext_resource type="Texture2D" uid="uid://c77hjp8yl5lqi" path="res://Images/T3_genie.png" id="2_jyvlr"]
 [ext_resource type="Texture2D" uid="uid://dg7bfv0fhm5a1" path="res://Images/T3_veteran.png" id="3_d3hee"]
 [ext_resource type="Texture2D" uid="uid://dljl3phgp0jju" path="res://Images/T3_sociable.png" id="5_d3hee"]
-
-[sub_resource type="Gradient" id="Gradient_rf7tn"]
-offsets = PackedFloat32Array(0, 0.1845238, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_m6g7s"]
-gradient = SubResource("Gradient_rf7tn")
 
 [node name="ChoixPersonnageVERSION" type="Control"]
 layout_mode = 3
@@ -29,7 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture1D_m6g7s")
+texture = ExtResource("2_d3hee")
 
 [node name="lblExpert" type="Label" parent="."]
 layout_mode = 0
