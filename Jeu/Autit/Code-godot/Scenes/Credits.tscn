@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://dk4ragvbm7vpq"]
 
-[ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Images/Logo.png" id="1_i8h6y"]
 [ext_resource type="Script" uid="uid://bqdekdg7d2g0v" path="res://Scenes/credits.gd" id="1_xbebw"]
+[ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="2_xbebw"]
 
 [sub_resource type="Gradient" id="Gradient_msqbs"]
 offsets = PackedFloat32Array(0.44642857, 0.9880952, 1)
@@ -81,7 +81,7 @@ grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="Fond/VBoxCredits"]
 layout_mode = 2
-texture = ExtResource("1_i8h6y")
+texture = ExtResource("2_xbebw")
 
 [node name="lblCredits" type="Label" parent="Fond/VBoxCredits"]
 layout_mode = 2

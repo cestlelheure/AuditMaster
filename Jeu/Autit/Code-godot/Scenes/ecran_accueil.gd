@@ -28,3 +28,6 @@ func _on_btn_quitter_oui_pressed() -> void:
 
 func _on_btn_quitter_non_pressed() -> void:
 	_ready()
+	
+	
+################# Liens #####################

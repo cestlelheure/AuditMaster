@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=16 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://jbyjkjhxtcbp" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
 [ext_resource type="Texture2D" uid="uid://c0egpbffi0n86" path="res://Images/bu.png" id="6_2pwh4"]
 [ext_resource type="Texture2D" uid="uid://bvn4xeia61nfd" path="res://Images/IconeSon.png" id="6_7s5k2"]
+[ext_resource type="Texture2D" uid="uid://jhsfaqe48ewj" path="res://Assets/Images/Liens/Lien_vert.png" id="7_r6b3u"]
+[ext_resource type="Texture2D" uid="uid://bbsdofql0ucij" path="res://Assets/Images/Liens/Lien_rouge.png" id="8_s71w1"]
 
 [sub_resource type="Gradient" id="Gradient_23qug"]
 offsets = PackedFloat32Array(1)
@@ -95,7 +97,6 @@ offset_bottom = 78.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_acu7q")
-autoplay = true
 bus = &"AmbiantMusic"
 
 [node name="PanelAide" type="Panel" parent="."]
@@ -316,13 +317,14 @@ expand_icon = true
 layout_mode = 0
 offset_left = 277.0
 offset_top = 199.0
-offset_right = 401.0
-offset_bottom = 321.0
+offset_right = 438.0
+offset_bottom = 347.0
 texture_normal = ExtResource("6_2pwh4")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="PanelTestAudit" type="Panel" parent="btnTestAudit"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -387,6 +389,120 @@ text = "Valider
 expand_icon = true
 
 [node name="btnRetourQCM" type="Button" parent="btnTestAudit/PanelTestAudit/HBoxBtnsQCM"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Retour"
+expand_icon = true
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = -216.99998
+offset_right = 110.0
+offset_bottom = -118.999985
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.36588502
+texture = ExtResource("7_r6b3u")
+expand_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -167.99997
+offset_top = -201.0
+offset_bottom = -102.999985
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.38030323
+texture = ExtResource("8_s71w1")
+expand_mode = 2
+
+[node name="btnTestAudit2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 266.0
+offset_right = 664.0
+offset_bottom = 414.0
+texture_normal = ExtResource("6_2pwh4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PanelTestAudit" type="Panel" parent="btnTestAudit2"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -132.0
+offset_right = 222.0
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
+
+[node name="lbl_title_audit" type="Label" parent="btnTestAudit2/PanelTestAudit"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Bibliothèque universitaire"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_confirmation" type="Label" parent="btnTestAudit2/PanelTestAudit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -12.0
+offset_right = 175.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 19
+text = "Test"
+horizontal_alignment = 1
+
+[node name="HBoxBtnsQCM" type="HBoxContainer" parent="btnTestAudit2/PanelTestAudit"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -183.5
+offset_top = -53.0
+offset_right = 183.5
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="btnTestValidationAudit" type="Button" parent="btnTestAudit2/PanelTestAudit/HBoxBtnsQCM"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Valider
+"
+expand_icon = true
+
+[node name="btnRetourQCM" type="Button" parent="btnTestAudit2/PanelTestAudit/HBoxBtnsQCM"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Retour"
