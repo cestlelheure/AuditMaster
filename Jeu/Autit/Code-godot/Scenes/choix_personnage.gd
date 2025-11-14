@@ -38,3 +38,7 @@ func _on_btn_social_pressed() -> void:
 
 func _on_btn_annuler_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/selection_universite.tscn")
+
+
+func _on_btn_valider_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/ScenePrincipale.tscn")

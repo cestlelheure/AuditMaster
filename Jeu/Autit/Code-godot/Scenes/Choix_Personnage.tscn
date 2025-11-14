@@ -187,6 +187,7 @@ layout_mode = 2
 layout_mode = 2
 
 [connection signal="pressed" from="btnAnnuler" to="." method="_on_btn_annuler_pressed"]
+[connection signal="pressed" from="btnValider" to="." method="_on_btn_valider_pressed"]
 [connection signal="pressed" from="VboxDesHbox/HboxBoutons/BtnExpert" to="." method="_on_btn_expert_pressed"]
 [connection signal="pressed" from="VboxDesHbox/HboxBoutons/BtnGenie" to="." method="_on_btn_genie_pressed"]
 [connection signal="pressed" from="VboxDesHbox/HboxBoutons/BtnVeteran" to="." method="_on_btn_veteran_pressed"]
