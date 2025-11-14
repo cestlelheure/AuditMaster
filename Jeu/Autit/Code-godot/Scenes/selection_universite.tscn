@@ -1,0 +1,40 @@
+[gd_scene load_steps=2 format=3 uid="uid://cx8ifjfhyoe5f"]
+
+[ext_resource type="Script" uid="uid://b2r0brx4jkrfi" path="res://Scenes/selection_universite.gd" id="1_lngea"]
+
+[node name="SelectionUniversite" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lngea")
+
+[node name="TexteChoix" type="Label" parent="."]
+layout_mode = 0
+offset_left = 471.0
+offset_top = 65.0
+offset_right = 679.0
+offset_bottom = 88.0
+text = "Choisissez votre Université"
+
+[node name="Universite" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 199.0
+offset_right = 842.0
+offset_bottom = 580.0
+alignment = 1
+
+[node name="Facile" type="Button" parent="Universite"]
+layout_mode = 2
+text = "Facile"
+
+[node name="Moyen" type="Button" parent="Universite"]
+layout_mode = 2
+text = "Moyen"
+
+[node name="Difficile" type="Button" parent="Universite"]
+layout_mode = 2
+text = "Difficile"
