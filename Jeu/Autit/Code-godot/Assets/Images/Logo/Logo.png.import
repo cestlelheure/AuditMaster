@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crj7v618eby8h"
-path="res://.godot/imported/pngtree-exit-close-button-for-game-user-interface-icon-png-image_3806346.jpg-7fefae0b3d182bf44f984325fa2adabe.ctex"
+uid="uid://c0oab6rjisewf"
+path="res://.godot/imported/Logo.png-0297f6a3fe8c22a573bb4651c9f0c7a2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/pngtree-exit-close-button-for-game-user-interface-icon-png-image_3806346.jpg"
-dest_files=["res://.godot/imported/pngtree-exit-close-button-for-game-user-interface-icon-png-image_3806346.jpg-7fefae0b3d182bf44f984325fa2adabe.ctex"]
+source_file="res://Assets/Images/Logo/Logo.png"
+dest_files=["res://.godot/imported/Logo.png-0297f6a3fe8c22a573bb4651c9f0c7a2.ctex"]
 
 [params]
 

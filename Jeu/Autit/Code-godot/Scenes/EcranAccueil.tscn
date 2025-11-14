@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://bdiy4favdy40o"]
 
 [ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_accueil.gd" id="1_my308"]
-[ext_resource type="Texture2D" uid="uid://bncymg6b6r5nd" path="res://Images/EcranAccueil.png" id="2_ljy4p"]
-[ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Images/Logo.png" id="3_ta1iy"]
+[ext_resource type="Texture2D" path="res://Images/EcranAccueil.png" id="2_ljy4p"]
+[ext_resource type="Texture2D" path="res://Images/Logo.png" id="3_ta1iy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1iy"]
 bg_color = Color(0.033853274, 0.03385329, 0.033853233, 1)
@@ -39,7 +39,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 55.0
+offset_right = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ljy4p")
@@ -94,6 +94,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ne1ap")
 text = "Quitter"
 
 [node name="PanelQuitter" type="Panel" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
