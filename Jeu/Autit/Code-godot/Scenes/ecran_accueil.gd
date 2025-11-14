@@ -1,5 +1,6 @@
 extends Control
-@onready var ChoixPersonnage = preload("res://Scenes/Choix_Personnage.tscn")
+#@onready var ChoixPersonnage = preload("res://Scenes/Choix_Personnage.tscn")
+@onready var SelectionUniversite = preload("res://Scenes/selection_universite.tscn")
 @onready var panel_quitter: Panel = $PanelQuitter
 @onready var main_btns: VBoxContainer = $btnsAcc
 
@@ -11,7 +12,7 @@ func _ready() -> void:
 ################ Start #####################
 func _on_btn_start_button_down() -> void:
 	await get_tree().create_timer(1).timeout
-	get_tree().change_scene_to_packed(ChoixPersonnage)
+	get_tree().change_scene_to_packed(SelectionUniversite)
 
 ############### Credits ####################
 func _on_btn_credits_pressed() -> void:
