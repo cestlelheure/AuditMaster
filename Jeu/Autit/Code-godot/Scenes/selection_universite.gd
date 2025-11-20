@@ -9,7 +9,6 @@ func _ready():
 
 
 func on_difficulte_choisie(choix: String):
-
 	Global.difficulte_choisie = choix
 	print("Difficulté tamere : ", Global.difficulte_choisie)
 	get_tree().change_scene_to_packed(choix_personnage)
