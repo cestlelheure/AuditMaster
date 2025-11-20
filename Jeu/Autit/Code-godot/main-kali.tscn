@@ -1,0 +1,228 @@
+[gd_scene load_steps=15 format=3 uid="uid://bxsdj3ha3bnh2"]
+
+[ext_resource type="Script" uid="uid://2osg0xxuatf" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://b0gypm0uchsb8" path="res://qcm_popup.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://bt8le5ruqlrp5" path="res://Images/prinscipale_picture.jpeg" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cfjndtneyo033" path="res://Images/nurse.png" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://b1tf4jj676x3v" path="res://Images/crosu.png" id="3_5vw27"]
+[ext_resource type="Texture2D" uid="uid://dq67gifprryk3" path="res://Images/informatique.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://1lrvvjbdgqr2" path="res://Images/ru.png" id="3_272bh"]
+[ext_resource type="Texture2D" uid="uid://bvv202cloy7w2" path="res://Images/salle_sport.png" id="3_efxa6"]
+[ext_resource type="Texture2D" uid="uid://c0egpbffi0n86" path="res://Images/bu.png" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://b7772437oajhr" path="res://Images/help.png" id="8_4c57u"]
+[ext_resource type="PackedScene" uid="uid://dsug4gtf1ovxi" path="res://aide_popup.tscn" id="8_kek77"]
+[ext_resource type="PackedScene" uid="uid://bjjtevo0jo88t" path="res://EchecPopup.tscn" id="11_dg77c"]
+
+[sub_resource type="Gradient" id="Gradient_4c57u"]
+offsets = PackedFloat32Array(0, 0.18032789, 0.36475408, 0.41803277, 0.4385246, 0.57377046, 0.65163934, 0.77459013, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.72771996, 0.72771996, 0.72771996, 1, 0.06045624, 0.06045624, 0.06045624, 1, 0.54619986, 0.54619986, 0.54619986, 1, 0.09512967, 0.09512967, 0.09512967, 1, 0.12446872, 0.12446872, 0.12446872, 1, 0.14136091, 0.14136091, 0.14136091, 1, 0.16803278, 0.16803278, 0.16803278, 1, 1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_efxa6"]
+bg_color = Color(0.6777235, 0, 0.1830953, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="scene_principale" type="Node2D"]
+script = ExtResource("1_ig7tw")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 1155.0
+offset_bottom = 645.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_h2yge")
+
+[node name="Button1" type="TextureButton" parent="."]
+offset_left = 663.0
+offset_top = 384.0
+offset_right = 861.0
+offset_bottom = 566.0
+texture_normal = ExtResource("3_efxa6")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Button2" type="TextureButton" parent="."]
+offset_left = 446.0
+offset_top = 232.0
+offset_right = 608.0
+offset_bottom = 408.0
+texture_normal = ExtResource("3_5vw27")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Button3" type="TextureButton" parent="."]
+offset_left = 234.0
+offset_top = 374.0
+offset_right = 416.0
+offset_bottom = 566.0
+texture_normal = ExtResource("3_272bh")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Button4" type="TextureButton" parent="."]
+offset_left = 570.0
+offset_top = 48.0
+offset_right = 706.0
+offset_bottom = 170.0
+texture_normal = ExtResource("3_7mycd")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Button5" type="TextureButton" parent="."]
+offset_left = 168.0
+offset_top = 92.0
+offset_right = 324.0
+offset_bottom = 251.0
+texture_normal = ExtResource("3_lquwl")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Button6" type="TextureButton" parent="."]
+offset_left = 842.0
+offset_top = 190.0
+offset_right = 978.0
+offset_bottom = 338.0
+texture_normal = ExtResource("3_1bvp3")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HelpButton" type="TextureButton" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 1094.0
+offset_top = 7.0
+offset_right = 1150.0
+offset_bottom = 64.0
+grow_vertical = 0
+texture_normal = ExtResource("8_4c57u")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Line2D2" type="Line2D" parent="."]
+position = Vector2(418, 200)
+points = PackedVector2Array(70, 160, -33, 239)
+width = 4.0
+default_color = Color(0.25709286, 0.42904803, 0.4599386, 1)
+gradient = SubResource("Gradient_4c57u")
+texture_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2D3" type="Line2D" parent="."]
+position = Vector2(511.98938, 210.5)
+scale = Vector2(0.79787236, 0.6111111)
+points = PackedVector2Array(354.70667, 367.36365, 478.78662, 162.8182)
+width = 4.0
+default_color = Color(0.25709286, 0.42904803, 0.4599386, 1)
+gradient = SubResource("Gradient_4c57u")
+texture_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2D6" type="Line2D" parent="."]
+position = Vector2(836, 400)
+points = PackedVector2Array(44, -175, -155, -282)
+width = 4.0
+default_color = Color(0.25709286, 0.42904803, 0.4599386, 1)
+gradient = SubResource("Gradient_4c57u")
+texture_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2D4" type="Line2D" parent="."]
+position = Vector2(418, 200)
+points = PackedVector2Array(200, -54, 136, 70)
+width = 4.0
+default_color = Color(0.25709286, 0.42904803, 0.4599386, 1)
+gradient = SubResource("Gradient_4c57u")
+texture_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2D5" type="Line2D" parent="."]
+position = Vector2(600, 342)
+points = PackedVector2Array(-16, -30, 263, -67)
+width = 4.0
+default_color = Color(0.25709286, 0.42904803, 0.4599386, 1)
+gradient = SubResource("Gradient_4c57u")
+texture_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Line2D" type="Line2D" parent="."]
+position = Vector2(300, 171)
+points = PackedVector2Array(2, -7, 294, -49)
+width = 4.0
+default_color = Color(0.25709286, 0.42904803, 0.4599386, 1)
+gradient = SubResource("Gradient_4c57u")
+texture_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="AidePopup" parent="." instance=ExtResource("8_kek77")]
+visible = false
+offset_left = 214.0
+offset_top = 165.5
+offset_right = 978.0
+offset_bottom = 496.5
+
+[node name="EchecPopup" parent="." instance=ExtResource("11_dg77c")]
+visible = false
+offset_left = 285.00006
+offset_top = 156.0
+offset_right = 886.0
+offset_bottom = 434.00003
+
+[node name="QCM_Popup" parent="." instance=ExtResource("2_0xm2m")]
+visible = false
+offset_left = 343.0
+offset_top = 132.0
+offset_right = 845.0
+offset_bottom = 534.0
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 42.0
+offset_top = 18.0
+offset_right = 294.0
+offset_bottom = 45.0
+grow_horizontal = 2
+
+[node name="QuitButton" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 483.0
+offset_top = 594.0
+offset_right = 653.0
+offset_bottom = 626.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_efxa6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_efxa6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_efxa6")
+text = "Quitter l'audit"
+
+[node name="CredibiliteLabel" type="Label" parent="."]
+offset_left = 13.0
+offset_top = 251.0
+offset_right = 113.0
+offset_bottom = 309.0
+
+[node name="CompetenceLabel" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 314.0
+offset_right = 121.0
+offset_bottom = 380.0

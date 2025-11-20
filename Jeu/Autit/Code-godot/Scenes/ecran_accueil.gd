@@ -11,7 +11,7 @@ func _ready() -> void:
 
 ################ Start #####################
 func _on_btn_start_button_down() -> void:
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.5).timeout
 	get_tree().change_scene_to_packed(SelectionUniversite)
 
 ############### Credits ####################
