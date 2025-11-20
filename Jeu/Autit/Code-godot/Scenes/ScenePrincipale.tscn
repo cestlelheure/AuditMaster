@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=22 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
@@ -49,6 +49,12 @@ corner_radius_top_left = 30
 corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3epop"]
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
 
 [node name="ScenePrincipale" type="Control"]
 layout_mode = 3
@@ -316,35 +322,27 @@ offset_bottom = 78.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_acu7q")
+autoplay = true
 bus = &"AmbiantMusic"
 
-[node name="btnAuditRU" type="TextureButton" parent="."]
-layout_mode = 0
-offset_left = 159.0
-offset_top = 181.0
-offset_right = 320.0
-offset_bottom = 329.0
-texture_normal = ExtResource("6_3epop")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="PnlAuditRU" type="Panel" parent="btnAuditRU"]
-visible = false
+[node name="PnlRealisationAudit" type="Panel" parent="."]
+light_mask = 3
+visibility_layer = 3
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -132.0
-offset_right = 222.0
-offset_bottom = 132.0
+offset_left = -336.0
+offset_top = -219.0
+offset_right = 336.0
+offset_bottom = 219.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
+theme_override_styles/panel = SubResource("StyleBoxFlat_3epop")
 
-[node name="lbl_title_audit" type="Label" parent="btnAuditRU/PnlAuditRU"]
+[node name="lbl_title_audit" type="Label" parent="PnlRealisationAudit"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -355,7 +353,7 @@ text = "Bibliothèque universitaire"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="lbl_confirmation" type="Label" parent="btnAuditRU/PnlAuditRU"]
+[node name="lbl_confirmation" type="Label" parent="PnlRealisationAudit"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -372,7 +370,7 @@ theme_override_font_sizes/font_size = 19
 text = "Test"
 horizontal_alignment = 1
 
-[node name="HBoxBtnsQCM" type="HBoxContainer" parent="btnAuditRU/PnlAuditRU"]
+[node name="HBoxBtnsQCM" type="HBoxContainer" parent="PnlRealisationAudit"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -386,14 +384,14 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="btnValiderQCM" type="Button" parent="btnAuditRU/PnlAuditRU/HBoxBtnsQCM"]
+[node name="btnValiderQCM" type="Button" parent="PnlRealisationAudit/HBoxBtnsQCM"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Valider
 "
 expand_icon = true
 
-[node name="btnRetourQCM" type="Button" parent="btnAuditRU/PnlAuditRU/HBoxBtnsQCM"]
+[node name="btnRetourQCM" type="Button" parent="PnlRealisationAudit/HBoxBtnsQCM"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Retour"
@@ -409,78 +407,9 @@ texture_normal = ExtResource("7_kglot")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="PnlAuditCROUS" type="Panel" parent="btnAuditCROUS"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -132.0
-offset_right = 222.0
-offset_bottom = 132.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
-
-[node name="lbl_title_audit" type="Label" parent="btnAuditCROUS/PnlAuditCROUS"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 88.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "Bibliothèque universitaire"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="lbl_confirmation" type="Label" parent="btnAuditCROUS/PnlAuditCROUS"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -175.0
-offset_top = -12.0
-offset_right = 175.0
-offset_bottom = 45.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 19
-text = "Test"
-horizontal_alignment = 1
-
-[node name="HBoxBtnsQCM" type="HBoxContainer" parent="btnAuditCROUS/PnlAuditCROUS"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -183.5
-offset_top = -53.0
-offset_right = 183.5
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-
-[node name="btnValiderQCM" type="Button" parent="btnAuditCROUS/PnlAuditCROUS/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Valider
-"
-expand_icon = true
-
-[node name="btnRetourQCM" type="Button" parent="btnAuditCROUS/PnlAuditCROUS/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Retour"
-expand_icon = true
-
 [node name="btnAuditBU" type="TextureButton" parent="."]
+light_mask = 2
+visibility_layer = 2
 layout_mode = 0
 offset_left = 380.0
 offset_top = 273.0
@@ -489,77 +418,6 @@ offset_bottom = 421.0
 texture_normal = ExtResource("8_fm3rw")
 ignore_texture_size = true
 stretch_mode = 5
-
-[node name="PnlAuditBU" type="Panel" parent="btnAuditBU"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -132.0
-offset_right = 222.0
-offset_bottom = 132.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
-
-[node name="lbl_title_audit" type="Label" parent="btnAuditBU/PnlAuditBU"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 88.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "Bibliothèque universitaire"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="lbl_confirmation" type="Label" parent="btnAuditBU/PnlAuditBU"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -175.0
-offset_top = -12.0
-offset_right = 175.0
-offset_bottom = 45.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 19
-text = "Test"
-horizontal_alignment = 1
-
-[node name="HBoxBtnsQCM" type="HBoxContainer" parent="btnAuditBU/PnlAuditBU"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -183.5
-offset_top = -53.0
-offset_right = 183.5
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-
-[node name="btnValiderQCM" type="Button" parent="btnAuditBU/PnlAuditBU/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Valider
-"
-expand_icon = true
-
-[node name="btnRetourQCM" type="Button" parent="btnAuditBU/PnlAuditBU/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Retour"
-expand_icon = true
 
 [node name="btnAuditMATOS_INFO" type="TextureButton" parent="."]
 layout_mode = 0
@@ -571,76 +429,15 @@ texture_normal = ExtResource("9_bv5cm")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="PnlAuditMATOS_INFO" type="Panel" parent="btnAuditMATOS_INFO"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -132.0
-offset_right = 222.0
-offset_bottom = 132.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
-
-[node name="lbl_title_audit" type="Label" parent="btnAuditMATOS_INFO/PnlAuditMATOS_INFO"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 88.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "Bibliothèque universitaire"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="lbl_confirmation" type="Label" parent="btnAuditMATOS_INFO/PnlAuditMATOS_INFO"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -175.0
-offset_top = -12.0
-offset_right = 175.0
-offset_bottom = 45.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 19
-text = "Test"
-horizontal_alignment = 1
-
-[node name="HBoxBtnsQCM" type="HBoxContainer" parent="btnAuditMATOS_INFO/PnlAuditMATOS_INFO"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -183.5
-offset_top = -53.0
-offset_right = 183.5
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-
-[node name="btnValiderQCM" type="Button" parent="btnAuditMATOS_INFO/PnlAuditMATOS_INFO/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Valider
-"
-expand_icon = true
-
-[node name="btnRetourQCM" type="Button" parent="btnAuditMATOS_INFO/PnlAuditMATOS_INFO/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Retour"
-expand_icon = true
+[node name="btnAuditRU" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 181.0
+offset_right = 320.0
+offset_bottom = 329.0
+texture_normal = ExtResource("6_3epop")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="btnAuditOR_INSERT_PRO" type="TextureButton" parent="."]
 layout_mode = 0
@@ -652,77 +449,6 @@ texture_normal = ExtResource("10_wj60q")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="PnlAuditOR_INSERT_PRO" type="Panel" parent="btnAuditOR_INSERT_PRO"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -132.0
-offset_right = 222.0
-offset_bottom = 132.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
-
-[node name="lbl_title_audit" type="Label" parent="btnAuditOR_INSERT_PRO/PnlAuditOR_INSERT_PRO"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 88.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "Bibliothèque universitaire"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="lbl_confirmation" type="Label" parent="btnAuditOR_INSERT_PRO/PnlAuditOR_INSERT_PRO"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -175.0
-offset_top = -12.0
-offset_right = 175.0
-offset_bottom = 45.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 19
-text = "Test"
-horizontal_alignment = 1
-
-[node name="HBoxBtnsQCM" type="HBoxContainer" parent="btnAuditOR_INSERT_PRO/PnlAuditOR_INSERT_PRO"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -183.5
-offset_top = -53.0
-offset_right = 183.5
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-
-[node name="btnValiderQCM" type="Button" parent="btnAuditOR_INSERT_PRO/PnlAuditOR_INSERT_PRO/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Valider
-"
-expand_icon = true
-
-[node name="btnRetourQCM" type="Button" parent="btnAuditOR_INSERT_PRO/PnlAuditOR_INSERT_PRO/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Retour"
-expand_icon = true
-
 [node name="btnAuditSANTE" type="TextureButton" parent="."]
 layout_mode = 0
 offset_left = 895.0
@@ -733,157 +459,15 @@ texture_normal = ExtResource("11_fh0lf")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="PnlAuditSANTE" type="Panel" parent="btnAuditSANTE"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -132.0
-offset_right = 222.0
-offset_bottom = 132.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
-
-[node name="lbl_title_audit" type="Label" parent="btnAuditSANTE/PnlAuditSANTE"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 88.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "Bibliothèque universitaire"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="lbl_confirmation" type="Label" parent="btnAuditSANTE/PnlAuditSANTE"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -175.0
-offset_top = -12.0
-offset_right = 175.0
-offset_bottom = 45.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 19
-text = "Test"
-horizontal_alignment = 1
-
-[node name="HBoxBtnsQCM" type="HBoxContainer" parent="btnAuditSANTE/PnlAuditSANTE"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -183.5
-offset_top = -53.0
-offset_right = 183.5
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-
-[node name="btnValiderQCM" type="Button" parent="btnAuditSANTE/PnlAuditSANTE/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Valider
-"
-expand_icon = true
-
-[node name="btnRetourQCM" type="Button" parent="btnAuditSANTE/PnlAuditSANTE/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Retour"
-expand_icon = true
-
 [node name="btnAuditSERV_ADMIN" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 476.0
-offset_top = 488.0
-offset_right = 637.0
-offset_bottom = 636.0
+offset_left = 940.0
+offset_top = 338.0
+offset_right = 1101.0
+offset_bottom = 486.0
 texture_normal = ExtResource("12_jol01")
 ignore_texture_size = true
 stretch_mode = 5
-
-[node name="PnlSERV_ADMIN" type="Panel" parent="btnAuditSERV_ADMIN"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -132.0
-offset_right = 222.0
-offset_bottom = 132.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
-
-[node name="lbl_title_audit" type="Label" parent="btnAuditSERV_ADMIN/PnlSERV_ADMIN"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 88.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "Bibliothèque universitaire"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="lbl_confirmation" type="Label" parent="btnAuditSERV_ADMIN/PnlSERV_ADMIN"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -175.0
-offset_top = -12.0
-offset_right = 175.0
-offset_bottom = 45.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 19
-text = "Test"
-horizontal_alignment = 1
-
-[node name="HBoxBtnsQCM" type="HBoxContainer" parent="btnAuditSERV_ADMIN/PnlSERV_ADMIN"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -183.5
-offset_top = -53.0
-offset_right = 183.5
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-
-[node name="btnValiderQCM" type="Button" parent="btnAuditSERV_ADMIN/PnlSERV_ADMIN/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Valider
-"
-expand_icon = true
-
-[node name="btnRetourQCM" type="Button" parent="btnAuditSERV_ADMIN/PnlSERV_ADMIN/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Retour"
-expand_icon = true
 
 [node name="btnAuditSUAPS" type="TextureButton" parent="."]
 layout_mode = 0
@@ -894,77 +478,6 @@ offset_bottom = 467.0
 texture_normal = ExtResource("13_qasy3")
 ignore_texture_size = true
 stretch_mode = 5
-
-[node name="PnlAuditSUAPS" type="Panel" parent="btnAuditSUAPS"]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -132.0
-offset_right = 222.0
-offset_bottom = 132.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
-
-[node name="lbl_title_audit" type="Label" parent="btnAuditSUAPS/PnlAuditSUAPS"]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 88.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
-text = "Bibliothèque universitaire"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="lbl_confirmation" type="Label" parent="btnAuditSUAPS/PnlAuditSUAPS"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -175.0
-offset_top = -12.0
-offset_right = 175.0
-offset_bottom = 45.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 19
-text = "Test"
-horizontal_alignment = 1
-
-[node name="HBoxBtnsQCM" type="HBoxContainer" parent="btnAuditSUAPS/PnlAuditSUAPS"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -183.5
-offset_top = -53.0
-offset_right = 183.5
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-
-[node name="btnValiderQCM" type="Button" parent="btnAuditSUAPS/PnlAuditSUAPS/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Valider
-"
-expand_icon = true
-
-[node name="btnRetourQCM" type="Button" parent="btnAuditSUAPS/PnlAuditSUAPS/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Retour"
-expand_icon = true
 
 [connection signal="pressed" from="TextureRect/MainBtns/btnHelp" to="." method="_on_btn_help_pressed"]
 [connection signal="pressed" from="TextureRect/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
@@ -977,27 +490,13 @@ expand_icon = true
 [connection signal="pressed" from="TextureRect/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
 [connection signal="pressed" from="TextureRect/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnNon" to="." method="_on_btn_quitter_non_pressed"]
 [connection signal="value_changed" from="TextureRect/ProgressBar" to="." method="_on_progress_bar_value_changed"]
-[connection signal="pressed" from="btnAuditRU" to="." method="_on_btn_audit_ru_pressed"]
-[connection signal="pressed" from="btnAuditRU/PnlAuditRU/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
-[connection signal="pressed" from="btnAuditRU/PnlAuditRU/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
-[connection signal="pressed" from="btnAuditCROUS" to="." method="_on_btn_audit_crous_pressed"]
-[connection signal="pressed" from="btnAuditCROUS/PnlAuditCROUS/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
-[connection signal="pressed" from="btnAuditCROUS/PnlAuditCROUS/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
-[connection signal="pressed" from="btnAuditBU" to="." method="_on_btn_audit_bu_pressed"]
-[connection signal="pressed" from="btnAuditBU/PnlAuditBU/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
-[connection signal="pressed" from="btnAuditBU/PnlAuditBU/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
-[connection signal="pressed" from="btnAuditMATOS_INFO" to="." method="_on_btn_audit_matos_info_pressed"]
-[connection signal="pressed" from="btnAuditMATOS_INFO/PnlAuditMATOS_INFO/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
-[connection signal="pressed" from="btnAuditMATOS_INFO/PnlAuditMATOS_INFO/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
-[connection signal="pressed" from="btnAuditOR_INSERT_PRO" to="." method="_on_btn_audit_or_insert_pro_pressed"]
-[connection signal="pressed" from="btnAuditOR_INSERT_PRO/PnlAuditOR_INSERT_PRO/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
-[connection signal="pressed" from="btnAuditOR_INSERT_PRO/PnlAuditOR_INSERT_PRO/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
-[connection signal="pressed" from="btnAuditSANTE" to="." method="_on_btn_audit_sante_pressed"]
-[connection signal="pressed" from="btnAuditSANTE/PnlAuditSANTE/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
-[connection signal="pressed" from="btnAuditSANTE/PnlAuditSANTE/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
-[connection signal="pressed" from="btnAuditSERV_ADMIN" to="." method="_on_btn_audit_serv_admin_pressed"]
-[connection signal="pressed" from="btnAuditSERV_ADMIN/PnlSERV_ADMIN/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
-[connection signal="pressed" from="btnAuditSERV_ADMIN/PnlSERV_ADMIN/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
-[connection signal="pressed" from="btnAuditSUAPS" to="." method="_on_btn_audit_suaps_pressed"]
-[connection signal="pressed" from="btnAuditSUAPS/PnlAuditSUAPS/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
-[connection signal="pressed" from="btnAuditSUAPS/PnlAuditSUAPS/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
+[connection signal="pressed" from="PnlRealisationAudit/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
+[connection signal="pressed" from="PnlRealisationAudit/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
+[connection signal="pressed" from="btnAuditCROUS" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="btnAuditBU" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="btnAuditMATOS_INFO" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="btnAuditRU" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="btnAuditOR_INSERT_PRO" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="btnAuditSANTE" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="btnAuditSERV_ADMIN" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="btnAuditSUAPS" to="." method="_on_btn_audit_pressed"]

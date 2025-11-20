@@ -6,14 +6,8 @@ extends Control
 @onready var panel_quitter: Panel = $TextureRect/MainBtns/btnToMenu/PanelQuitter
 @onready var progress_bar: ProgressBar = $TextureRect/ProgressBar
 ########### Panels Audit #########
-@onready var pnl_audit_ru: Panel = $btnAuditRU/PnlAuditRU
-@onready var pnl_audit_crous: Panel = $btnAuditCROUS/PnlAuditCROUS
-@onready var pnl_audit_bu: Panel = $btnAuditBU/PnlAuditBU
-@onready var pnl_audit_matos_info: Panel = $btnAuditMATOS_INFO/PnlAuditMATOS_INFO
-@onready var pnl_audit_or_insert_pro: Panel = $btnAuditOR_INSERT_PRO/PnlAuditOR_INSERT_PRO
-@onready var pnl_audit_sante: Panel = $btnAuditSANTE/PnlAuditSANTE
-@onready var pnl_audit_serv_admin: Panel = $btnAuditSERV_ADMIN/PnlSERV_ADMIN
-@onready var pnl_audit_suaps: Panel = $btnAuditSUAPS/PnlAuditSUAPS
+@onready var pnl_realisation_audit: Panel = $PnlRealisationAudit
+
 
 var action_done: bool = false
 
@@ -24,18 +18,13 @@ func reset_panels() -> void:
 	# Liste de tous les panels déclarés
 	var panels := [
 		panel_aide, panel_options, panel_quitter,
-		pnl_audit_ru, pnl_audit_crous, pnl_audit_bu,
-		pnl_audit_matos_info, pnl_audit_or_insert_pro,
-		pnl_audit_sante, pnl_audit_serv_admin, pnl_audit_suaps
+		pnl_realisation_audit
 	]
 	for p in panels:
 		if p:              # sécurité si un node manque
 			p.visible = false   # ou p.hide()
 
 func open_panel(target_panel: Panel) -> void:
-	if not target_panel:
-		return
-		
 	if target_panel.is_visible_in_tree():
 		reset_panels()
 		return
@@ -87,27 +76,6 @@ func _on_progress_full() -> void:
 	reset_panels()
 	get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
 
-#################### Ouverture des panels #######################
-func _on_btn_audit_ru_pressed() -> void:
-	open_panel(pnl_audit_ru)
-
-func _on_btn_audit_crous_pressed() -> void:
-	open_panel(pnl_audit_crous)
-
-func _on_btn_audit_bu_pressed() -> void:
-	open_panel(pnl_audit_bu)
-
-func _on_btn_audit_matos_info_pressed() -> void:
-	open_panel(pnl_audit_matos_info)
-
-func _on_btn_audit_or_insert_pro_pressed() -> void:
-	open_panel(pnl_audit_or_insert_pro)
-
-func _on_btn_audit_sante_pressed() -> void:
-	open_panel(pnl_audit_sante)
-
-func _on_btn_audit_serv_admin_pressed() -> void:
-	open_panel(pnl_audit_serv_admin)
-
-func _on_btn_audit_suaps_pressed() -> void:
-	open_panel(pnl_audit_suaps)
+######################## Panel audit ###########################
+func _on_btn_audit_pressed() -> void:
+	open_panel(pnl_realisation_audit)
