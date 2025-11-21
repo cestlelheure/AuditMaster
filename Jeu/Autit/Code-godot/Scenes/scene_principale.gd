@@ -2,14 +2,14 @@ extends Control
 
 #region --- RÉFÉRENCES UI ---
 # Conteneurs principaux
-@onready var main_btns: HBoxContainer = $TextureRect/MainBtns
-@onready var conteneur_boutons: Control = $TextureRect/Control_boutons_audit
-@onready var progress_bar: ProgressBar = $TextureRect/ProgressBar
+@onready var main_btns: HBoxContainer = $FondSceneP/MainBtns
+@onready var conteneur_boutons: Control = $FondSceneP/Control_boutons_audit
+@onready var progress_bar: ProgressBar = $FondSceneP/ProgressBar
 
 # Panels (Popups)
-@onready var panel_aide: Panel = $TextureRect/MainBtns/btnHelp/PanelAide
-@onready var panel_options: Panel = $TextureRect/MainBtns/btnOptions/PanelOptions
-@onready var panel_quitter: Panel = $TextureRect/MainBtns/btnToMenu/PanelQuitter
+@onready var panel_aide: Panel = $FondSceneP/MainBtns/btnHelp/PanelAide
+@onready var panel_options: Panel = $FondSceneP/MainBtns/btnOptions/PanelOptions
+@onready var panel_quitter: Panel = $FondSceneP/MainBtns/btnToMenu/PanelQuitter
 @onready var pnl_realisation_audit: Panel = $PnlRealisationAudit
 
 # QCM
