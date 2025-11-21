@@ -1,7 +1,8 @@
-[gd_scene load_steps=22 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=21 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
+[ext_resource type="Texture2D" uid="uid://cbwmjsjv5lxnb" path="res://Assets/Images/Fonds/FondP.jpg" id="3_fm3rw"]
 [ext_resource type="Script" uid="uid://di3hxry2bcwer" path="res://Scenes/audio_control.gd" id="4_rok6q"]
 [ext_resource type="Script" uid="uid://jbyjkjhxtcbp" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
 [ext_resource type="Texture2D" uid="uid://c753bueb82o6t" path="res://Assets/Images/Pôles/RU.png" id="6_3epop"]
@@ -14,13 +15,6 @@
 [ext_resource type="Texture2D" uid="uid://cgno2skulme6k" path="res://Assets/Images/Pôles/Services_administratifs.png" id="12_jol01"]
 [ext_resource type="Texture2D" uid="uid://hfjub3u4t4k" path="res://Assets/Images/Pôles/SUAPS(services sportifs).png" id="13_qasy3"]
 [ext_resource type="Texture2D" uid="uid://ca3vnppj72ccl" path="res://Assets/Images/Fonds/background_choix_personnage.png" id="14_kglot"]
-
-[sub_resource type="Gradient" id="Gradient_23qug"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_t2pxv"]
-gradient = SubResource("Gradient_23qug")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s5k2"]
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
@@ -64,20 +58,20 @@ script = ExtResource("1_t2pxv")
 stream = ExtResource("3_acu7q")
 bus = &"AmbiantMusic"
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="FondSceneP" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture1D_t2pxv")
+texture = ExtResource("3_fm3rw")
 
-[node name="Control_boutons_audit" type="Control" parent="TextureRect"]
+[node name="Control_boutons_audit" type="Control" parent="FondSceneP"]
 layout_mode = 1
 anchors_preset = 0
 
-[node name="Audit CROUS" type="TextureButton" parent="TextureRect/Control_boutons_audit"]
+[node name="Audit CROUS" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
 offset_left = 720.0
 offset_top = 273.0
@@ -87,7 +81,7 @@ texture_normal = ExtResource("7_kglot")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Audit BU" type="TextureButton" parent="TextureRect/Control_boutons_audit"]
+[node name="Audit BU" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 light_mask = 2
 visibility_layer = 2
 layout_mode = 0
@@ -99,7 +93,7 @@ texture_normal = ExtResource("8_fm3rw")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Audit Materiel informatique" type="TextureButton" parent="TextureRect/Control_boutons_audit"]
+[node name="Audit Materiel informatique" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
 offset_left = 105.0
 offset_top = 420.0
@@ -109,7 +103,7 @@ texture_normal = ExtResource("9_bv5cm")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Audit RU" type="TextureButton" parent="TextureRect/Control_boutons_audit"]
+[node name="Audit RU" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
 offset_left = 117.0
 offset_top = 153.0
@@ -119,7 +113,7 @@ texture_normal = ExtResource("6_3epop")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Audit orientation-insertion pro" type="TextureButton" parent="TextureRect/Control_boutons_audit"]
+[node name="Audit orientation-insertion pro" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
 offset_left = 513.0
 offset_top = 130.0
@@ -129,7 +123,7 @@ texture_normal = ExtResource("10_wj60q")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Audit santé" type="TextureButton" parent="TextureRect/Control_boutons_audit"]
+[node name="Audit santé" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
 offset_left = 887.0
 offset_top = 424.0
@@ -139,7 +133,7 @@ texture_normal = ExtResource("11_fh0lf")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Audit services admins" type="TextureButton" parent="TextureRect/Control_boutons_audit"]
+[node name="Audit services admins" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
 offset_left = 950.0
 offset_top = 149.0
@@ -149,7 +143,7 @@ texture_normal = ExtResource("12_jol01")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Audit SUAPS" type="TextureButton" parent="TextureRect/Control_boutons_audit"]
+[node name="Audit SUAPS" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
 offset_left = 564.0
 offset_top = 456.0
@@ -159,7 +153,7 @@ texture_normal = ExtResource("13_qasy3")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="MainBtns" type="HBoxContainer" parent="TextureRect"]
+[node name="MainBtns" type="HBoxContainer" parent="FondSceneP"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -168,12 +162,12 @@ offset_left = -410.80005
 offset_bottom = 79.0
 grow_horizontal = 0
 
-[node name="btnHelp" type="Button" parent="TextureRect/MainBtns"]
+[node name="btnHelp" type="Button" parent="FondSceneP/MainBtns"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "HELP"
 
-[node name="PanelAide" type="Panel" parent="TextureRect/MainBtns/btnHelp"]
+[node name="PanelAide" type="Panel" parent="FondSceneP/MainBtns/btnHelp"]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -189,7 +183,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7s5k2")
 
-[node name="lbl_title_help" type="Label" parent="TextureRect/MainBtns/btnHelp/PanelAide"]
+[node name="lbl_title_help" type="Label" parent="FondSceneP/MainBtns/btnHelp/PanelAide"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -200,7 +194,7 @@ text = "Bulle d'aide"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="btnRetour" type="Button" parent="TextureRect/MainBtns/btnHelp/PanelAide"]
+[node name="btnRetour" type="Button" parent="FondSceneP/MainBtns/btnHelp/PanelAide"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -217,12 +211,12 @@ theme_override_font_sizes/font_size = 32
 text = "Retour"
 expand_icon = true
 
-[node name="btnOptions" type="Button" parent="TextureRect/MainBtns"]
+[node name="btnOptions" type="Button" parent="FondSceneP/MainBtns"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "OPTIONS"
 
-[node name="PanelOptions" type="Panel" parent="TextureRect/MainBtns/btnOptions"]
+[node name="PanelOptions" type="Panel" parent="FondSceneP/MainBtns/btnOptions"]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -238,7 +232,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2pwh4")
 
-[node name="lbl_title_options" type="Label" parent="TextureRect/MainBtns/btnOptions/PanelOptions"]
+[node name="lbl_title_options" type="Label" parent="FondSceneP/MainBtns/btnOptions/PanelOptions"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -249,7 +243,7 @@ text = "Options"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="btnRetour" type="Button" parent="TextureRect/MainBtns/btnOptions/PanelOptions"]
+[node name="btnRetour" type="Button" parent="FondSceneP/MainBtns/btnOptions/PanelOptions"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -266,7 +260,7 @@ theme_override_font_sizes/font_size = 32
 text = "Retour"
 expand_icon = true
 
-[node name="AudioControl" type="HSlider" parent="TextureRect/MainBtns/btnOptions/PanelOptions"]
+[node name="AudioControl" type="HSlider" parent="FondSceneP/MainBtns/btnOptions/PanelOptions"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -288,7 +282,7 @@ value = 0.5
 script = ExtResource("4_rok6q")
 audio_bus_name = "AmbiantMusic"
 
-[node name="cbtnPetitEcran" type="CheckButton" parent="TextureRect/MainBtns/btnOptions/PanelOptions"]
+[node name="cbtnPetitEcran" type="CheckButton" parent="FondSceneP/MainBtns/btnOptions/PanelOptions"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -305,7 +299,7 @@ theme_override_font_sizes/font_size = 29
 text = "Petit écran"
 script = ExtResource("5_6f48g")
 
-[node name="IconeSon" type="TextureRect" parent="TextureRect/MainBtns/btnOptions/PanelOptions"]
+[node name="IconeSon" type="TextureRect" parent="FondSceneP/MainBtns/btnOptions/PanelOptions"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -321,13 +315,13 @@ grow_vertical = 2
 texture = ExtResource("6_7s5k2")
 expand_mode = 2
 
-[node name="btnToMenu" type="Button" parent="TextureRect/MainBtns"]
+[node name="btnToMenu" type="Button" parent="FondSceneP/MainBtns"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "QUITTER"
 expand_icon = true
 
-[node name="PanelQuitter" type="Panel" parent="TextureRect/MainBtns/btnToMenu"]
+[node name="PanelQuitter" type="Panel" parent="FondSceneP/MainBtns/btnToMenu"]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -343,7 +337,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
 
-[node name="lbl_title_quitter" type="Label" parent="TextureRect/MainBtns/btnToMenu/PanelQuitter"]
+[node name="lbl_title_quitter" type="Label" parent="FondSceneP/MainBtns/btnToMenu/PanelQuitter"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -354,7 +348,7 @@ text = "Quitter"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="lbl_confirmation" type="Label" parent="TextureRect/MainBtns/btnToMenu/PanelQuitter"]
+[node name="lbl_confirmation" type="Label" parent="FondSceneP/MainBtns/btnToMenu/PanelQuitter"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -372,7 +366,7 @@ text = "Êtes vous sûr de vouloir quitter ?
 (Aucune donnée ne sera sauvegardée)"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect/MainBtns/btnToMenu/PanelQuitter"]
+[node name="HBoxContainer" type="HBoxContainer" parent="FondSceneP/MainBtns/btnToMenu/PanelQuitter"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -386,19 +380,19 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="btnOui" type="Button" parent="TextureRect/MainBtns/btnToMenu/PanelQuitter/HBoxContainer"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Oui"
-expand_icon = true
-
-[node name="btnNon" type="Button" parent="TextureRect/MainBtns/btnToMenu/PanelQuitter/HBoxContainer"]
+[node name="btnNon" type="Button" parent="FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Non"
 expand_icon = true
 
-[node name="ProgressBar" type="ProgressBar" parent="TextureRect"]
+[node name="btnOui" type="Button" parent="FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Oui"
+expand_icon = true
+
+[node name="ProgressBar" type="ProgressBar" parent="FondSceneP"]
 layout_mode = 1
 offset_left = 28.0
 offset_top = 21.0
@@ -406,6 +400,7 @@ offset_right = 315.0
 offset_bottom = 78.0
 
 [node name="QCM" type="TextureRect" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 310.0
 offset_top = 122.0
@@ -428,7 +423,7 @@ text = "Bibliothèque universitaire"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="lbl_confirmation" type="Label" parent="QCM"]
+[node name="lblQuestionQcm" type="Label" parent="QCM"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -436,14 +431,109 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -175.0
-offset_top = -28.5
+offset_top = -122.5
 offset_right = 175.0
-offset_bottom = 28.5
+offset_bottom = -65.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 19
-text = "Test"
+text = "La vrai et unique question que tout le monde se pose est : 
+Farouk est-il vraiment homosexuel ?"
 horizontal_alignment = 1
+
+[node name="VBoxRepQCM" type="VBoxContainer" parent="QCM"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -248.0
+offset_top = -35.5
+offset_right = 248.0
+offset_bottom = 122.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="btnRep1" type="Button" parent="QCM/VBoxRepQCM"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="lblRep1" type="Label" parent="QCM/VBoxRepQCM/btnRep1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.5
+offset_top = -11.5
+offset_right = 49.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Il est sus sah"
+
+[node name="btnRep2" type="Button" parent="QCM/VBoxRepQCM"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="lblRep2" type="Label" parent="QCM/VBoxRepQCM/btnRep2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -11.5
+offset_right = 88.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Il est completemnt gay"
+
+[node name="btnRep3" type="Button" parent="QCM/VBoxRepQCM"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="lblRep3" type="Label" parent="QCM/VBoxRepQCM/btnRep3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -11.5
+offset_right = 115.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Il aime trop manger des pieds"
+
+[node name="btnRep4" type="Button" parent="QCM/VBoxRepQCM"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="lblRep4" type="Label" parent="QCM/VBoxRepQCM/btnRep4"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -223.0
+offset_top = -11.5
+offset_right = 223.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Je sais pas vraiment, je crois qu'il drague plus les animaux"
 
 [node name="HBoxBtnsQCM" type="HBoxContainer" parent="QCM"]
 layout_mode = 1
@@ -460,6 +550,12 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
+[node name="btnRetourQCM" type="Button" parent="QCM/HBoxBtnsQCM"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Retour"
+expand_icon = true
+
 [node name="btnValiderQCM" type="Button" parent="QCM/HBoxBtnsQCM"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -467,30 +563,24 @@ text = "Valider
 "
 expand_icon = true
 
-[node name="btnRetourQCM" type="Button" parent="QCM/HBoxBtnsQCM"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Retour"
-expand_icon = true
-
-[connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit CROUS" to="." method="_on_btn_audit_pressed"]
-[connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit BU" to="." method="_on_btn_audit_pressed"]
-[connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit Materiel informatique" to="." method="_on_btn_audit_pressed"]
-[connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit RU" to="." method="_on_btn_audit_pressed"]
-[connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit orientation-insertion pro" to="." method="_on_btn_audit_pressed"]
-[connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit santé" to="." method="_on_btn_audit_pressed"]
-[connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit services admins" to="." method="_on_btn_audit_pressed"]
-[connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit SUAPS" to="." method="_on_btn_audit_pressed"]
-[connection signal="pressed" from="TextureRect/MainBtns/btnHelp" to="." method="_on_btn_help_pressed"]
-[connection signal="pressed" from="TextureRect/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="open_panel"]
-[connection signal="pressed" from="TextureRect/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
-[connection signal="pressed" from="TextureRect/MainBtns/btnOptions" to="." method="_on_btn_options_pressed"]
-[connection signal="pressed" from="TextureRect/MainBtns/btnOptions/PanelOptions/btnRetour" to="." method="_on_btn_retour_options_pressed"]
-[connection signal="value_changed" from="TextureRect/MainBtns/btnOptions/PanelOptions/AudioControl" to="TextureRect/MainBtns/btnOptions/PanelOptions/AudioControl" method="_on_value_changed"]
-[connection signal="toggled" from="TextureRect/MainBtns/btnOptions/PanelOptions/cbtnPetitEcran" to="TextureRect/MainBtns/btnOptions/PanelOptions/cbtnPetitEcran" method="_on_toggled"]
-[connection signal="pressed" from="TextureRect/MainBtns/btnToMenu" to="." method="_on_btn_quitter_pressed"]
-[connection signal="pressed" from="TextureRect/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
-[connection signal="pressed" from="TextureRect/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnNon" to="." method="_on_btn_quitter_non_pressed"]
-[connection signal="value_changed" from="TextureRect/ProgressBar" to="." method="_on_progress_bar_value_changed"]
-[connection signal="pressed" from="QCM/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
+[connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit CROUS" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit BU" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit Materiel informatique" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit RU" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit orientation-insertion pro" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit santé" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit services admins" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit SUAPS" to="." method="_on_btn_audit_pressed"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnHelp" to="." method="_on_btn_help_pressed"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="open_panel"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnOptions" to="." method="_on_btn_options_pressed"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnOptions/PanelOptions/btnRetour" to="." method="_on_btn_retour_options_pressed"]
+[connection signal="value_changed" from="FondSceneP/MainBtns/btnOptions/PanelOptions/AudioControl" to="FondSceneP/MainBtns/btnOptions/PanelOptions/AudioControl" method="_on_value_changed"]
+[connection signal="toggled" from="FondSceneP/MainBtns/btnOptions/PanelOptions/cbtnPetitEcran" to="FondSceneP/MainBtns/btnOptions/PanelOptions/cbtnPetitEcran" method="_on_toggled"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnToMenu" to="." method="_on_btn_quitter_pressed"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnNon" to="." method="_on_btn_quitter_non_pressed"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
+[connection signal="value_changed" from="FondSceneP/ProgressBar" to="." method="_on_progress_bar_value_changed"]
 [connection signal="pressed" from="QCM/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
+[connection signal="pressed" from="QCM/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
