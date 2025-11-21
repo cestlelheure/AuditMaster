@@ -1,6 +1,6 @@
 extends Control
 
-func _ready():
+func _ready() -> void: 
 	$lblExpert.visible = false
 	$lblGenie.visible = false
 	$lblVeteran.visible = false
@@ -8,7 +8,7 @@ func _ready():
 	$btnAnnuler.visible = false
 	$btnValider.visible = false
 
-func nvLbl():
+func nvLbl() -> void:
 	$lblExpert.visible = false
 	$lblGenie.visible = false
 	$lblVeteran.visible = false

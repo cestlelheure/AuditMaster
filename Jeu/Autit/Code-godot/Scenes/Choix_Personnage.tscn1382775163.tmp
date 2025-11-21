@@ -155,6 +155,7 @@ alignment = 1
 [node name="BtnExpert" type="Button" parent="VboxDesHbox/HboxBoutons"]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 0.98333335, 0, 1)
 text = "Expert analytique"
 
 [node name="BtnGenie" type="Button" parent="VboxDesHbox/HboxBoutons"]
