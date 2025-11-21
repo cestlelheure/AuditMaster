@@ -473,7 +473,6 @@ theme_override_font_sizes/font_size = 32
 text = "Retour"
 expand_icon = true
 
-<<<<<<< HEAD
 [connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit CROUS" to="." method="_on_btn_audit_pressed"]
 [connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit BU" to="." method="_on_btn_audit_pressed"]
 [connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit Materiel informatique" to="." method="_on_btn_audit_pressed"]
@@ -482,94 +481,9 @@ expand_icon = true
 [connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit santé" to="." method="_on_btn_audit_pressed"]
 [connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit services admins" to="." method="_on_btn_audit_pressed"]
 [connection signal="pressed" from="TextureRect/Control_boutons_audit/Audit SUAPS" to="." method="_on_btn_audit_pressed"]
-=======
-[node name="btnAuditCROUS" type="TextureButton" parent="."]
-layout_mode = 0
-offset_left = 865.0
-offset_top = 209.0
-offset_right = 1026.0
-offset_bottom = 357.0
-texture_normal = ExtResource("7_kglot")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="btnAuditBU" type="TextureButton" parent="."]
-light_mask = 2
-visibility_layer = 2
-layout_mode = 0
-offset_left = 380.0
-offset_top = 273.0
-offset_right = 541.0
-offset_bottom = 421.0
-texture_normal = ExtResource("8_fm3rw")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="btnAuditMATOS_INFO" type="TextureButton" parent="."]
-layout_mode = 0
-offset_left = 198.0
-offset_top = 404.0
-offset_right = 359.0
-offset_bottom = 552.0
-texture_normal = ExtResource("9_bv5cm")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="btnAuditRU" type="TextureButton" parent="."]
-layout_mode = 0
-offset_left = 159.0
-offset_top = 181.0
-offset_right = 320.0
-offset_bottom = 329.0
-texture_normal = ExtResource("6_3epop")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="btnAuditOR_INSERT_PRO" type="TextureButton" parent="."]
-layout_mode = 1
-anchors_preset = -1
-offset_left = 523.0
-offset_top = 100.0
-offset_right = 684.0
-offset_bottom = 248.0
-texture_normal = ExtResource("10_wj60q")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="btnAuditSANTE" type="TextureButton" parent="."]
-layout_mode = 0
-offset_left = 895.0
-offset_top = 471.0
-offset_right = 1056.0
-offset_bottom = 619.0
-texture_normal = ExtResource("11_fh0lf")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="btnAuditSERV_ADMIN" type="TextureButton" parent="."]
-layout_mode = 0
-offset_left = 940.0
-offset_top = 338.0
-offset_right = 1101.0
-offset_bottom = 486.0
-texture_normal = ExtResource("12_jol01")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="btnAuditSUAPS" type="TextureButton" parent="."]
-layout_mode = 0
-offset_left = 664.0
-offset_top = 319.0
-offset_right = 825.0
-offset_bottom = 467.0
-texture_normal = ExtResource("13_qasy3")
-ignore_texture_size = true
-stretch_mode = 5
-
->>>>>>> 2d68a0d72857936ebe199a2ff4d4646996870a3b
 [connection signal="pressed" from="TextureRect/MainBtns/btnHelp" to="." method="_on_btn_help_pressed"]
-[connection signal="pressed" from="TextureRect/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
 [connection signal="pressed" from="TextureRect/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="open_panel"]
+[connection signal="pressed" from="TextureRect/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
 [connection signal="pressed" from="TextureRect/MainBtns/btnOptions" to="." method="_on_btn_options_pressed"]
 [connection signal="pressed" from="TextureRect/MainBtns/btnOptions/PanelOptions/btnRetour" to="." method="_on_btn_retour_options_pressed"]
 [connection signal="value_changed" from="TextureRect/MainBtns/btnOptions/PanelOptions/AudioControl" to="TextureRect/MainBtns/btnOptions/PanelOptions/AudioControl" method="_on_value_changed"]
