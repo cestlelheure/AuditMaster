@@ -155,21 +155,25 @@ alignment = 1
 [node name="BtnExpert" type="Button" parent="VboxDesHbox/HboxBoutons"]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(0.14370614, 0.37859094, 1, 1)
 text = "Expert analytique"
 
 [node name="BtnGenie" type="Button" parent="VboxDesHbox/HboxBoutons"]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(0.14370614, 0.37859094, 1, 1)
 text = "Génie"
 
 [node name="BtnVeteran" type="Button" parent="VboxDesHbox/HboxBoutons"]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(0.14370614, 0.37859094, 1, 1)
 text = "Vétéran"
 
 [node name="BtnSocial" type="Button" parent="VboxDesHbox/HboxBoutons"]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(0.14370614, 0.37859094, 1, 1)
 text = "Social et aimable"
 
 [node name="Label4" type="Label" parent="VboxDesHbox"]
