@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://25lwqnwc0vef"]
+[gd_scene load_steps=7 format=3 uid="uid://b6vvdfqt0cwk0"]
 
 [ext_resource type="Texture2D" uid="uid://b0vjj01qmau0p" path="res://Images/T3_expert_analytique.png" id="1_23r3i"]
 [ext_resource type="Script" uid="uid://bagshw3rad6yl" path="res://Scenes/choix_personnage.gd" id="1_jyvlr"]
