@@ -1,9 +1,12 @@
 # PlayerStats.gd
 extends Node
 
-# Signaux pour prévenir les autres scripts (Barre de progression, Labels...)
+# Signaux
 signal stats_updated(competence, credibilite)
-signal audit_reussi # Ce signal sera capté pour augmenter la ProgressBar
+signal audit_reussi
+
+# --- DONNÉES DU JOUEUR ---
+var personnage_choisi = "" # <-- NOUVELLE VARIABLE pour stocker le choix (Expert, Social, etc.)
 
 # --- CONFIGURATION INITIALE ---
 var competence_initiale = 10
@@ -14,40 +17,61 @@ var competence = competence_initiale
 var credibilite = credibilite_initiale
 
 # --- MÉMOIRE DU JEU ---
-# Liste pour stocker les ID des bâtiments déjà validés (ex: ["resto_u", "bibliotheque"])
 var audits_reussis = []
 
-# Fonction pour modifier les points (en positif ou négatif)
+# Fonction pour appliquer les bonus selon le personnage choisi
+# À appeler au tout début de la scène principale (_ready de main.gd)
+func appliquer_bonus_demarrage():
+	match personnage_choisi:
+		"Expert":
+			# L'Expert commence avec un gros bonus de compétence
+			competence += 5
+			print("Bonus Expert appliqué : +5 Compétence")
+		"Social":
+			# Le Social commence avec un gros bonus de crédibilité
+			credibilite += 5
+			print("Bonus Social appliqué : +5 Crédibilité")
+		"Veteran":
+			# Le Vétéran est équilibré
+			competence += 3
+			credibilite += 3
+			print("Bonus Vétéran appliqué : +3 partout")
+		"Genie":
+			# Le Génie est très fort mais peut-être arrogant (malus crédibilité ?)
+			competence += 8
+			credibilite -= 2
+			print("Bonus Génie appliqué : +8 Comp / -2 Cred")
+	
+	# On met à jour l'affichage tout de suite
+	emit_signal("stats_updated", competence, credibilite)
+
+# Fonction pour modifier les points
 func modifier_stats(comp_diff: int, cred_diff: int) -> void:
 	competence += comp_diff
 	credibilite += cred_diff
 	
-	# Règle importante : On ne descend jamais en dessous du niveau initial
+	# On ne descend jamais en dessous du niveau initial (10)
 	if competence < competence_initiale: competence = competence_initiale
 	if credibilite < credibilite_initiale: credibilite = credibilite_initiale
 	
-	# On prévient l'interface que les chiffres ont changé
 	emit_signal("stats_updated", competence, credibilite)
 
-# Fonction appelée quand un audit est réussi (QCM validé)
+# Fonction audit réussi
 func completer_audit(building_id: String) -> void:
-	# Si ce bâtiment n'est pas déjà dans la liste des succès
 	if not building_id in audits_reussis:
-		# On l'ajoute à la liste
 		audits_reussis.append(building_id)
-		# On envoie le signal pour que la barre de progression augmente
 		emit_signal("audit_reussi")
 
-# Fonction utilitaire pour savoir si un bâtiment est déjà fini (pour griser le bouton)
+# Vérification
 func a_deja_reussi(building_id: String) -> bool:
 	return building_id in audits_reussis
 
-# Fonction pour remettre le jeu à zéro (bouton "Rejouer" ou retour Accueil)
+# Reset complet
 func reset_stats() -> void:
 	competence = competence_initiale
 	credibilite = credibilite_initiale
 	audits_reussis.clear()
+	personnage_choisi = "" # On oublie le personnage
 	
 	emit_signal("stats_updated", competence, credibilite)
-	# Note : La barre de progression devra être remise à 0 manuellement dans la scène principale
-	# ou via un signal dédié si besoin.
+	emit_signal("audit_reussi")
