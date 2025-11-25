@@ -41,7 +41,8 @@ func appliquer_bonus_demarrage():
 			competence += 8
 			credibilite -= 2
 			print("Bonus Génie appliqué : +8 Comp / -2 Cred")
-	
+	competence_initiale = competence
+	credibilite_initiale = credibilite
 	# On met à jour l'affichage tout de suite
 	emit_signal("stats_updated", competence, credibilite)
 

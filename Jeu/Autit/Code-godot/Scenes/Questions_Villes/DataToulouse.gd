@@ -9,6 +9,7 @@ var data = {
 			"requis": {"competence": 5, "credibilite": 0},
 			"recompense": {"competence": 5, "credibilite": 5},
 			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Audit du Restaurant Universitaire. Votre mission est de vérifier le respect des normes d'hygiène (HACCP), la bonne application de la tarification sociale et le fonctionnement des moyens de paiement.",
 			"questions": [
 				{
 					"question": "Combien coûte le repas social au RU pour un boursier ?",
@@ -28,6 +29,7 @@ var data = {
 			"requis": {"competence": 5, "credibilite": 5},
 			"recompense": {"competence": 5, "credibilite": 5},
 			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Audit de la Bibliothèque Universitaire. Contrôlez les règles d'emprunt des ouvrages, le respect du silence dans les salles de lecture et l'accès aux ressources numériques.",
 			"questions": [
 				{
 					"question": "L'inscription à la BU est-elle payante ?",
@@ -41,6 +43,7 @@ var data = {
 			"requis": {"competence": 5, "credibilite": 0},
 			"recompense": {"competence": 5, "credibilite": 5},
 			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Audit des installations sportives (SUAPS). Inspectez la sécurité des équipements, les conditions d'accès pour les étudiants et la couverture des risques en pratique libre.",
 			"questions": [
 				{
 					"question": "Faut-il des baskets propres pour entrer ?",
@@ -54,6 +57,7 @@ var data = {
 			"requis": {"competence": 10, "credibilite": 5},
 			"recompense": {"competence": 5, "credibilite": 5},
 			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Audit des Services Administratifs. Vérifiez l'efficacité des procédures d'inscription, la gestion des bourses et la transparence des instances décisionnelles (CA, CFVU).",
 			"questions": [
 				{
 					"question": "Où trouve-t-on son certificat de scolarité ?",
@@ -67,6 +71,7 @@ var data = {
 			"requis": {"competence": 5, "credibilite": 10},
 			"recompense": {"competence": 5, "credibilite": 5},
 			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Audit du Service de Santé (SSU). Assurez-vous du strict respect du secret médical, de la gestion sécurisée des déchets de soins (DASRI) et de l'accès gratuit aux soins.",
 			"questions": [
 				{
 					"question": "L'infirmière peut-elle donner des médicaments ?",
@@ -80,6 +85,7 @@ var data = {
 			"requis": {"competence": 10, "credibilite": 0},
 			"recompense": {"competence": 10, "credibilite": 5},
 			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Audit du Parc Informatique. Vérifiez la sécurité du réseau (Wifi), la protection des données personnelles (RGPD) et le respect de la charte informatique par les usagers.",
 			"questions": [
 				{
 					"question": "Peut-on installer des jeux sur les PC de la fac ?",
@@ -93,6 +99,7 @@ var data = {
 			"requis": {"competence": 5, "credibilite": 5},
 			"recompense": {"competence": 5, "credibilite": 5},
 			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Audit des Résidences Universitaires. Contrôlez la conformité des normes incendie, les règles de vie commune et les procédures légales d'entrée et de sortie des lieux.",
 			"questions": [
 				{
 					"question": "A-t-on le droit de fumer dans sa chambre ?",
@@ -106,6 +113,7 @@ var data = {
 			"requis": {"competence": 0, "credibilite": 5},
 			"recompense": {"competence": 10, "credibilite": 0},
 			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Audit du Service d'Orientation et Insertion. Évaluez la qualité de l'accompagnement des étudiants, la gestion administrative des stages et l'aide à la poursuite d'études.",
 			"questions": [
 				{
 					"question": "Qui aide à faire un CV ?",

@@ -33,8 +33,8 @@ extends Control
 
 @onready var btn_go_qcm: Button = $DescAudit/HBoxBtnsDescriptionAudit/BtnGoQCM
 @onready var btn_retour_desc: Button = $DescAudit/HBoxBtnsDescriptionAudit/btnRetourEcranP
-@onready var lbl_desc_titre: Label = $DescAudit/LblTitre 
-@onready var lbl_desc_texte: Label = $DescAudit/LblDescription
+@onready var lbl_desc_titre: Label = $DescAudit/lbl_title_audit
+@onready var lbl_desc_texte: Label = $DescAudit/lbl_desc_audit
 #endregion
 
 #region --- 2. DONNÉES ---
@@ -114,6 +114,7 @@ func _on_batiment_click(nom_du_bouton: String) -> void:
 	
 	if id_batiment == null: return
 	
+	# 1. Si c'est déjà fait, on arrête tout de suite
 	if PlayerStats.a_deja_reussi(id_batiment):
 		if echec_popup: echec_popup.afficher("Déjà audité avec succès !")
 		return
@@ -121,18 +122,25 @@ func _on_batiment_click(nom_du_bouton: String) -> void:
 	var data = QuestionManager.get_building_data(id_batiment)
 	if data == null: return
 
-	if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
-		nom_audit = id_batiment
-		open_desc_audit(id_batiment)
-	else:
-		var msg = "Niveau insuffisant !\nRequis : Comp %d | Créd %d" % [data.requis.competence, data.requis.credibilite]
-		if echec_popup: echec_popup.afficher(msg)
+	# 2. ON OUVRE LA DESCRIPTION DIRECTEMENT (Sans vérifier les stats)
+	nom_audit = id_batiment
+	afficher_description(id_batiment, data)
+			
+func afficher_description(id_batiment: String, data: Dictionary) -> void:
+	reset_affichage()
+	
+	var popup_desc = $DescAudit
+	var lbl_titre = $DescAudit/lbl_title_audit
+	var lbl_desc = $DescAudit/lbl_desc_audit
+	
+	if popup_desc:
+		popup_desc.visible = true
+		lbl_titre.text = "Audit : " + id_batiment.capitalize().replace("_", " ")
 		
-		var btn = conteneur_boutons.get_node(nom_du_bouton)
-		if btn:
-			btn.disabled = true
-			await get_tree().create_timer(2.0).timeout
-			btn.disabled = false
+		if data.has("description"):
+			lbl_desc.text = data["description"]
+		else:
+			lbl_desc.text = "Aucune description disponible."
 
 func open_desc_audit(id_batiment: String) -> void:
 	reset_affichage()
@@ -173,15 +181,30 @@ func _on_reponse_click(bouton: BaseButton) -> void:
 	bouton.modulate = Color(1, 1, 0)
 
 func _on_btn_go_qcm_pressed() -> void:
-	# 1. On cache le panneau de description (ou tout via reset)
+	# 1. On ferme la description pour l'instant
 	reset_affichage()
 	
-	# 2. On lance le QCM avec le bâtiment sauvegardé dans 'nom_audit'
-	# (nom_audit a été rempli lors du _on_batiment_click)
-	if nom_audit != "":
+	# 2. On récupère les données du bâtiment en cours
+	var data = QuestionManager.get_building_data(nom_audit)
+	
+	# 3. LE TEST DE COMPÉTENCE SE FAIT ICI
+	if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
+		# --- SUCCÈS : ON LANCE LE QCM ---
 		open_qcm(nom_audit)
 	else:
-		print("Erreur : Aucun audit sélectionné")
+		# --- ÉCHEC : PÉNALITÉ ---
+		print("Échec de l'audit : Stats insuffisantes")
+		
+		# On applique la pénalité liée à l'échec de l'audit (définie dans le fichier Data)
+		var penalite = data.penalite
+		PlayerStats.modifier_stats(penalite.competence, penalite.credibilite)
+		
+		# On affiche le message d'erreur
+		var msg = "Audit refusé !\nVos compétences sont insuffisantes.\n\nRequis : Comp %d | Créd %d" % [data.requis.competence, data.requis.credibilite]
+		if echec_popup: echec_popup.afficher(msg)
+		
+		# (Optionnel) On bloque temporairement le bouton du bâtiment sur la carte
+		_bloquer_bouton_temporaire(nom_audit)
 
 func _on_btn_valider_final_pressed() -> void:
 	if reponse_selectionnee == "": return
@@ -292,3 +315,14 @@ func _animer_clignotement(btn, nom_btn):
 	tween.tween_property(btn, "modulate", Color(1, 1, 1), 0.8)
 	active_tweens[nom_btn] = tween
 #endregion
+
+func _bloquer_bouton_temporaire(id_batiment: String):
+	# On retrouve le bouton grâce à l'ID du bâtiment
+	for nom_btn_map in building_map.keys():
+		if building_map[nom_btn_map] == id_batiment:
+			for enfant in conteneur_boutons.get_children():
+				if enfant.name.begins_with(nom_btn_map):
+					enfant.disabled = true
+					await get_tree().create_timer(2.0).timeout
+					enfant.disabled = false
+					return
