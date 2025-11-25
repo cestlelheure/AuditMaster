@@ -217,6 +217,7 @@ theme_override_font_sizes/font_size = 32
 text = "OPTIONS"
 
 [node name="PanelOptions" type="Panel" parent="FondSceneP/MainBtns/btnOptions"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -321,6 +322,7 @@ text = "QUITTER"
 expand_icon = true
 
 [node name="PanelQuitter" type="Panel" parent="FondSceneP/MainBtns/btnToMenu"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -398,7 +400,6 @@ offset_right = 315.0
 offset_bottom = 78.0
 
 [node name="QCM" type="TextureRect" parent="."]
-visible = false
 layout_mode = 0
 offset_left = 310.0
 offset_top = 122.0
@@ -472,6 +473,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Il est sus sah"
+horizontal_alignment = 1
 
 [node name="btnRep2" type="Button" parent="QCM/VBoxRepQCM"]
 custom_minimum_size = Vector2(0, 35)
@@ -492,6 +494,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Il est completemnt gay"
+horizontal_alignment = 1
 
 [node name="btnRep3" type="Button" parent="QCM/VBoxRepQCM"]
 custom_minimum_size = Vector2(0, 35)
@@ -512,6 +515,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Il aime trop manger des pieds"
+horizontal_alignment = 1
 
 [node name="btnRep4" type="Button" parent="QCM/VBoxRepQCM"]
 custom_minimum_size = Vector2(0, 35)
@@ -532,6 +536,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Je sais pas vraiment, je crois qu'il drague plus les animaux"
+horizontal_alignment = 1
 
 [node name="HBoxBtnsQCM" type="HBoxContainer" parent="QCM"]
 layout_mode = 1
