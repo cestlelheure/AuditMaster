@@ -13,6 +13,7 @@ extends Control
 
 # QCM
 @onready var qcm: TextureRect = $QCM
+@onready var desc_audit: TextureRect = $DescAudit
 @onready var lbl_title_audit: Label = $QCM/lbl_title_audit
 @onready var lbl_question: Label = $QCM/lblQuestionQcm
 
@@ -29,6 +30,11 @@ extends Control
 	$QCM/VBoxRepQCM/btnRep3/lblRep3,
 	$QCM/VBoxRepQCM/btnRep4/lblRep4
 ]
+
+@onready var btn_go_qcm: Button = $DescAudit/HBoxBtnsDescriptionAudit/BtnGoQCM
+@onready var btn_retour_desc: Button = $DescAudit/HBoxBtnsDescriptionAudit/btnRetourEcranP
+@onready var lbl_desc_titre: Label = $DescAudit/LblTitre 
+@onready var lbl_desc_texte: Label = $DescAudit/LblDescription
 #endregion
 
 #region --- 2. DONNÉES ---
@@ -92,6 +98,10 @@ func connecter_boutons_menu() -> void:
 		$QCM/HBoxBtnsQCM/btnValiderQCM.pressed.connect(_on_btn_valider_final_pressed)
 	if not $QCM/HBoxBtnsQCM/btnRetourQCM.pressed.is_connected(reset_affichage):
 		$QCM/HBoxBtnsQCM/btnRetourQCM.pressed.connect(reset_affichage)
+	if btn_go_qcm and not btn_go_qcm.pressed.is_connected(_on_btn_go_qcm_pressed):
+		btn_go_qcm.pressed.connect(_on_btn_go_qcm_pressed)
+	if btn_retour_desc and not btn_retour_desc.pressed.is_connected(reset_affichage):
+		btn_retour_desc.pressed.connect(reset_affichage)
 #endregion
 
 #region --- 4. LOGIQUE DE JEU ---
@@ -113,7 +123,7 @@ func _on_batiment_click(nom_du_bouton: String) -> void:
 
 	if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
 		nom_audit = id_batiment
-		open_qcm(id_batiment)
+		open_desc_audit(id_batiment)
 	else:
 		var msg = "Niveau insuffisant !\nRequis : Comp %d | Créd %d" % [data.requis.competence, data.requis.credibilite]
 		if echec_popup: echec_popup.afficher(msg)
@@ -123,6 +133,19 @@ func _on_batiment_click(nom_du_bouton: String) -> void:
 			btn.disabled = true
 			await get_tree().create_timer(2.0).timeout
 			btn.disabled = false
+
+func open_desc_audit(id_batiment: String) -> void:
+	reset_affichage()
+	desc_audit.visible = true
+	
+	# Optionnel : Remplir les textes si tu as des Labels dans DescAudit
+	var data = QuestionManager.get_building_data(id_batiment)
+	if data:
+		# Adapte selon les noms de tes labels
+		if get_node_or_null("DescAudit/LblTitre"):
+			$DescAudit/LblTitre.text = "Audit : " + id_batiment.capitalize()
+		# if get_node_or_null("DescAudit/LblDescription"):
+		#     $DescAudit/LblDescription.text = data.description
 
 func open_qcm(id_batiment: String) -> void:
 	reset_affichage()
@@ -149,6 +172,17 @@ func _on_reponse_click(bouton: BaseButton) -> void:
 	for b in qcm_btns: b.modulate = Color(1, 1, 1)
 	bouton.modulate = Color(1, 1, 0)
 
+func _on_btn_go_qcm_pressed() -> void:
+	# 1. On cache le panneau de description (ou tout via reset)
+	reset_affichage()
+	
+	# 2. On lance le QCM avec le bâtiment sauvegardé dans 'nom_audit'
+	# (nom_audit a été rempli lors du _on_batiment_click)
+	if nom_audit != "":
+		open_qcm(nom_audit)
+	else:
+		print("Erreur : Aucun audit sélectionné")
+
 func _on_btn_valider_final_pressed() -> void:
 	if reponse_selectionnee == "": return
 	var data_batiment = QuestionManager.get_building_data(nom_audit)
@@ -173,7 +207,7 @@ func _on_btn_valider_final_pressed() -> void:
 
 #region --- 5. VISUEL & ANIMATIONS ---
 func reset_affichage() -> void:
-	var overlays = [panel_aide, panel_options, panel_quitter, pnl_realisation_audit, qcm]
+	var overlays = [panel_aide, panel_options, panel_quitter, pnl_realisation_audit, qcm, desc_audit]
 	for item in overlays:
 		if item: item.visible = false
 
