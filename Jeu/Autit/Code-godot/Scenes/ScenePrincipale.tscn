@@ -399,12 +399,96 @@ offset_top = 21.0
 offset_right = 315.0
 offset_bottom = 78.0
 
+[node name="DescAudit" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -285.0
+offset_top = -210.5
+offset_right = 285.0
+offset_bottom = 210.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_kglot")
+expand_mode = 2
+
+[node name="lbl_title_audit" type="Label" parent="DescAudit"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.5
+offset_right = 200.5
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Bibliothèque universitaire"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_desc_audit" type="Label" parent="DescAudit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.5
+offset_top = -44.0
+offset_right = 200.5
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Description de l'audit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxBtnsDescriptionAudit" type="HBoxContainer" parent="DescAudit"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -183.0
+offset_top = -64.0
+offset_right = 184.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="btnRetourEcranP" type="Button" parent="DescAudit/HBoxBtnsDescriptionAudit"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Retour"
+expand_icon = true
+
+[node name="btnGoQCM" type="Button" parent="DescAudit/HBoxBtnsDescriptionAudit"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Valider
+"
+expand_icon = true
+
 [node name="QCM" type="TextureRect" parent="."]
-layout_mode = 0
-offset_left = 310.0
-offset_top = 122.0
-offset_right = 880.0
-offset_bottom = 543.0
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -285.0
+offset_top = -210.5
+offset_right = 285.0
+offset_bottom = 210.5
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("14_kglot")
 expand_mode = 2
 
@@ -585,5 +669,7 @@ expand_icon = true
 [connection signal="pressed" from="FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnNon" to="." method="_on_btn_quitter_non_pressed"]
 [connection signal="pressed" from="FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
 [connection signal="value_changed" from="FondSceneP/ProgressBar" to="." method="_on_progress_bar_value_changed"]
+[connection signal="pressed" from="DescAudit/HBoxBtnsDescriptionAudit/btnRetourEcranP" to="." method="reset_affichage"]
+[connection signal="pressed" from="DescAudit/HBoxBtnsDescriptionAudit/btnGoQCM" to="." method="_on_btn_go_qcm_pressed"]
 [connection signal="pressed" from="QCM/HBoxBtnsQCM/btnRetourQCM" to="." method="_on_btn_retour_qcm_pressed"]
 [connection signal="pressed" from="QCM/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_qcm_pressed"]
