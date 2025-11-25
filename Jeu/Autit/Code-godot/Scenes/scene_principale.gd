@@ -197,6 +197,7 @@ func _update_progress_logic():
 		get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
 
 # --- GESTION DES LUMIÈRES (CLIGNOTEMENT & GRIS) ---
+# C'est cette fonction qui gère les lumières
 func _update_visuel_boutons(comp, cred):
 	for nom_btn in building_map.keys():
 		var id_batiment = building_map[nom_btn]
@@ -220,11 +221,25 @@ func _update_visuel_boutons(comp, cred):
 			# CAS 2 : PAS ENCORE FAIT
 			else:
 				var data = QuestionManager.get_building_data(id_batiment)
-				if data and comp >= data.requis.competence and cred >= data.requis.credibilite:
-					# Accessible -> Clignote (Vert)
+				# Est-ce que le joueur a le niveau ?
+				var est_accessible = (data and comp >= data.requis.competence and cred >= data.requis.credibilite)
+				
+				if est_accessible:
 					btn_node.disabled = false
-					if not active_tweens.has(nom_btn):
-						_animer_clignotement(btn_node, nom_btn)
+					
+					# --- MODIFICATION SPÉCIALE GÉNIE ---
+					# Seul le Génie voit le clignotement des bâtiments accessibles
+					if PlayerStats.personnage_choisi == "Genie":
+						if not active_tweens.has(nom_btn):
+							_animer_clignotement(btn_node, nom_btn)
+					else:
+						# Les autres voient le bouton normal (Blanc fixe)
+						# On nettoie l'animation si elle existait
+						if active_tweens.has(nom_btn):
+							active_tweens[nom_btn].kill()
+							active_tweens.erase(nom_btn)
+						btn_node.modulate = Color(1, 1, 1, 1)
+						
 				else:
 					# Pas accessible -> Fixe (Blanc)
 					if active_tweens.has(nom_btn):
