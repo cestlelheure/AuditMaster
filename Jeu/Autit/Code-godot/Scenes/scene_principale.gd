@@ -1,126 +1,245 @@
 extends Control
 
-#region --- RÉFÉRENCES UI ---
-# Conteneurs principaux
-@onready var main_btns: HBoxContainer = $FondSceneP/MainBtns
+#region --- 1. RÉFÉRENCES UI ---
 @onready var conteneur_boutons: Control = $FondSceneP/Control_boutons_audit
 @onready var progress_bar: ProgressBar = $FondSceneP/ProgressBar
 
-# Panels (Popups)
+# Popups
 @onready var panel_aide: Panel = $FondSceneP/MainBtns/btnHelp/PanelAide
 @onready var panel_options: Panel = $FondSceneP/MainBtns/btnOptions/PanelOptions
 @onready var panel_quitter: Panel = $FondSceneP/MainBtns/btnToMenu/PanelQuitter
 @onready var pnl_realisation_audit: Panel = $PnlRealisationAudit
+@onready var echec_popup = $EchecPopup 
 
 # QCM
 @onready var qcm: TextureRect = $QCM
 @onready var lbl_title_audit: Label = $QCM/lbl_title_audit
+@onready var lbl_question: Label = $QCM/lblQuestionQcm
+
+@onready var qcm_btns = [
+	$QCM/VBoxRepQCM/btnRep1,
+	$QCM/VBoxRepQCM/btnRep2,
+	$QCM/VBoxRepQCM/btnRep3,
+	$QCM/VBoxRepQCM/btnRep4
+]
+
+@onready var qcm_labels = [
+	$QCM/VBoxRepQCM/btnRep1/lblRep1,
+	$QCM/VBoxRepQCM/btnRep2/lblRep2,
+	$QCM/VBoxRepQCM/btnRep3/lblRep3,
+	$QCM/VBoxRepQCM/btnRep4/lblRep4
+]
 #endregion
 
-#region --- VARIABLES LOGIQUES ---
+#region --- 2. DONNÉES ---
+var current_qcm_data = null
 var nom_audit: String = ""
 var action_done: bool = false
+var reponse_selectionnee: String = ""
+var active_tweens = {} # Pour stocker les animations de clignotement
+
+var building_map = {
+	"Audit CROUS": "logement_crous",
+	"Audit BU": "bibliotheque",
+	"Audit Materiel info": "batiment_informatique",
+	"Audit RU": "resto_u",
+	"Audit orientation-i": "orientation",
+	"Audit santé": "infirmerie",
+	"Audit services ad": "service_admin",
+	"Audit SUAPS": "salle_de_sport"
+}
 #endregion
 
-#region --- INITIALISATION ---
+#region --- 3. INITIALISATION ---
 func _ready() -> void:
-	# Cette fonction ne s'exécute qu'une seule fois au lancement du jeu
+	PlayerStats.appliquer_bonus_demarrage()
+	PlayerStats.audit_reussi.connect(_update_progress_logic)
+	
+	# IMPORTANT : On met à jour les lumières quand les stats changent
+	PlayerStats.stats_updated.connect(_update_visuel_boutons)
+	
 	connecter_boutons_audit()
+	connecter_boutons_reponse()
+	connecter_boutons_menu()
+	
 	reset_affichage()
+	_update_progress_logic()
+	
+	# Lancement initial des lumières
+	_update_visuel_boutons(PlayerStats.competence, PlayerStats.credibilite)
 
 func connecter_boutons_audit() -> void:
-	# On parcourt tous les enfants du conteneur
 	for enfant in conteneur_boutons.get_children():
-		# On vérifie si c'est un bouton (BaseButton couvre Button et TextureButton)
 		if enfant is BaseButton:
-			if not enfant.pressed.is_connected(_on_audit_btn_pressed):
-				# On connecte et on passe le nom
-				enfant.pressed.connect(_on_audit_btn_pressed.bind(enfant.name))
+			if not enfant.pressed.is_connected(_on_batiment_click):
+				enfant.pressed.connect(_on_batiment_click.bind(enfant.name))
+
+func connecter_boutons_reponse() -> void:
+	for btn in qcm_btns:
+		if not btn.pressed.is_connected(_on_reponse_click):
+			btn.pressed.connect(_on_reponse_click.bind(btn))
+
+func connecter_boutons_menu() -> void:
+	$FondSceneP/MainBtns/btnHelp.pressed.connect(open_panel.bind(panel_aide))
+	$FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour.pressed.connect(reset_affichage)
+	$FondSceneP/MainBtns/btnOptions.pressed.connect(open_panel.bind(panel_options))
+	$FondSceneP/MainBtns/btnOptions/PanelOptions/btnRetour.pressed.connect(reset_affichage)
+	$FondSceneP/MainBtns/btnToMenu.pressed.connect(open_panel.bind(panel_quitter))
+	$FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnNon.pressed.connect(reset_affichage)
+	$FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnOui.pressed.connect(_on_quitter_oui_pressed)
+	
+	if not $QCM/HBoxBtnsQCM/btnValiderQCM.pressed.is_connected(_on_btn_valider_final_pressed):
+		$QCM/HBoxBtnsQCM/btnValiderQCM.pressed.connect(_on_btn_valider_final_pressed)
+	if not $QCM/HBoxBtnsQCM/btnRetourQCM.pressed.is_connected(reset_affichage):
+		$QCM/HBoxBtnsQCM/btnRetourQCM.pressed.connect(reset_affichage)
 #endregion
 
-#region --- GESTION AFFICHAGE (Reset & Open) ---
-func reset_affichage() -> void:
-	"""Cache tous les popups et le QCM pour revenir à l'état neutre."""
-	var overlays = [
-		panel_aide, 
-		panel_options, 
-		panel_quitter, 
-		pnl_realisation_audit,
-		qcm
-	]
+#region --- 4. LOGIQUE DE JEU ---
+func _on_batiment_click(nom_du_bouton: String) -> void:
+	var id_batiment = null
+	for key in building_map.keys():
+		if nom_du_bouton.begins_with(key):
+			id_batiment = building_map[key]
+			break
 	
+	if id_batiment == null: return
+	
+	if PlayerStats.a_deja_reussi(id_batiment):
+		if echec_popup: echec_popup.afficher("Déjà audité avec succès !")
+		return
+
+	var data = QuestionManager.get_building_data(id_batiment)
+	if data == null: return
+
+	if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
+		nom_audit = id_batiment
+		open_qcm(id_batiment)
+	else:
+		var msg = "Niveau insuffisant !\nRequis : Comp %d | Créd %d" % [data.requis.competence, data.requis.credibilite]
+		if echec_popup: echec_popup.afficher(msg)
+		
+		var btn = conteneur_boutons.get_node(nom_du_bouton)
+		if btn:
+			btn.disabled = true
+			await get_tree().create_timer(2.0).timeout
+			btn.disabled = false
+
+func open_qcm(id_batiment: String) -> void:
+	reset_affichage()
+	qcm.visible = true
+	reponse_selectionnee = ""
+	
+	current_qcm_data = QuestionManager.get_random_question(id_batiment)
+	if current_qcm_data:
+		lbl_title_audit.text = "Audit : " + id_batiment.capitalize()
+		lbl_question.text = current_qcm_data.question
+		var reponses = current_qcm_data.reponses
+		for i in range(qcm_btns.size()):
+			qcm_btns[i].modulate = Color(1, 1, 1)
+			if i < reponses.size():
+				qcm_labels[i].text = reponses[i]
+				qcm_btns[i].visible = true
+			else:
+				qcm_btns[i].visible = false
+
+func _on_reponse_click(bouton: BaseButton) -> void:
+	var index = qcm_btns.find(bouton)
+	var texte_choisi = qcm_labels[index].text
+	reponse_selectionnee = texte_choisi
+	for b in qcm_btns: b.modulate = Color(1, 1, 1)
+	bouton.modulate = Color(1, 1, 0)
+
+func _on_btn_valider_final_pressed() -> void:
+	if reponse_selectionnee == "": return
+	var data_batiment = QuestionManager.get_building_data(nom_audit)
+	reset_affichage()
+	
+	if reponse_selectionnee == current_qcm_data.correcte:
+		print("Bravo !")
+		var recompense = data_batiment.recompense
+		# 1. On valide
+		PlayerStats.completer_audit(nom_audit)
+		# 2. On donne les points (ce qui va rafraîchir les lumières)
+		PlayerStats.modifier_stats(recompense.competence, recompense.credibilite)
+	else:
+		print("Raté !")
+		var ville_data = QuestionManager.get_city_data()
+		var malus = ville_data.penalite_qcm
+		PlayerStats.modifier_stats(malus, malus)
+		if echec_popup: echec_popup.afficher("Faux !\n\n" + current_qcm_data.explication)
+	
+	reponse_selectionnee = ""
+#endregion
+
+#region --- 5. VISUEL & ANIMATIONS ---
+func reset_affichage() -> void:
+	var overlays = [panel_aide, panel_options, panel_quitter, pnl_realisation_audit, qcm]
 	for item in overlays:
-		if item:
-			item.visible = false
+		if item: item.visible = false
 
 func open_panel(target_panel: Panel) -> void:
-	# Si le panel est déjà ouvert, on ne fait rien
-	if target_panel.visible:
-		return
-		
-	# On ferme tout le reste avant d'ouvrir le panel ciblé
+	if target_panel.visible: return
 	reset_affichage()
 	target_panel.visible = true
 
-func open_qcm(titre: String) -> void:
-	reset_affichage()
-	
-	# Mise à jour du titre
-	if lbl_title_audit:
-		lbl_title_audit.text = titre
-		
-	qcm.visible = true
-#endregion
-
-#region --- SIGNAUX : MENUS PRINCIPAUX ---
-func _on_btn_help_pressed() -> void:
-	open_panel(panel_aide)
-
-func _on_btn_retour_help_pressed() -> void:
-	reset_affichage()
-
-func _on_btn_options_pressed() -> void:
-	open_panel(panel_options)
-
-func _on_btn_retour_options_pressed() -> void:
-	reset_affichage()
-
-func _on_btn_quitter_pressed() -> void:
-	open_panel(panel_quitter)
-
-func _on_btn_quitter_oui_pressed() -> void:
+func _on_quitter_oui_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
 
-func _on_btn_quitter_non_pressed() -> void:
-	reset_affichage()
-#endregion
-
-#region --- SIGNAUX : AUDIT & QCM ---
-# C'est ici qu'on reçoit le clic des boutons du Control
-func _on_audit_btn_pressed(nom_du_bouton: String) -> void:
-	nom_audit = nom_du_bouton
-	open_qcm(nom_audit)
-
-func _on_btn_valider_qcm_pressed() -> void:
-	# Gestion de la progression
-	var increment: float = 25.0
-	progress_bar.value = min(progress_bar.max_value, progress_bar.value + increment)
-	
-	# Une fois validé, on ferme tout
-	reset_affichage()
-
-func _on_btn_retour_qcm_pressed() -> void:
-	# Bouton annuler/retour du QCM
-	reset_affichage()
-#endregion
-
-#region --- LOGIQUE DE JEU (Progression) ---
-func _on_progress_bar_value_changed(value: float) -> void:
-	if not action_done and value >= progress_bar.max_value:
+func _update_progress_logic():
+	var total = building_map.size()
+	var fait = PlayerStats.audits_reussis.size()
+	if progress_bar:
+		progress_bar.max_value = total
+		progress_bar.value = fait
+	if fait >= total and not action_done:
 		action_done = true
-		call_deferred("_on_progress_full") # call_deferred est plus sûr pour changer de scène
+		await get_tree().create_timer(1.0).timeout
+		get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
 
-func _on_progress_full() -> void:
-	reset_affichage()
-	get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
+# --- GESTION DES LUMIÈRES (CLIGNOTEMENT & GRIS) ---
+func _update_visuel_boutons(comp, cred):
+	for nom_btn in building_map.keys():
+		var id_batiment = building_map[nom_btn]
+		
+		# Trouver le bouton
+		var btn_node = null
+		for enfant in conteneur_boutons.get_children():
+			if enfant.name.begins_with(nom_btn):
+				btn_node = enfant
+				break
+		
+		if btn_node:
+			# CAS 1 : DÉJÀ FAIT -> GRIS & ÉTEINT
+			if PlayerStats.a_deja_reussi(id_batiment):
+				if active_tweens.has(nom_btn):
+					active_tweens[nom_btn].kill()
+					active_tweens.erase(nom_btn)
+				btn_node.modulate = Color(0.5, 0.5, 0.5, 1.0)
+				btn_node.disabled = true
+			
+			# CAS 2 : PAS ENCORE FAIT
+			else:
+				var data = QuestionManager.get_building_data(id_batiment)
+				if data and comp >= data.requis.competence and cred >= data.requis.credibilite:
+					# Accessible -> Clignote (Vert)
+					btn_node.disabled = false
+					if not active_tweens.has(nom_btn):
+						_animer_clignotement(btn_node, nom_btn)
+				else:
+					# Pas accessible -> Fixe (Blanc)
+					if active_tweens.has(nom_btn):
+						active_tweens[nom_btn].kill()
+						active_tweens.erase(nom_btn)
+					btn_node.disabled = false
+					btn_node.modulate = Color(1, 1, 1, 1)
+
+func _animer_clignotement(btn, nom_btn):
+	var tween = create_tween()
+	tween.set_loops()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	# Clignote entre vert clair et blanc
+	tween.tween_property(btn, "modulate", Color(0.6, 1.0, 0.6), 0.8)
+	tween.tween_property(btn, "modulate", Color(1, 1, 1), 0.8)
+	active_tweens[nom_btn] = tween
 #endregion

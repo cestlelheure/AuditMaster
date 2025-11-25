@@ -217,7 +217,6 @@ theme_override_font_sizes/font_size = 32
 text = "OPTIONS"
 
 [node name="PanelOptions" type="Panel" parent="FondSceneP/MainBtns/btnOptions"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -322,7 +321,6 @@ text = "QUITTER"
 expand_icon = true
 
 [node name="PanelQuitter" type="Panel" parent="FondSceneP/MainBtns/btnToMenu"]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
