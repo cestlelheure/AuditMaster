@@ -17,7 +17,6 @@ var chemins_villes = {
 # Fonction appelée par l'écran de sélection
 func charger_ville(nom_ville: String):
 	ville_choisie = nom_ville
-	
 	if chemins_villes.has(nom_ville):
 		var DataScript = load(chemins_villes[nom_ville])
 		if current_data_source:
@@ -29,7 +28,6 @@ func charger_ville(nom_ville: String):
 		print("ERREUR CRITIQUE : Fichier introuvable pour la ville : ", nom_ville)
 
 # --- FONCTIONS UTILISÉES PAR LE JEU ---
-
 func get_city_data():
 	# SÉCURITÉ 1 : Est-ce qu'un fichier est chargé ?
 	if current_data_source == null:
