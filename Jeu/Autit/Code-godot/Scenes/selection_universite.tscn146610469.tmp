@@ -1,0 +1,109 @@
+[gd_scene load_steps=7 format=3 uid="uid://cx8ifjfhyoe5f"]
+
+[ext_resource type="Script" uid="uid://b2r0brx4jkrfi" path="res://Scenes/selection_universite.gd" id="1_lngea"]
+[ext_resource type="Texture2D" uid="uid://ccignisbmohdb" path="res://Images/stras.jpg" id="2_jgcqn"]
+[ext_resource type="Texture2D" uid="uid://c3xqwvxlfhyul" path="res://Images/paris.jpg" id="3_xolix"]
+[ext_resource type="Texture2D" uid="uid://7u4g2boyqaw7" path="res://Images/marseille.jpg" id="4_vmj78"]
+[ext_resource type="Texture2D" uid="uid://bwsbxi76irxtp" path="res://Images/bordeaux.jpg" id="5_gj3xv"]
+[ext_resource type="Texture2D" uid="uid://bedp5fy3g30v7" path="res://Images/rennes.jpeg" id="6_7ykgc"]
+
+[node name="SelectionUniversite" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lngea")
+
+[node name="TexteChoix" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -335.0
+offset_top = 13.0
+offset_right = 0.5
+offset_bottom = 36.0
+grow_horizontal = 2
+scale = Vector2(2, 2)
+text = "Choisissez votre Université"
+horizontal_alignment = 1
+
+[node name="ContainerPrincipale" type="VBoxContainer" parent="."]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -571.0
+offset_top = -259.0
+offset_right = 571.0
+offset_bottom = 299.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxImages" type="HBoxContainer" parent="ContainerPrincipale"]
+layout_mode = 2
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="Strasbourg" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+texture = ExtResource("2_jgcqn")
+expand_mode = 3
+
+[node name="Paris" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("3_xolix")
+expand_mode = 3
+
+[node name="Marseille" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("4_vmj78")
+expand_mode = 3
+
+[node name="Bordeaux" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+layout_mode = 2
+texture = ExtResource("5_gj3xv")
+expand_mode = 3
+
+[node name="Rennes" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+layout_mode = 2
+texture = ExtResource("6_7ykgc")
+expand_mode = 3
+
+[node name="HBoxBouton" type="HBoxContainer" parent="ContainerPrincipale"]
+layout_mode = 2
+theme_override_constants/separation = 118
+alignment = 1
+
+[node name="BtnStrasbourg" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+layout_mode = 2
+text = "Université de 
+Strasbourg"
+
+[node name="BtnParis" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+layout_mode = 2
+text = "Université de 
+Paris"
+
+[node name="BtnMarseille" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+layout_mode = 2
+text = "Université de 
+Marseille"
+
+[node name="BtnBordeaux" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+layout_mode = 2
+text = "Université de 
+Bordeaux"
+
+[node name="BtnRennes" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+layout_mode = 2
+text = "Université de 
+Rennes"
