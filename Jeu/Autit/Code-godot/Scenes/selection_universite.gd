@@ -1,68 +1,83 @@
 extends Control
 
 var chemin_choix_personnage = "res://Scenes/Choix_Personnage.tscn"
-
 var choix_temporaire: String = ""
 
-func _ready():
-<<<<<<< HEAD
-	# Assure-toi que les noms ici ("toulouse", "marseille") correspondent aux clés dans QuestionManager
-	$Universite/Facile.pressed.connect(on_difficulte_choisie.bind("toulouse")) # Ou bordeaux
-	$Universite/Moyen.pressed.connect(on_difficulte_choisie.bind("strasbourg")) # Ou paris
-	$Universite/Difficile.pressed.connect(on_difficulte_choisie.bind("marseille"))
+# Références aux nœuds (Basées sur ton image)
+@onready var btn_valider = $BtnValider
+@onready var btn_retour = $BtnRetour
 
-func on_difficulte_choisie(choix_ville: String):
-	# C'EST ICI QUE LA MAGIE OPÈRE
-	# On demande au Manager de charger le bon fichier de données
-	QuestionManager.charger_ville(choix_ville)
-	
-	get_tree().change_scene_to_file(chemin_choix_personnage)
-=======
+# Conteneur des boutons de ville
+@onready var container_boutons = $ContainerPrincipale/HBoxBouton
+
+func _ready():
 	reset_affichages()
-	$BtnValider.visible = false
+	btn_valider.visible = false
 	
-	$ContainerPrincipale/HBoxBouton/BtnStrasbourg.pressed.connect(on_ville_choisie.bind("Strasbourg"))
-	$ContainerPrincipale/HBoxBouton/BtnParis.pressed.connect(on_ville_choisie.bind("Paris"))
-	$ContainerPrincipale/HBoxBouton/BtnMarseille.pressed.connect(on_ville_choisie.bind("Marseille"))
-	$ContainerPrincipale/HBoxBouton/BtnBordeaux.pressed.connect(on_ville_choisie.bind("Bordeaux"))
-	$ContainerPrincipale/HBoxBouton/BtnRennes.pressed.connect(on_ville_choisie.bind("Rennes"))
-	$BtnValider.pressed.connect(_on_btn_valider_pressed)
-	$BtnRetour.pressed.connect(_on_btn_retour_pressed)
+	# --- 1. CONNEXION DES BOUTONS DE VILLE ---
+	# Attention aux chemins : ContainerPrincipale -> HBoxBouton -> Btn...
+	
+	# Bordeaux (Facile)
+	$ContainerPrincipale/HBoxBouton/BtnBordeaux.pressed.connect(on_ville_choisie.bind("bordeaux"))
+	
+	# Rennes (On va dire Facile -> Toulouse pour l'instant si tu n'as pas DataRennes)
+	# Si tu as créé DataRennes.gd, change "toulouse" par "rennes"
+	$ContainerPrincipale/HBoxBouton/BtnRennes.pressed.connect(on_ville_choisie.bind("toulouse"))
+	
+	# Strasbourg (Moyen)
+	$ContainerPrincipale/HBoxBouton/BtnStrasbourg.pressed.connect(on_ville_choisie.bind("strasbourg"))
+	
+	# Paris (Moyen)
+	$ContainerPrincipale/HBoxBouton/BtnParis.pressed.connect(on_ville_choisie.bind("paris"))
+	
+	# Marseille (Difficile)
+	$ContainerPrincipale/HBoxBouton/BtnMarseille.pressed.connect(on_ville_choisie.bind("marseille"))
+
+	# --- 2. CONNEXION DES BOUTONS MENU ---
+	btn_valider.pressed.connect(_on_btn_valider_pressed)
+	btn_retour.pressed.connect(_on_btn_retour_pressed)
 
 func reset_affichages():
+	# On cache toutes les descriptions (Elles sont à la racine selon ton image)
 	$DescStrasbourg.visible = false
 	$DescParis.visible = false
 	$DescMarseille.visible = false
 	$DescBordeaux.visible = false
 	$DescRennes.visible = false
 
-func on_ville_choisie(ville: String):
+func on_ville_choisie(ville_id: String):
 	reset_affichages()
 	
-	$BtnValider.visible = true
-
-	choix_temporaire = ville
+	# On affiche le bouton valider car le joueur a fait un choix
+	btn_valider.visible = true
 	
-	match ville:
-		"Strasbourg":
+	# On mémorise le choix pour plus tard
+	choix_temporaire = ville_id
+	
+	# On affiche la description correspondante
+	# (Note: J'utilise "toulouse" pour le bouton Rennes si tu n'as pas fait le fichier Rennes)
+	match ville_id:
+		"strasbourg":
 			$DescStrasbourg.visible = true
-		"Paris":
+		"paris":
 			$DescParis.visible = true
-		"Marseille":
+		"marseille":
 			$DescMarseille.visible = true
-		"Bordeaux":
+		"bordeaux":
 			$DescBordeaux.visible = true
-		"Rennes":
+		"toulouse": 
+			# Si le bouton Rennes envoie "toulouse", on affiche la desc de Rennes (ou Toulouse si tu as renommé)
+			$DescRennes.visible = true 
+		"rennes":
 			$DescRennes.visible = true
-
 
 func _on_btn_valider_pressed():
 	if choix_temporaire != "":
-		Global.difficulte_choisie = choix_temporaire
-		print("Université choisie : ", Global.difficulte_choisie)
-		get_tree().change_scene_to_packed(choix_personnage)
-
+		# C'est ici qu'on charge les données dans le Manager
+		QuestionManager.charger_ville(choix_temporaire)
+		
+		print("Ville chargée : ", choix_temporaire)
+		get_tree().change_scene_to_file(chemin_choix_personnage)
 
 func _on_btn_retour_pressed():
 	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
->>>>>>> 4fccef3 (Refonte de l'écran de sélection de la difficulté (Universités) en ajoutant les 5 université et description)
