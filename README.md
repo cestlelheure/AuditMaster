@@ -1,152 +1,257 @@
-# T3
+# 🎮 Audit Master
 
-- Nom du groupe : Fork Games
-- Nom du jeu : Audit Master
-- Membres du groupe :
+<div align="center">
 
-  - Arthur ALEXANDRE
-  - Andy PHAN
-  - Ilian AKGUL
-  - Omar Farouk LASFAR
+![Audit Master](prinscipale_picture.jpeg)
 
+**Un simulateur d'audit pédagogique développé par Fork Games**
 
-## Présentation du projet
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.txt)
+[![Godot Engine](https://img.shields.io/badge/Godot-4.x-blue?logo=godot-engine)](https://godotengine.org/)
+[![GDScript](https://img.shields.io/badge/Language-GDScript-green)](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html)
 
-## Captures d'écran
-
-## Procédures d'installation et d'exécution
-
-## Cahier des charges - Simulateur d'Audit (Version 2)
-
-> Ce cahier des charges n'est pas rigide.  
-> Laissez parler votre créativité et ajustez/ajoutez des éléments si vous le souhaitez.
+</div>
 
 ---
 
-### 🎯 Objectifs pédagogiques
+## 📋 Table des matières
 
-- **Planification d’un audit** : apprendre à organiser méthodiquement l’ordre de passage dans les différents pôles de l’entreprise, afin de garantir l’exhaustivité et la qualité du rapport final.
-
-#### Objectifs pédagogiques avancés
-- **Importance de l’image de l’auditeur** : un auditeur débutant ne peut pas solliciter des informations de manière désordonnée ou auprès d’interlocuteurs inadéquats.  
-- L’image professionnelle (confiance et compétence) facilite les échanges et améliore la qualité des informations collectées.  
-- Favoriser un **climat de coopération** pour produire un rapport d’audit de qualité.
-
----
-
-### 📚 Références
-- **Romain Boully**, responsable du service audit interne de l’Unistra
+- [Présentation du projet](#-présentation-du-projet)
+- [Équipe](#-équipe)
+- [Captures d'écran](#-captures-décran)
+- [Fonctionnalités](#-fonctionnalités)
+- [Comment jouer](#-comment-jouer)
+- [Installation et exécution](#-installation-et-exécution)
+- [Architecture technique](#-architecture-technique)
+- [Licence](#-licence)
+- [Remerciements](#-remerciements)
 
 ---
 
-### 🕹️ Description des fonctionnalités
+## 🎯 Présentation du projet
 
-#### Concept du jeu
-Le joueur incarne un **auditeur débutant** dans une grande organisation.  
-Son objectif : réaliser un **audit complet** de l’entreprise tout en gérant sa progression personnelle.
+**Audit Master** est un jeu vidéo éducatif qui plonge le joueur dans la peau d'un **auditeur débutant** au sein d'une université. L'objectif ?  Réaliser un audit complet de l'établissement en parcourant ses différents pôles, tout en développant ses compétences professionnelles et en maintenant sa crédibilité. 
 
-#### Indicateurs de progression
-- **Points de compétence** : expertise technique de l’auditeur  
-- **Points de crédibilité** : confiance accordée par l’organisation  
-- **Points de confiance** : augmentent avec les réussites, bonus au maximum  
-- **Points de vie** : système de santé, épuisement = défaite  
-- **Route du succès** : barre de progression globale vers la victoire (100%)  
+### Objectifs pédagogiques
 
-#### Système de profils
-- **Sociable et aimable** : progression de la confiance plus rapide  
-- **Expert technique** : bonus initial en compétences  
-- **Analyste de génie** : voit la santé des pôles voisins  
-- **Résistant** : plus de points de vie  
+Ce simulateur a été conçu pour enseigner :
 
-#### Objectifs de victoire et défaite
-- **Victoire** : atteindre 100% sur la route du succès  
-- **Défaite** : points de vie épuisés  
+- 📊 **La planification d'un audit** : Organiser méthodiquement l'ordre de passage dans les différents services
+- 🤝 **L'importance de l'image professionnelle** : Comprendre comment la confiance et la compétence perçues influencent la qualité des échanges
+- 🎯 **La gestion des priorités** : Identifier les zones critiques et adapter sa stratégie
+- 📝 **La prise de décision** : Faire les bons choix face à des situations d'audit variées
+
+> 📚 **Référence pédagogique** : Ce projet s'appuie sur l'expertise de Romain Boully, responsable du service audit interne de l'Université de Strasbourg (Unistra).
 
 ---
 
-### 🎮 Déroulement du jeu
+## 👥 Équipe
 
-1. **Choix de la difficulté** : Facile / Moyen / Difficile (universités)  
-2. **Tutoriel** : introduction aux mécaniques  
-3. **Phase principale** : audit des pôles de l’entreprise  
+**Fork Games** - Projet T3
 
-#### Réussir un audit
-- **Prérequis de compétence** : un niveau minimum est requis pour auditer un pôle  
-- **Processus** :
-  1. **Ordre de mission** : document avec contexte + indices  
-  2. **QCM de décisions** : choix durant l’audit  
-- **Résultat** : réussite = progression + récompense (plus la santé du pôle est basse, plus la récompense est élevée)  
-
-⚠️ La santé des pôles **n’est pas visible** directement : le joueur doit déduire via les indices.
-
-#### Échouer un audit
-- **Niveau insuffisant** : perte d’un point de vie (mode difficile)  
-- **Échec au QCM** : audit raté, perte de vie et impact sur les statistiques  
+| Membre | Rôle |
+|--------|------|
+| Arthur ALEXANDRE | Développeur |
+| Andy PHAN | Développeur |
+| Ilian AKGUL | Développeur |
+| Omar Farouk LASFAR | Développeur |
 
 ---
 
-### 🗺️ Mécanique d’exploration stratégique
-- Auditer un pôle révèle parfois l’état des pôles adjacents.  
-- Nécessite une progression (points & compétences) pour accéder aux zones critiques.  
-- Fonctionne comme une mécanique de type **"boss fight"**.  
+## 📸 Captures d'écran
+
+<div align="center">
+
+| Écran d'accueil | Carte de l'université |
+|:---------------:|:---------------------:|
+| *Menu principal* | *Vue des pôles à auditer* |
+
+| Système de QCM | Progression |
+|:--------------:|:-----------:|
+| *Prise de décision durant l'audit* | *Suivi des statistiques* |
+
+</div>
 
 ---
 
-### 🖥️ Interface
+## ✨ Fonctionnalités
 
-- Écran d’accueil (choix profil + difficulté)  
-- Tutoriel interactif  
-- Interface principale avec :
-  - Jauges visuelles (compétence, crédibilité, confiance, vie)  
-  - Barre de progression "Route du succès"  
-  - Carte des pôles de l’entreprise  
-- Écran de fin de partie  
+### 🎮 Gameplay
 
----
+- **8 pôles à auditer** : CROUS, Bibliothèque, Informatique, Restaurant Universitaire, Orientation, Infirmerie, Services Administratifs, SUAPS
+- **Système de QCM** : Prenez des décisions stratégiques durant chaque audit
+- **Exploration stratégique** : Découvrez l'état des pôles adjacents en progressant
+- **Difficulté dynamique** : Plus un pôle est en mauvaise santé, plus la récompense est élevée
 
-### 📑 Scénarios de gameplay
+### 📊 Système de progression
 
-#### Organisation saine
-- Bonne santé des pôles, progression lente  
-- Récompenses faibles → auditeur peu performant en fin de partie  
+| Statistique | Description |
+|-------------|-------------|
+| 💪 **Compétence** | Votre expertise technique d'auditeur |
+| ⭐ **Crédibilité** | La confiance que l'organisation vous accorde |
+| 💚 **Confiance** | Augmente avec vos réussites, débloque des bonus |
+| ❤️ **Points de vie** | Votre endurance - épuisement = défaite |
+| 🏆 **Route du succès** | Progression globale vers la victoire (100%) |
 
-#### Organisation en crise
-- Santé faible partout  
-- Risques élevés → perte de points et danger d’épuisement  
-- Auditeur sous pression constante  
+### 👤 Profils de personnage
 
-➡️ D’autres scénarios originaux peuvent être imaginés pour enrichir l’expérience.
+Choisissez votre style de jeu parmi 4 profils uniques :
 
----
+| Profil | Avantage |
+|--------|----------|
+| 🗣️ **Sociable et aimable** | Progression de la confiance plus rapide |
+| 🔧 **Expert technique** | Bonus initial en compétences |
+| 🔍 **Analyste de génie** | Visualise la santé des pôles voisins |
+| 🛡️ **Résistant** | Plus de points de vie |
 
-### 🧑‍💻 Actions du joueur
-À définir librement par l’équipe de développement.  
-Quelques idées :
-- Déplacement (2D/3D)  
-- Interaction avec PNJ/objets  
-- Utilisation de compétences spéciales  
+### 🎚️ Niveaux de difficulté
 
----
-
-### ⚙️ Contraintes de développement
-- Liberté totale pour l’équipe  
-- Base actuelle : **Web, React, TypeScript**  
+- **Facile** : Idéal pour découvrir le jeu
+- **Moyen** : Équilibre entre défi et apprentissage
+- **Difficile** : Pour les auditeurs aguerris
 
 ---
 
-### 🚀 Fonctionnalités et scénarios avancés
+## 🕹️ Comment jouer
 
-#### Fonctionnalités prévues
-- Système de confiance (bonus au maximum)  
-- Système de difficulté (Facile / Moyen / Difficile)  
-- Interface de statistiques (jauges visuelles)  
-- Choix du nombre de services dans l’entreprise générée  
-- Profils spécifiques avec avantages  
-- Tutoriel intégré  
+### Démarrage rapide
 
-#### Mécaniques avancées potentielles
-- Événements aléatoires affectant les statistiques  
-- Réputation persistante entre les parties  
-- Mini-jeux spécifiques  
+1. **Lancez le jeu** et sélectionnez "Nouvelle partie"
+2. **Choisissez votre université** (niveau de difficulté)
+3. **Sélectionnez votre profil** d'auditeur
+4. **Explorez la carte** et cliquez sur un pôle pour lancer un audit
+
+### Déroulement d'un audit
+
+```
+1️⃣ Sélection du pôle → Vérification des prérequis de compétence
+                              ↓
+2️⃣ Ordre de mission → Lecture du contexte et des indices
+                              ↓
+3️⃣ QCM de décisions → Répondez aux questions stratégiques
+                              ↓
+4️⃣ Résultat → ✅ Réussite = Récompenses + Progression
+              ❌ Échec = Perte de vie + Impact statistiques
+```
+
+### Conditions de victoire et défaite
+
+| 🏆 Victoire | 💀 Défaite |
+|-------------|------------|
+| Atteindre 100% sur la Route du Succès | Points de vie épuisés |
+
+> 💡 **Conseil** : La santé des pôles n'est pas visible directement.  Analysez les indices pour identifier les zones à risque ! 
 
 ---
+
+## 🔧 Installation et exécution
+
+### Prérequis
+
+- [Godot Engine 4.x](https://godotengine.org/download/) installé sur votre machine
+
+### Installation
+
+1. **Clonez le repository**
+   ```bash
+   git clone https://github. com/cestlelheure/AuditMaster.git
+   cd AuditMaster
+   ```
+
+2. **Ouvrez le projet dans Godot**
+   ```bash
+   # Lancez Godot Engine et importez le projet
+   # Naviguez vers : Jeu/Autit/Code-godot/
+   ```
+
+3. **Lancez le jeu**
+   - Appuyez sur `F5` ou cliquez sur le bouton ▶️ Play
+
+### Build (Export)
+
+Pour créer un exécutable :
+1. Allez dans `Projet > Exporter... `
+2.  Sélectionnez votre plateforme cible (Windows, Linux, macOS, Web)
+3.  Cliquez sur `Exporter le projet`
+
+---
+
+## 🏗️ Architecture technique
+
+### Structure du projet
+
+```
+AuditMaster/
+├── 📄 README.md
+├── 📄 LICENSE.txt
+├── 🖼️ prinscipale_picture. jpeg
+├── 🖼️ map france.jpg
+├── 🖼️ schema. jpg
+│
+└── 📁 Jeu/
+    └── 📁 Autit/
+        └── 📁 Code-godot/
+            ├── 📄 project.godot
+            └── 📁 Scenes/
+                ├── 🎬 EcranAccueil.tscn      # Menu principal
+                ├── 🎬 selection_universite.tscn
+                ├── 🎬 scene_principale.tscn   # Jeu principal
+                ├── 🎬 Credits.tscn
+                ├── 🎬 Victoire.tscn
+                │
+                ├── 📜 ecran_accueil.gd
+                ├── 📜 scene_principale.gd     # Contrôleur principal
+                ├── 📜 PlayerStats.gd          # Singleton stats
+                ├── 📜 audio_control.gd
+                └── 📜 btn_quitter.gd
+```
+
+### Technologies utilisées
+
+| Technologie | Usage |
+|-------------|-------|
+| **Godot Engine 4.x** | Moteur de jeu |
+| **GDScript** | Langage de programmation (100%) |
+| **Signaux Godot** | Communication entre composants |
+
+### Patterns de conception
+
+- **Singleton** : `PlayerStats` pour la gestion globale des données joueur
+- **Signal Pattern** : Communication événementielle (`stats_updated`, `audit_reussi`)
+- **Scene Management** : Navigation fluide entre les écrans
+
+---
+
+## 📜 Licence
+
+Ce projet est distribué sous licence **MIT**. 
+
+```
+MIT License - Copyright (c) 2025 Fork Games
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software. 
+```
+
+Voir le fichier [LICENSE.txt](LICENSE.txt) pour plus de détails. 
+
+---
+
+## 🙏 Remerciements
+
+- **Romain Boully** - Responsable du service audit interne de l'Unistra, pour son expertise et ses conseils pédagogiques
+- **L'équipe Godot** - Pour ce moteur de jeu open source extraordinaire
+- **Nos enseignants** - Pour leur accompagnement tout au long du projet
+
+---
+
+<div align="center">
+
+**Développé avec ❤️ par Fork Games**
+
+[🐛 Signaler un bug](https://github.com/cestlelheure/AuditMaster/issues) · [💡 Proposer une fonctionnalité](https://github.com/cestlelheure/AuditMaster/issues)
+
+</div>
