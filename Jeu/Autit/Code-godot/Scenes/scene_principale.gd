@@ -272,6 +272,8 @@ func _update_progress_logic():
 		action_done = true
 		await get_tree().create_timer(1.0).timeout
 		get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
+	elif not action_done: # Si on n'a pas encore gagné
+		_verifier_si_bloque()
 
 # --- GESTION DES LUMIÈRES (CLIGNOTEMENT & GRIS) ---
 # C'est cette fonction qui gère les lumières
@@ -346,3 +348,33 @@ func _bloquer_bouton_temporaire(id_batiment: String):
 					await get_tree().create_timer(2.0).timeout
 					enfant.disabled = false
 					return
+
+
+# Vérifie si le joueur est coincé (Game Over)
+func _verifier_si_bloque():
+	# 1. On suppose qu'on est bloqué
+	var est_bloque = true
+	
+	# 2. On vérifie chaque bâtiment
+	for nom_btn in building_map.keys():
+		var id = building_map[nom_btn]
+		
+		# Si l'audit n'est PAS encore fait
+		if not PlayerStats.a_deja_reussi(id):
+			var data = QuestionManager.get_building_data(id)
+			
+			# Est-ce que j'ai les stats pour le faire ?
+			if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
+				est_bloque = false # Ah ! Il en reste au moins un faisable
+				break # Pas besoin de chercher plus loin, on n'est pas bloqué
+	
+	# 3. Si on a tout vérifié et qu'on est toujours bloqué...
+	if est_bloque:
+		print("GAME OVER : Softlock détecté")
+		
+		# On affiche un message
+		echec_popup.afficher("GAME OVER !\n\nVos stats sont trop basses pour continuer.\nVous ne pouvez plus auditer aucun bâtiment.")
+		
+		# On attend 4 secondes et on retourne au menu
+		await get_tree().create_timer(4.0).timeout
+		get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
