@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Audit Master](prinscipale_picture.jpeg)
+![Audit Master](Jeu/Autit/Code-godot/Assets/Images/Logo/Logo.png)
 
 **Un simulateur d'audit pédagogique développé par Fork Games**
 
