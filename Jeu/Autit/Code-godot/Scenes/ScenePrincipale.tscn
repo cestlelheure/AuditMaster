@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=25 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
@@ -47,6 +47,8 @@ corner_radius_top_left = 30
 corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
+
+[sub_resource type="Theme" id="Theme_fh0lf"]
 
 [node name="ScenePrincipale" type="Control"]
 layout_mode = 3
@@ -450,6 +452,7 @@ offset_right = 314.0
 offset_bottom = 228.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_fh0lf")
 texture = ExtResource("16_wj60q")
 expand_mode = 2
 

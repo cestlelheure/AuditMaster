@@ -57,7 +57,6 @@ func modifier_stats(comp_diff: int, cred_diff: int) -> void:
 func perdre_vie(montant: int) -> void:
 	points_de_vie -= montant
 	if points_de_vie < 0: points_de_vie = 0
-	# On notifie l'interface que la vie a changé (et on redonne les autres stats au passage)
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 
 func completer_audit(building_id: String) -> void:
@@ -71,10 +70,8 @@ func a_deja_reussi(building_id: String) -> bool:
 func reset_stats() -> void:
 	competence = competence_initiale
 	credibilite = credibilite_initiale
-	points_de_vie = 3 # On remet la vie par défaut (ou à gérer selon besoin)
+	points_de_vie = 3
 	audits_reussis.clear()
 	personnage_choisi = ""
-	
-	# --- CORRECTION 3 : On ajoute points_de_vie ici aussi ---
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 	emit_signal("audit_reussi")

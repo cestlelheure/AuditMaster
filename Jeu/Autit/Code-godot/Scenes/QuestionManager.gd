@@ -1,11 +1,12 @@
 # QuestionManager.gd
 extends Node
 
+#region --- 1. VARIABLES & CONFIGURATION ---
 # Variable pour stocker le script de données actif
 var current_data_source = null
 var ville_choisie = ""
 
-# Dictionnaire des chemins (Vérifie que ces fichiers existent bien !)
+# Dictionnaire des chemins vers les fichiers de données
 var chemins_villes = {
 	"toulouse": "res://Scenes/Questions_Villes/DataToulouse.gd",
 	"bordeaux": "res://Scenes/Questions_Villes/DataBordeaux.gd",
@@ -13,8 +14,10 @@ var chemins_villes = {
 	"paris": "res://Scenes/Questions_Villes/DataParis.gd",
 	"marseille": "res://Scenes/Questions_Villes/DataMarseille.gd"
 }
+#endregion
 
-# Fonction appelée par l'écran de sélection
+#region --- 2. CHARGEMENT DES VILLES ---
+# Fonction appelée par l'écran de sélection pour initialiser la ville
 func charger_ville(nom_ville: String):
 	ville_choisie = nom_ville
 	if chemins_villes.has(nom_ville):
@@ -26,14 +29,15 @@ func charger_ville(nom_ville: String):
 		print("Données chargées avec succès pour : ", nom_ville)
 	else:
 		print("ERREUR CRITIQUE : Fichier introuvable pour la ville : ", nom_ville)
+#endregion
 
-# --- FONCTIONS UTILISÉES PAR LE JEU ---
+#region --- 3. ACCESSEURS DE DONNÉES (GETTERS) ---
+# Récupère la structure globale de la ville
 func get_city_data():
 	# SÉCURITÉ 1 : Est-ce qu'un fichier est chargé ?
 	if current_data_source == null:
 		print("ERREUR : Aucune ville n'a été chargée !")
 		return null
-		
 	# SÉCURITÉ 2 : Est-ce que le fichier a bien une variable 'data' ?
 	if not "data" in current_data_source:
 		print("ERREUR : Le fichier de ville n'a pas de variable 'data'.")
@@ -41,6 +45,7 @@ func get_city_data():
 		
 	return current_data_source.data
 
+# Récupère les données spécifiques d'un bâtiment
 func get_building_data(building_id: String):
 	var city_data = get_city_data()
 	
@@ -59,7 +64,10 @@ func get_building_data(building_id: String):
 		return null
 
 	return city_data["batiments"][building_id]
+#endregion
 
+#region --- 4. LOGIQUE QCM ---
+# Pioche une question aléatoire et mélange les réponses
 func get_random_question(building_id: String):
 	var b_data = get_building_data(building_id)
 	
@@ -82,3 +90,4 @@ func get_random_question(building_id: String):
 		print("ERREUR : La question est mal formée (pas de réponses).")
 			
 	return q
+#endregion

@@ -150,11 +150,9 @@ func _update_labels_stats(comp: int, cred: int, vie: int) -> void:
 
 func afficher_description(id_batiment: String, data: Dictionary) -> void:
 	reset_affichage()
-	
 	var popup_desc = $DescAudit
 	var lbl_titre = $DescAudit/lbl_title_audit
 	var lbl_desc = $DescAudit/lbl_desc_audit
-	
 	if popup_desc:
 		popup_desc.visible = true
 		lbl_titre.text = "Audit : " + id_batiment.capitalize().replace("_", " ")
@@ -216,7 +214,6 @@ func _on_btn_go_qcm_pressed() -> void:
 	reset_affichage()
 	var data = QuestionManager.get_building_data(nom_audit)
 	
-	# TEST DE COMPÉTENCE
 	if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
 		open_qcm(nom_audit)
 	else:
@@ -263,7 +260,6 @@ func _on_btn_valider_final_pressed() -> void:
 func _update_visuel_boutons(comp, cred, vie):
 	for nom_btn in building_map.keys():
 		var id_batiment = building_map[nom_btn]
-		
 		var btn_node = null
 		for enfant in conteneur_boutons.get_children():
 			if enfant.name.begins_with(nom_btn):
@@ -286,7 +282,7 @@ func _update_visuel_boutons(comp, cred, vie):
 				
 				if est_accessible:
 					btn_node.disabled = false
-					# SPÉCIAL GÉNIE
+					# C'est pour le geni
 					if PlayerStats.personnage_choisi == "Genie":
 						if not active_tweens.has(nom_btn):
 							_animer_clignotement(btn_node, nom_btn)
@@ -338,7 +334,6 @@ func _update_progress_logic():
 
 func _verifier_etat_partie():
 	var est_mort = false
-	
 	if PlayerStats.points_de_vie <= 0:
 		print("GAME OVER : Compétence à 0.")
 		est_mort = true
@@ -352,8 +347,9 @@ func _verifier_etat_partie():
 			print("BRAVO : Victoire !")
 
 func _declencher_game_over():
-	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Defaite.tscn")
 
 func _on_quitter_oui_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
+	PlayerStats.reset_stats()
 #endregion
