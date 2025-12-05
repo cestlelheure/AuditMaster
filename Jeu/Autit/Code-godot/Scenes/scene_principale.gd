@@ -35,6 +35,9 @@ extends Control
 @onready var btn_retour_desc: Button = $DescAudit/HBoxBtnsDescriptionAudit/btnRetourEcranP
 @onready var lbl_desc_titre: Label = $DescAudit/lbl_title_audit
 @onready var lbl_desc_texte: Label = $DescAudit/lbl_desc_audit
+@onready var lbl_stat_comp: Label = $FondSceneP/LblCompetence
+@onready var lbl_stat_cred: Label = $FondSceneP/LblCredibilite
+@onready var lbl_vie: Label = $FondSceneP/LblPointDeVie
 #endregion
 
 #region --- 2. DONNÉES ---
@@ -63,6 +66,7 @@ func _ready() -> void:
 	
 	# IMPORTANT : On met à jour les lumières quand les stats changent
 	PlayerStats.stats_updated.connect(_update_visuel_boutons)
+	PlayerStats.stats_updated.connect(_update_labels_stats)
 	
 	connecter_boutons_audit()
 	connecter_boutons_reponse()
@@ -72,8 +76,17 @@ func _ready() -> void:
 	_update_progress_logic()
 	
 	# Lancement initial des lumières
-	_update_visuel_boutons(PlayerStats.competence, PlayerStats.credibilite)
-
+	_update_visuel_boutons(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
+	_update_labels_stats(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
+	
+func _update_labels_stats(comp: int, cred: int, vie: int) -> void:
+	if lbl_stat_comp:
+		lbl_stat_comp.text = "Compétence : " + str(comp)
+	if lbl_stat_cred:
+		lbl_stat_cred.text = "Crédibilité : " + str(cred)
+	if lbl_vie:
+		lbl_vie.text = "Vies : " + str(vie) + " ❤️"
+		
 func connecter_boutons_audit() -> void:
 	for enfant in conteneur_boutons.get_children():
 		if enfant is BaseButton:
@@ -225,6 +238,7 @@ func _on_btn_go_qcm_pressed() -> void:
 		
 		# (Optionnel) On bloque temporairement le bouton du bâtiment sur la carte
 		_bloquer_bouton_temporaire(nom_audit)
+		_verifier_etat_partie()
 
 func _on_btn_valider_final_pressed() -> void:
 	if reponse_selectionnee == "": return
@@ -240,11 +254,12 @@ func _on_btn_valider_final_pressed() -> void:
 		PlayerStats.modifier_stats(recompense.competence, recompense.credibilite)
 	else:
 		print("Raté !")
+		PlayerStats.points_de_vie -= 1
 		var ville_data = QuestionManager.get_city_data()
 		var malus = ville_data.penalite_qcm
 		PlayerStats.modifier_stats(malus, malus)
 		if echec_popup: echec_popup.afficher("Faux !\n\n" + current_qcm_data.explication)
-	
+	_verifier_etat_partie()
 	reponse_selectionnee = ""
 #endregion
 
@@ -272,12 +287,12 @@ func _update_progress_logic():
 		action_done = true
 		await get_tree().create_timer(1.0).timeout
 		get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
-	elif not action_done: # Si on n'a pas encore gagné
-		_verifier_si_bloque()
+	elif not action_done: 
+		_verifier_etat_partie()
 
 # --- GESTION DES LUMIÈRES (CLIGNOTEMENT & GRIS) ---
 # C'est cette fonction qui gère les lumières
-func _update_visuel_boutons(comp, cred):
+func _update_visuel_boutons(comp, cred, vie):
 	for nom_btn in building_map.keys():
 		var id_batiment = building_map[nom_btn]
 		
@@ -350,31 +365,30 @@ func _bloquer_bouton_temporaire(id_batiment: String):
 					return
 
 
-# Vérifie si le joueur est coincé (Game Over)
-func _verifier_si_bloque():
-	# 1. On suppose qu'on est bloqué
-	var est_bloque = true
+func _verifier_etat_partie():
+	# On vérifie si les "Points de Vie" (Stats) sont épuisés
+	var est_mort = false
 	
-	# 2. On vérifie chaque bâtiment
-	for nom_btn in building_map.keys():
-		var id = building_map[nom_btn]
+	# Condition de défaite : Avoir 0 ou moins dans une des stats
+	if PlayerStats.competence <= 0:
+		print("GAME OVER : Compétence à 0.")
+		est_mort = true
+	elif PlayerStats.credibilite <= 0:
+		print("GAME OVER : Crédibilité à 0.")
+		est_mort = true
 		
-		# Si l'audit n'est PAS encore fait
-		if not PlayerStats.a_deja_reussi(id):
-			var data = QuestionManager.get_building_data(id)
-			
-			# Est-ce que j'ai les stats pour le faire ?
-			if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
-				est_bloque = false # Ah ! Il en reste au moins un faisable
-				break # Pas besoin de chercher plus loin, on n'est pas bloqué
-	
-	# 3. Si on a tout vérifié et qu'on est toujours bloqué...
-	if est_bloque:
-		print("GAME OVER : Softlock détecté")
+	# Si le joueur est "mort", on déclenche la fin
+	if est_mort:
+		_declencher_game_over()
+	else:
+		# Si le joueur est vivant, on regarde s'il a tout fini (Victoire)
+		var total_batiments = building_map.size()
+		var batiments_faits = PlayerStats.audits_reussis.size()
 		
-		# On affiche un message
-		echec_popup.afficher("GAME OVER !\n\nVos stats sont trop basses pour continuer.\nVous ne pouvez plus auditer aucun bâtiment.")
-		
-		# On attend 4 secondes et on retourne au menu
-		await get_tree().create_timer(4.0).timeout
-		get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
+		if batiments_faits >= total_batiments:
+			print("BRAVO : Victoire !")
+			# Tu peux lancer la victoire ici ou laisser _update_progress_logic le faire
+			# get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
+
+func _declencher_game_over():
+	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")

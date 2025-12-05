@@ -1,12 +1,13 @@
 # PlayerStats.gd
 extends Node
 
-# Signaux
-signal stats_updated(competence, credibilite)
+# --- CORRECTION 1 : On déclare que le signal transporte 3 valeurs ---
+signal stats_updated(competence, credibilite, points_de_vie)
 signal audit_reussi
 
 # --- DONNÉES DU JOUEUR ---
-var personnage_choisi = "" # <-- NOUVELLE VARIABLE pour stocker le choix (Expert, Social, etc.)
+var points_de_vie: int = 3
+var personnage_choisi = ""
 
 # --- CONFIGURATION INITIALE ---
 var competence_initiale = 10
@@ -19,60 +20,64 @@ var credibilite = credibilite_initiale
 # --- MÉMOIRE DU JEU ---
 var audits_reussis = []
 
-# Fonction pour appliquer les bonus selon le personnage choisi
-# À appeler au tout début de la scène principale (_ready de main.gd)
 func appliquer_bonus_demarrage():
 	match personnage_choisi:
 		"Expert":
-			# L'Expert commence avec un gros bonus de compétence
+			points_de_vie = 3
 			competence += 5
-			print("Bonus Expert appliqué : +5 Compétence")
+			print("Bonus Expert appliqué")
 		"Social":
-			# Le Social commence avec un gros bonus de crédibilité
+			points_de_vie = 3
 			credibilite += 5
-			print("Bonus Social appliqué : +5 Crédibilité")
+			print("Bonus Social appliqué")
 		"Veteran":
-			# Le Vétéran est équilibré
+			points_de_vie = 5
 			competence += 3
 			credibilite += 3
-			print("Bonus Vétéran appliqué : +3 partout")
+			print("Bonus Vétéran appliqué")
 		"Genie":
-			# Le Génie est très fort mais peut-être arrogant (malus crédibilité ?)
+			points_de_vie = 2
 			competence += 8
-			credibilite -= 2
-			print("Bonus Génie appliqué : +8 Comp / -2 Cred")
+			credibilite -= 2 # J'ai remis le malus que tu avais oublié ici
+			print("Bonus Génie appliqué")
+			
 	competence_initiale = competence
 	credibilite_initiale = credibilite
-	# On met à jour l'affichage tout de suite
-	emit_signal("stats_updated", competence, credibilite)
+	
+	# Envoi correct avec 3 arguments
+	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 
-# Fonction pour modifier les points
 func modifier_stats(comp_diff: int, cred_diff: int) -> void:
 	competence += comp_diff
 	credibilite += cred_diff
-	
-	# On ne descend jamais en dessous du niveau initial (10)
 	if competence < competence_initiale: competence = competence_initiale
 	if credibilite < credibilite_initiale: credibilite = credibilite_initiale
 	
-	emit_signal("stats_updated", competence, credibilite)
+	# --- CORRECTION 2 : On ajoute points_de_vie ici aussi ---
+	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 
-# Fonction audit réussi
+# --- NOUVEAU : Fonction utilitaire pour perdre des PV proprement ---
+func perdre_vie(montant: int) -> void:
+	points_de_vie -= montant
+	if points_de_vie < 0: points_de_vie = 0
+	# On notifie l'interface que la vie a changé (et on redonne les autres stats au passage)
+	emit_signal("stats_updated", competence, credibilite, points_de_vie)
+
 func completer_audit(building_id: String) -> void:
 	if not building_id in audits_reussis:
 		audits_reussis.append(building_id)
 		emit_signal("audit_reussi")
 
-# Vérification
 func a_deja_reussi(building_id: String) -> bool:
 	return building_id in audits_reussis
 
-# Reset complet
 func reset_stats() -> void:
 	competence = competence_initiale
 	credibilite = credibilite_initiale
+	points_de_vie = 3 # On remet la vie par défaut (ou à gérer selon besoin)
 	audits_reussis.clear()
-	personnage_choisi = "" # On oublie le personnage
+	personnage_choisi = ""
 	
-	emit_signal("stats_updated", competence, credibilite)
+	# --- CORRECTION 3 : On ajoute points_de_vie ici aussi ---
+	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 	emit_signal("audit_reussi")

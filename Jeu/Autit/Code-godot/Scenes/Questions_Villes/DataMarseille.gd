@@ -43,7 +43,7 @@ var data = {
 		
 		# 8. Orientation (Accessible : demande peu de Compétence)
 		"orientation": {
-			"requis": {"competence": 5, "credibilite": 10}, # <-- C'EST ICI QUE J'AI BAISSÉ
+			"requis": {"competence": 5, "credibilite": 10},
 			"recompense": {"competence": 15, "credibilite": 10},
 			"penalite": {"competence": -3, "credibilite": -3},
 			"description": "Audit du Service d'Orientation et Insertion. Évaluez la qualité de l'accompagnement des étudiants, la gestion administrative des stages et l'aide à la poursuite d'études.",
