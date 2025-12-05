@@ -44,19 +44,16 @@ func appliquer_bonus_demarrage():
 	competence_initiale = competence
 	credibilite_initiale = credibilite
 	
-	# Envoi correct avec 3 arguments
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 
 func modifier_stats(comp_diff: int, cred_diff: int) -> void:
 	competence += comp_diff
 	credibilite += cred_diff
-	if competence < competence_initiale: competence = competence_initiale
-	if credibilite < credibilite_initiale: credibilite = credibilite_initiale
-	
-	# --- CORRECTION 2 : On ajoute points_de_vie ici aussi ---
+	if competence < 0: competence = 0
+	if credibilite < 0: credibilite = 0
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 
-# --- NOUVEAU : Fonction utilitaire pour perdre des PV proprement ---
+
 func perdre_vie(montant: int) -> void:
 	points_de_vie -= montant
 	if points_de_vie < 0: points_de_vie = 0
