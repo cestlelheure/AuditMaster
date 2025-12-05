@@ -370,11 +370,8 @@ func _verifier_etat_partie():
 	var est_mort = false
 	
 	# Condition de défaite : Avoir 0 ou moins dans une des stats
-	if PlayerStats.competence <= 0:
+	if PlayerStats.points_de_vie <= 0:
 		print("GAME OVER : Compétence à 0.")
-		est_mort = true
-	elif PlayerStats.credibilite <= 0:
-		print("GAME OVER : Crédibilité à 0.")
 		est_mort = true
 		
 	# Si le joueur est "mort", on déclenche la fin
