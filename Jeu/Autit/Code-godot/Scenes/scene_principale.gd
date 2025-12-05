@@ -198,7 +198,7 @@ func _on_reponse_click(bouton: BaseButton) -> void:
 	var texte_choisi = qcm_labels[index].text
 	reponse_selectionnee = texte_choisi
 	for b in qcm_btns: b.modulate = Color(1, 1, 1)
-	bouton.modulate = Color(1, 1, 0)
+	bouton.modulate = Color(0.445, 0.585, 0.865, 1.0)
 
 func _on_btn_go_qcm_pressed() -> void:
 	# 1. On ferme la description pour l'instant

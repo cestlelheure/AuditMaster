@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://bdiy4favdy40o"]
+[gd_scene load_steps=8 format=3 uid="uid://bdiy4favdy40o"]
 
 [ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_accueil.gd" id="1_my308"]
+[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="1_ne1ap"]
 [ext_resource type="Texture2D" uid="uid://bncymg6b6r5nd" path="res://Assets/Images/Fonds/EcranAccueil.png" id="2_ta1iy"]
 [ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="3_ta1iy"]
 
@@ -32,6 +33,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_ne1ap")
 script = ExtResource("1_my308")
 
 [node name="Background" type="TextureRect" parent="."]
