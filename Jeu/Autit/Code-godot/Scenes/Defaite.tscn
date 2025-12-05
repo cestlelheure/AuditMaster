@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cv1klv0b0psuh"]
+[gd_scene load_steps=0 format=3 uid="uid://cv1klv0b0psuh"]
 
 [node name="Defaite" type="Control"]
 layout_mode = 3

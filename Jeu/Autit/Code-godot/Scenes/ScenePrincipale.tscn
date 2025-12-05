@@ -157,16 +157,18 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="MainBtns" type="HBoxContainer" parent="FondSceneP"]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -239.0
+offset_left = -290.0
 offset_bottom = 52.0
 grow_horizontal = 0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 5
 
 [node name="btnHelp" type="Button" parent="FondSceneP/MainBtns"]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 theme = ExtResource("12_bv5cm")
 theme_override_font_sizes/font_size = 20
@@ -180,10 +182,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -442.69995
-offset_top = 153.5
-offset_right = 25.300049
-offset_bottom = 415.5
+offset_left = -591.5
+offset_top = 165.0
+offset_right = -123.5
+offset_bottom = 427.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7s5k2")
@@ -219,6 +221,7 @@ text = "Retour"
 expand_icon = true
 
 [node name="btnOptions" type="Button" parent="FondSceneP/MainBtns"]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme = ExtResource("12_bv5cm")
 theme_override_font_sizes/font_size = 20
@@ -227,15 +230,15 @@ text = "OPTIONS"
 [node name="PanelOptions" type="Panel" parent="FondSceneP/MainBtns/btnOptions"]
 visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -614.69995
-offset_top = 113.5
-offset_right = -46.69995
-offset_bottom = 455.5
+anchors_preset = -1
+anchor_left = -4.887
+anchor_top = 5.971
+anchor_right = -4.887
+anchor_bottom = 5.971
+offset_left = -262.492
+offset_top = -159.492
+offset_right = 305.508
+offset_bottom = 182.508
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2pwh4")
@@ -326,6 +329,7 @@ texture = ExtResource("6_7s5k2")
 expand_mode = 2
 
 [node name="btnToMenu" type="Button" parent="FondSceneP/MainBtns"]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme = ExtResource("12_bv5cm")
 theme_override_font_sizes/font_size = 20
@@ -340,10 +344,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -701.69995
-offset_top = 152.5
-offset_right = -257.69995
-offset_bottom = 416.5
+offset_left = -752.0
+offset_top = 153.0
+offset_right = -308.0
+offset_bottom = 417.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
@@ -409,8 +413,10 @@ offset_left = 28.0
 offset_top = 21.0
 offset_right = 315.0
 offset_bottom = 78.0
+theme = ExtResource("17_wj60q")
 
 [node name="DescAudit" type="TextureRect" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -499,10 +505,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -285.0
-offset_top = -210.5
-offset_right = 285.0
-offset_bottom = 210.5
+offset_left = -269.0
+offset_top = -189.0
+offset_right = 301.0
+offset_bottom = 232.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("16_wj60q")
@@ -538,8 +544,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("17_wj60q")
 theme_override_font_sizes/font_size = 19
-text = "La vrai et unique question que tout le monde se pose est : 
-Farouk est-il vraiment homosexuel ?"
+text = "bzbbzbzbzbzzzbzb"
 horizontal_alignment = 1
 
 [node name="VBoxRepQCM" type="VBoxContainer" parent="QCM"]
@@ -576,7 +581,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("17_wj60q")
-text = "Il est sus sah"
+text = "bzbzzbzz"
 horizontal_alignment = 1
 
 [node name="btnRep2" type="Button" parent="QCM/VBoxRepQCM"]
@@ -599,7 +604,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("17_wj60q")
-text = "Il est completemnt gay"
+text = "bzzbbzzbzz"
 horizontal_alignment = 1
 
 [node name="btnRep3" type="Button" parent="QCM/VBoxRepQCM"]
@@ -622,7 +627,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("17_wj60q")
-text = "Il aime trop manger des pieds"
+text = "bbzzbzbzzbz"
 horizontal_alignment = 1
 
 [node name="btnRep4" type="Button" parent="QCM/VBoxRepQCM"]
@@ -645,22 +650,23 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("17_wj60q")
-text = "Je sais pas vraiment, je crois qu'il drague plus les animaux"
+text = "bzzbzbzbbzzz"
 horizontal_alignment = 1
 
 [node name="HBoxBtnsQCM" type="HBoxContainer" parent="QCM"]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.98800004
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -183.0
-offset_top = -64.0
-offset_right = 184.0
-offset_bottom = -11.0
+anchor_bottom = 0.98800004
+offset_left = -158.0
+offset_top = -55.44803
+offset_right = 209.0
+offset_bottom = -5.4480286
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(0.85, 0.85)
 theme_override_constants/separation = 100
 alignment = 1
 
