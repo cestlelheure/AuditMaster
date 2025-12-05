@@ -56,26 +56,26 @@ layout_mode = 2
 texture = ExtResource("2_jgcqn")
 expand_mode = 3
 
+[node name="Bordeaux" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+layout_mode = 2
+texture = ExtResource("5_gj3xv")
+expand_mode = 3
+
 [node name="Paris" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 texture = ExtResource("3_xolix")
 expand_mode = 3
 
+[node name="Rennes" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+layout_mode = 2
+texture = ExtResource("6_7ykgc")
+expand_mode = 3
+
 [node name="Marseille" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 texture = ExtResource("4_vmj78")
-expand_mode = 3
-
-[node name="Bordeaux" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
-layout_mode = 2
-texture = ExtResource("5_gj3xv")
-expand_mode = 3
-
-[node name="Rennes" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
-layout_mode = 2
-texture = ExtResource("6_7ykgc")
 expand_mode = 3
 
 [node name="HBoxBouton" type="HBoxContainer" parent="ContainerPrincipale"]
@@ -88,95 +88,25 @@ layout_mode = 2
 text = "Université de 
 Strasbourg"
 
-[node name="BtnParis" type="Button" parent="ContainerPrincipale/HBoxBouton"]
-layout_mode = 2
-text = "Université de 
-Paris"
-
-[node name="BtnMarseille" type="Button" parent="ContainerPrincipale/HBoxBouton"]
-layout_mode = 2
-text = "Université de 
-Marseille"
-
 [node name="BtnBordeaux" type="Button" parent="ContainerPrincipale/HBoxBouton"]
 layout_mode = 2
 text = "Université de 
 Bordeaux"
+
+[node name="BtnParis" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+layout_mode = 2
+text = "Université de 
+Paris"
 
 [node name="BtnRennes" type="Button" parent="ContainerPrincipale/HBoxBouton"]
 layout_mode = 2
 text = "Université de 
 Rennes"
 
-[node name="DescStrasbourg" type="Label" parent="."]
-layout_mode = 0
-offset_left = 101.0
-offset_top = 274.0
-offset_right = 1056.0
-offset_bottom = 513.0
-text = "Difficulté : ☆
-Université de Strasbourg
-
-Idéale pour les débutants. L'environnement est bienveillant et les dossiers d'audit sont clairs et guidés.
-C'est le campus parfait pour apprendre les bases de la méthodologie et valider ses premiers rapports sans trop de pression."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DescParis" type="Label" parent="."]
-layout_mode = 0
-offset_left = 90.0
-offset_top = 274.0
-offset_right = 1064.0
-offset_bottom = 513.0
-text = "Difficulté : ☆☆
-Université de Paris
-
-Le rythme s'accélère. Ici, la théorie ne suffit plus, il faut commencer à faire preuve de rigueur.
-Les cas d'entreprises sont plus réalistes et les délais un peu plus serrés. Conseillé aux étudiants qui ont déjà quelques notions."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DescMarseille" type="Label" parent="."]
-layout_mode = 0
-offset_left = 90.0
-offset_top = 274.0
-offset_right = 1064.0
-offset_bottom = 513.0
-text = "Difficulté : ☆☆☆
-Université de Marseille
-
-L'exigence monte d'un cran. Les situations d'audit deviennent imprévisibles et demandent une grande capacité d'adaptation.
-Il ne suffit plus d'appliquer le manuel, il faut savoir analyser les risques rapidement pour ne pas se laisser submerger."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DescBordeaux" type="Label" parent="."]
-layout_mode = 0
-offset_left = 90.0
-offset_top = 274.0
-offset_right = 1064.0
-offset_bottom = 513.0
-text = "Difficulté : ☆☆☆☆
-Université de Bordeaux
-
-Une institution prestigieuse où l'erreur coûte cher. Les standards de notation sont drastiques et la marge de manœuvre est réduite.
-Les inspecteurs ne laissent rien passer : seuls les auditeurs méthodiques et précis pourront espérer obtenir leur diplôme."
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DescRennes" type="Label" parent="."]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 275.0
-offset_right = 1149.0
-offset_bottom = 514.0
-text = "Difficulté : ☆☆☆☆☆
-Université de Rennes
-
-Le défi ultime. Réputée pour son inflexibilité totale, cette université forme l'élite de l'audit dans la douleur.
-Les ressources sont limitées, les pièges nombreux et la moindre faiblesse technique est sanctionnée immédiatement. Pour les experts uniquement."
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="BtnMarseille" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+layout_mode = 2
+text = "Université de 
+Marseille"
 
 [node name="BtnRetour" type="Button" parent="."]
 layout_mode = 0
@@ -193,3 +123,74 @@ offset_top = 580.0
 offset_right = 683.0
 offset_bottom = 611.0
 text = "Valider"
+
+[node name="DescStrasbourg" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 36.0
+offset_top = 337.0
+offset_right = 1118.0
+offset_bottom = 646.0
+text = "Difficulté : ☆
+Université de Strasbourg
+
+Idéale pour les débutants. L'environnement est bienveillant et les dossiers d'audit sont clairs et guidés.
+C'est le campus parfait pour apprendre les bases de la méthodologie et valider ses premiers rapports sans trop de pression."
+horizontal_alignment = 1
+
+[node name="DescBordeaux" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 36.0
+offset_top = 337.0
+offset_right = 1118.0
+offset_bottom = 646.0
+text = "Difficulté : ☆☆
+Université de Bordeaux
+
+Le rythme s'accélère. Ici, la théorie ne suffit plus, il faut commencer à faire preuve de rigueur.
+Les cas d'entreprises sont plus réalistes et les délais un peu plus serrés. Conseillé aux étudiants qui ont déjà quelques notions."
+horizontal_alignment = 1
+
+[node name="DescParis" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 36.0
+offset_top = 337.0
+offset_right = 1118.0
+offset_bottom = 646.0
+text = "Difficulté : ☆☆☆
+Université de Paris
+
+L'exigence monte d'un cran. Les situations d'audit deviennent imprévisibles et demandent une grande capacité d'adaptation.
+Il ne suffit plus d'appliquer le manuel, il faut savoir analyser les risques rapidement pour ne pas se laisser submerger."
+horizontal_alignment = 1
+
+[node name="DescRennes" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 36.0
+offset_top = 337.0
+offset_right = 1118.0
+offset_bottom = 646.0
+text = "Difficulté : ☆☆☆☆
+Université de Rennes
+
+Une institution prestigieuse où l'erreur coûte cher. Les standards de notation sont drastiques et la marge de manœuvre est réduite.
+Les inspecteurs ne laissent rien passer : seuls les auditeurs méthodiques et précis pourront espérer obtenir leur diplôme."
+horizontal_alignment = 1
+
+[node name="DescMarseille" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 36.0
+offset_top = 337.0
+offset_right = 1118.0
+offset_bottom = 646.0
+text = "Difficulté : ☆☆☆☆☆
+Université de Marseille
+
+Le défi ultime. Réputée pour son inflexibilité totale, cette université forme l'élite de l'audit dans la douleur.
+Les ressources sont limitées, les pièges nombreux et la moindre faiblesse technique est sanctionnée immédiatement. 
+Pour les experts uniquement."
+horizontal_alignment = 1
