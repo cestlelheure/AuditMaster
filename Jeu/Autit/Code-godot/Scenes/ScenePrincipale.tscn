@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=24 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
@@ -12,9 +12,12 @@
 [ext_resource type="Texture2D" uid="uid://c6js7t487dh6n" path="res://Assets/Images/Pôles/Matériel_informatique.png" id="9_bv5cm"]
 [ext_resource type="Texture2D" uid="uid://bnobtdepoa4u6" path="res://Assets/Images/Pôles/Orientation insertion pro.png" id="10_wj60q"]
 [ext_resource type="Texture2D" uid="uid://3y36pwsldwt8" path="res://Assets/Images/Pôles/Santé.png" id="11_fh0lf"]
+[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="12_bv5cm"]
 [ext_resource type="Texture2D" uid="uid://cgno2skulme6k" path="res://Assets/Images/Pôles/Services_administratifs.png" id="12_jol01"]
 [ext_resource type="Texture2D" uid="uid://hfjub3u4t4k" path="res://Assets/Images/Pôles/SUAPS(services sportifs).png" id="13_qasy3"]
-[ext_resource type="Texture2D" uid="uid://ca3vnppj72ccl" path="res://Assets/Images/Fonds/background_choix_personnage.png" id="14_kglot"]
+[ext_resource type="Texture2D" uid="uid://hudl48tf6quu" path="res://Images/fondQCM.png" id="16_wj60q"]
+[ext_resource type="Theme" path="res://Scenes/PoliceLabels.tres" id="17_wj60q"]
+[ext_resource type="Theme" path="res://Scenes/PoliceTitres.tres" id="18_fh0lf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s5k2"]
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
@@ -154,18 +157,22 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="MainBtns" type="HBoxContainer" parent="FondSceneP"]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -410.80005
-offset_bottom = 79.0
+offset_left = -290.0
+offset_bottom = 52.0
 grow_horizontal = 0
+theme_override_constants/separation = 5
 
 [node name="btnHelp" type="Button" parent="FondSceneP/MainBtns"]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "HELP"
+theme = ExtResource("12_bv5cm")
+theme_override_font_sizes/font_size = 20
+text = "AIDE"
 
 [node name="PanelAide" type="Panel" parent="FondSceneP/MainBtns/btnHelp"]
 visible = false
@@ -175,10 +182,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -442.69995
-offset_top = 153.5
-offset_right = 25.300049
-offset_bottom = 415.5
+offset_left = -591.5
+offset_top = 165.0
+offset_right = -123.5
+offset_bottom = 427.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7s5k2")
@@ -189,6 +196,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 112.0
 grow_horizontal = 2
+theme = ExtResource("17_wj60q")
 theme_override_font_sizes/font_size = 50
 text = "Bulle d'aide"
 horizontal_alignment = 1
@@ -207,27 +215,30 @@ offset_right = 113.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("12_bv5cm")
 theme_override_font_sizes/font_size = 32
 text = "Retour"
 expand_icon = true
 
 [node name="btnOptions" type="Button" parent="FondSceneP/MainBtns"]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme = ExtResource("12_bv5cm")
+theme_override_font_sizes/font_size = 20
 text = "OPTIONS"
 
 [node name="PanelOptions" type="Panel" parent="FondSceneP/MainBtns/btnOptions"]
 visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -614.69995
-offset_top = 113.5
-offset_right = -46.69995
-offset_bottom = 455.5
+anchors_preset = -1
+anchor_left = -4.887
+anchor_top = 5.971
+anchor_right = -4.887
+anchor_bottom = 5.971
+offset_left = -262.492
+offset_top = -159.492
+offset_right = 305.508
+offset_bottom = 182.508
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2pwh4")
@@ -238,6 +249,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 112.0
 grow_horizontal = 2
+theme = ExtResource("17_wj60q")
 theme_override_font_sizes/font_size = 50
 text = "Options"
 horizontal_alignment = 1
@@ -256,6 +268,7 @@ offset_right = 113.0
 offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("12_bv5cm")
 theme_override_font_sizes/font_size = 32
 text = "Retour"
 expand_icon = true
@@ -316,8 +329,10 @@ texture = ExtResource("6_7s5k2")
 expand_mode = 2
 
 [node name="btnToMenu" type="Button" parent="FondSceneP/MainBtns"]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme = ExtResource("12_bv5cm")
+theme_override_font_sizes/font_size = 20
 text = "QUITTER"
 expand_icon = true
 
@@ -329,10 +344,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -701.69995
-offset_top = 152.5
-offset_right = -257.69995
-offset_bottom = 416.5
+offset_left = -752.0
+offset_top = 153.0
+offset_right = -308.0
+offset_bottom = 417.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
@@ -392,35 +407,37 @@ theme_override_font_sizes/font_size = 32
 text = "Oui"
 expand_icon = true
 
-[node name="LblCredibilite" type="Label" parent="FondSceneP"]
-layout_mode = 0
-offset_left = 350.0
-offset_top = 10.0
-offset_right = 526.0
-offset_bottom = 53.0
-
 [node name="LblPointDeVie" type="Label" parent="FondSceneP"]
 layout_mode = 0
-offset_left = 33.0
-offset_top = 85.0
-offset_right = 213.0
-offset_bottom = 132.0
+offset_left = 39.0
+offset_top = 105.0
+offset_right = 288.0
+offset_bottom = 137.0
+
+[node name="LblCredibilite" type="Label" parent="FondSceneP"]
+layout_mode = 0
+offset_left = 685.0
+offset_top = 8.0
+offset_right = 816.0
+offset_bottom = 45.0
 
 [node name="LblCompetence" type="Label" parent="FondSceneP"]
 layout_mode = 0
-offset_left = 508.0
-offset_top = 9.0
-offset_right = 688.0
-offset_bottom = 56.0
+offset_left = 503.0
+offset_top = 11.0
+offset_right = 653.0
+offset_bottom = 38.0
 
 [node name="ProgressBar" type="ProgressBar" parent="FondSceneP"]
 layout_mode = 1
-offset_left = 26.0
-offset_top = 15.0
-offset_right = 269.0
-offset_bottom = 61.0
+offset_left = 32.0
+offset_top = 13.0
+offset_right = 319.0
+offset_bottom = 70.0
+theme = ExtResource("17_wj60q")
 
 [node name="DescAudit" type="TextureRect" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -433,7 +450,7 @@ offset_right = 314.0
 offset_bottom = 228.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("14_kglot")
+texture = ExtResource("16_wj60q")
 expand_mode = 2
 
 [node name="lbl_title_audit" type="Label" parent="DescAudit"]
@@ -445,6 +462,7 @@ offset_left = -200.5
 offset_right = 200.5
 offset_bottom = 88.0
 grow_horizontal = 2
+theme = ExtResource("18_fh0lf")
 theme_override_font_sizes/font_size = 32
 text = "Bibliothèque universitaire"
 horizontal_alignment = 1
@@ -463,6 +481,7 @@ offset_right = 170.0
 offset_bottom = 22.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("17_wj60q")
 theme_override_font_sizes/font_size = 20
 text = "Description de l'audit"
 horizontal_alignment = 1
@@ -476,40 +495,44 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -183.0
-offset_top = -64.0
-offset_right = 184.0
-offset_bottom = -11.0
+offset_left = -237.0
+offset_top = -54.5
+offset_right = 238.0
+offset_bottom = -12.5
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 100
 alignment = 1
 
 [node name="btnRetourEcranP" type="Button" parent="DescAudit/HBoxBtnsDescriptionAudit"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme = ExtResource("12_bv5cm")
+theme_override_font_sizes/font_size = 26
 text = "Retour"
 expand_icon = true
 
 [node name="btnGoQCM" type="Button" parent="DescAudit/HBoxBtnsDescriptionAudit"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme = ExtResource("12_bv5cm")
+theme_override_font_sizes/font_size = 26
 text = "Faire le QCM"
 expand_icon = true
 
 [node name="QCM" type="TextureRect" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -285.0
-offset_top = -210.5
-offset_right = 285.0
-offset_bottom = 210.5
+offset_left = -269.0
+offset_top = -189.0
+offset_right = 301.0
+offset_bottom = 232.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("14_kglot")
+texture = ExtResource("16_wj60q")
 expand_mode = 2
 
 [node name="lbl_title_audit" type="Label" parent="QCM"]
@@ -521,6 +544,7 @@ offset_left = -200.5
 offset_right = 200.5
 offset_bottom = 88.0
 grow_horizontal = 2
+theme = ExtResource("18_fh0lf")
 theme_override_font_sizes/font_size = 32
 text = "Bibliothèque universitaire"
 horizontal_alignment = 1
@@ -539,9 +563,9 @@ offset_right = 175.0
 offset_bottom = -65.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("17_wj60q")
 theme_override_font_sizes/font_size = 19
-text = "La vrai et unique question que tout le monde se pose est : 
-Farouk est-il vraiment homosexuel ?"
+text = "bzbbzbzbzbzzzbzb"
 horizontal_alignment = 1
 
 [node name="VBoxRepQCM" type="VBoxContainer" parent="QCM"]
@@ -562,6 +586,7 @@ grow_vertical = 2
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 4
+theme = ExtResource("12_bv5cm")
 
 [node name="lblRep1" type="Label" parent="QCM/VBoxRepQCM/btnRep1"]
 layout_mode = 1
@@ -576,13 +601,15 @@ offset_right = 49.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Il est sus sah"
+theme = ExtResource("17_wj60q")
+text = "bzbzzbzz"
 horizontal_alignment = 1
 
 [node name="btnRep2" type="Button" parent="QCM/VBoxRepQCM"]
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 4
+theme = ExtResource("12_bv5cm")
 
 [node name="lblRep2" type="Label" parent="QCM/VBoxRepQCM/btnRep2"]
 layout_mode = 1
@@ -597,13 +624,15 @@ offset_right = 88.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Il est completemnt gay"
+theme = ExtResource("17_wj60q")
+text = "bzzbbzzbzz"
 horizontal_alignment = 1
 
 [node name="btnRep3" type="Button" parent="QCM/VBoxRepQCM"]
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 4
+theme = ExtResource("12_bv5cm")
 
 [node name="lblRep3" type="Label" parent="QCM/VBoxRepQCM/btnRep3"]
 layout_mode = 1
@@ -618,13 +647,15 @@ offset_right = 115.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Il aime trop manger des pieds"
+theme = ExtResource("17_wj60q")
+text = "bbzzbzbzzbz"
 horizontal_alignment = 1
 
 [node name="btnRep4" type="Button" parent="QCM/VBoxRepQCM"]
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_vertical = 4
+theme = ExtResource("12_bv5cm")
 
 [node name="lblRep4" type="Label" parent="QCM/VBoxRepQCM/btnRep4"]
 layout_mode = 1
@@ -639,32 +670,37 @@ offset_right = 223.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Je sais pas vraiment, je crois qu'il drague plus les animaux"
+theme = ExtResource("17_wj60q")
+text = "bzzbzbzbbzzz"
 horizontal_alignment = 1
 
 [node name="HBoxBtnsQCM" type="HBoxContainer" parent="QCM"]
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.98800004
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -183.0
-offset_top = -64.0
-offset_right = 184.0
-offset_bottom = -11.0
+anchor_bottom = 0.98800004
+offset_left = -158.0
+offset_top = -55.44803
+offset_right = 209.0
+offset_bottom = -5.4480286
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(0.85, 0.85)
+theme_override_constants/separation = 100
 alignment = 1
 
 [node name="btnRetourQCM" type="Button" parent="QCM/HBoxBtnsQCM"]
 layout_mode = 2
+theme = ExtResource("12_bv5cm")
 theme_override_font_sizes/font_size = 32
 text = "Retour"
 expand_icon = true
 
 [node name="btnValiderQCM" type="Button" parent="QCM/HBoxBtnsQCM"]
 layout_mode = 2
+theme = ExtResource("12_bv5cm")
 theme_override_font_sizes/font_size = 32
 text = "Valider
 "

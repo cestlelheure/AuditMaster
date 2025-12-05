@@ -1,8 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://bdiy4favdy40o"]
+[gd_scene load_steps=10 format=3 uid="uid://bdiy4favdy40o"]
 
 [ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_accueil.gd" id="1_my308"]
+[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="1_ne1ap"]
 [ext_resource type="Texture2D" uid="uid://bncymg6b6r5nd" path="res://Assets/Images/Fonds/EcranAccueil.png" id="2_ta1iy"]
 [ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="3_ta1iy"]
+[ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="5_66mp0"]
+[ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="6_jyojg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1iy"]
 bg_color = Color(0.033853274, 0.03385329, 0.033853233, 1)
@@ -32,6 +35,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_ne1ap")
 script = ExtResource("1_my308")
 
 [node name="Background" type="TextureRect" parent="."]
@@ -94,7 +98,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ne1ap")
 text = "Quitter"
 
 [node name="PanelQuitter" type="Panel" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -115,6 +118,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 88.0
 grow_horizontal = 2
+theme = ExtResource("5_66mp0")
 theme_override_font_sizes/font_size = 50
 text = "Quitter"
 horizontal_alignment = 1
@@ -133,11 +137,13 @@ offset_right = 175.0
 offset_bottom = 45.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_jyojg")
 theme_override_font_sizes/font_size = 19
 text = "Êtes vous sûr de vouloir quitter ?"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelQuitter"]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -145,21 +151,24 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -162.0
-offset_top = -53.0
+offset_top = -50.0
 offset_right = 162.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 80
 alignment = 1
 
 [node name="btnOui" type="Button" parent="PanelQuitter/HBoxContainer"]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 26
 text = "Oui"
 expand_icon = true
 
 [node name="btnNon" type="Button" parent="PanelQuitter/HBoxContainer"]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 26
 text = "Non"
 expand_icon = true
 

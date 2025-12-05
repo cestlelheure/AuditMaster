@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://dk4ragvbm7vpq"]
+[gd_scene load_steps=9 format=3 uid="uid://dk4ragvbm7vpq"]
 
-[ext_resource type="Script" uid="uid://bqdekdg7d2g0v" path="res://Scenes/credits.gd" id="1_xbebw"]
+[ext_resource type="Script" path="res://Scenes/credits.gd" id="1_xbebw"]
 [ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="2_xbebw"]
+[ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="3_7xmno"]
 
 [sub_resource type="Gradient" id="Gradient_msqbs"]
 offsets = PackedFloat32Array(0.44642857, 0.9880952, 1)
@@ -75,7 +76,7 @@ anchor_bottom = 0.5
 offset_left = -466.5
 offset_top = 276.0
 offset_right = 466.5
-offset_bottom = 1787.0
+offset_bottom = 2423.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -86,6 +87,7 @@ texture = ExtResource("2_xbebw")
 [node name="lblCredits" type="Label" parent="Fond/VBoxCredits"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("3_7xmno")
 theme_override_font_sizes/font_size = 35
 text = "Développé par  l'équipe Fork Games
 
@@ -105,7 +107,12 @@ Audit Master © Fork Games – Licence MIT
 
 Remerciements :
 Merci à la communauté Godot
-et à toute les vidéos sur youtube"
+et à toute les vidéos sur youtube
+
+
+
+
+"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -116,6 +123,10 @@ libraries = {
 &"": SubResource("AnimationLibrary_uy3b0")
 }
 autoplay = "descente"
+
+[node name="TextureRect2" type="TextureRect" parent="Fond/VBoxCredits"]
+layout_mode = 2
+texture = ExtResource("2_xbebw")
 
 [node name="btnRetourMenu" type="Button" parent="Fond"]
 layout_mode = 1
