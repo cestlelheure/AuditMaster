@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bvstiom4o406j"
-path="res://.godot/imported/Ubuntu-Italic.ttf-a248c5126fcfed3ecb333babca3ca0a0.fontdata"
+uid="uid://b8y77ecc2oem"
+path="res://.godot/imported/Ubuntu-LightItalic.ttf-2a8df6747c0f7d55d3c9cf1f3edc41ab.fontdata"
 
 [deps]
 
-source_file="res://Assets/Police/Ubuntu-Italic.ttf"
-dest_files=["res://.godot/imported/Ubuntu-Italic.ttf-a248c5126fcfed3ecb333babca3ca0a0.fontdata"]
+source_file="res://Assets/Police/Ubuntu/Ubuntu-LightItalic.ttf"
+dest_files=["res://.godot/imported/Ubuntu-LightItalic.ttf-2a8df6747c0f7d55d3c9cf1f3edc41ab.fontdata"]
 
 [params]
 

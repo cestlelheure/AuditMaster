@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://25lwqnwc0vef"]
+[gd_scene load_steps=9 format=3 uid="uid://25lwqnwc0vef"]
 
 [ext_resource type="Texture2D" uid="uid://b0vjj01qmau0p" path="res://Images/T3_expert_analytique.png" id="1_23r3i"]
 [ext_resource type="Script" uid="uid://bagshw3rad6yl" path="res://Scenes/choix_personnage.gd" id="1_jyvlr"]
 [ext_resource type="Texture2D" uid="uid://bpxm8bimmloqo" path="res://Images/fondChoixPersonnage.jpg" id="2_d3hee"]
 [ext_resource type="Texture2D" uid="uid://c77hjp8yl5lqi" path="res://Images/T3_genie.png" id="2_jyvlr"]
 [ext_resource type="Texture2D" uid="uid://dg7bfv0fhm5a1" path="res://Images/T3_veteran.png" id="3_d3hee"]
+[ext_resource type="FontFile" uid="uid://cpu4h2e00pv85" path="res://Assets/Police/Exo/Exo-Regular.ttf" id="3_ngw2v"]
 [ext_resource type="Texture2D" uid="uid://dljl3phgp0jju" path="res://Images/T3_sociable.png" id="5_d3hee"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="7_cna5y"]
 
@@ -32,6 +33,7 @@ offset_left = 36.0
 offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
+theme_override_fonts/font = ExtResource("3_ngw2v")
 text = "Henry, jeune expert analytique fraîchement diplômé de Harvard,
 rejoint un nouvel environnement professionnel pour mettre en pratique ses
 compétences en audit. Rigoureux, méthodique et animé par
@@ -47,6 +49,7 @@ offset_left = 32.0
 offset_top = 340.0
 offset_right = 1114.0
 offset_bottom = 675.0
+theme_override_fonts/font = ExtResource("3_ngw2v")
 text = "Marc, prodige de l’audit doté d’un QI de 160,
 s’est rapidement imposé comme une référence dans son domaine.
 Analyste brillant, doté d’une capacité rare à repérer les
@@ -64,6 +67,7 @@ offset_left = 36.0
 offset_top = 340.0
 offset_right = 1118.0
 offset_bottom = 571.0
+theme_override_fonts/font = ExtResource("3_ngw2v")
 text = "Victor, vétéran reconnu dans le domaine de l’audit,
 possède des années d’expérience qui lui
 ont valu la confiance de nombreuses organisations.
@@ -82,6 +86,7 @@ offset_left = 34.0
 offset_top = 340.0
 offset_right = 1116.0
 offset_bottom = 571.0
+theme_override_fonts/font = ExtResource("3_ngw2v")
 text = "Adrien, homme au charisme naturel et doté d’un
 talent inné pour le dialogue, s’est fait une place dans
 le monde des audits sans formation spécialisée.
@@ -97,18 +102,18 @@ horizontal_alignment = 1
 [node name="btnAnnuler" type="Button" parent="."]
 layout_mode = 0
 offset_left = 462.0
-offset_top = 594.0
+offset_top = 602.0
 offset_right = 532.0
-offset_bottom = 625.0
+offset_bottom = 633.0
 theme = ExtResource("7_cna5y")
 text = "Retour"
 
 [node name="btnValider" type="Button" parent="."]
 layout_mode = 0
 offset_left = 645.0
-offset_top = 594.0
+offset_top = 602.0
 offset_right = 715.0
-offset_bottom = 625.0
+offset_bottom = 633.0
 theme = ExtResource("7_cna5y")
 text = "Valider"
 

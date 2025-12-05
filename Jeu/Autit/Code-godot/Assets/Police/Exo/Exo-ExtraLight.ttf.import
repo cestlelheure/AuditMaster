@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://ckrfahot2tlqr"
-path="res://.godot/imported/Ubuntu-Medium.ttf-77bbe920bd71dcd0c2ab8eefc298babd.fontdata"
+uid="uid://cwp5au8awfem6"
+path="res://.godot/imported/Exo-ExtraLight.ttf-a07c7893aa765067bdb543f439c13504.fontdata"
 
 [deps]
 
-source_file="res://Assets/Police/Ubuntu-Medium.ttf"
-dest_files=["res://.godot/imported/Ubuntu-Medium.ttf-77bbe920bd71dcd0c2ab8eefc298babd.fontdata"]
+source_file="res://Assets/Police/Exo/Exo-ExtraLight.ttf"
+dest_files=["res://.godot/imported/Exo-ExtraLight.ttf-a07c7893aa765067bdb543f439c13504.fontdata"]
 
 [params]
 

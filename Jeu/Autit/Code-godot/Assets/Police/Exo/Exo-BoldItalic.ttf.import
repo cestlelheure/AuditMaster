@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cxy2fhhnrcblp"
-path="res://.godot/imported/Ubuntu-Light.ttf-5b83ebb475554f421b14f07ec3f241ea.fontdata"
+uid="uid://buns868ji00in"
+path="res://.godot/imported/Exo-BoldItalic.ttf-99e89eb6009448b7b28f6a98f8b29191.fontdata"
 
 [deps]
 
-source_file="res://Assets/Police/Ubuntu-Light.ttf"
-dest_files=["res://.godot/imported/Ubuntu-Light.ttf-5b83ebb475554f421b14f07ec3f241ea.fontdata"]
+source_file="res://Assets/Police/Exo/Exo-BoldItalic.ttf"
+dest_files=["res://.godot/imported/Exo-BoldItalic.ttf-99e89eb6009448b7b28f6a98f8b29191.fontdata"]
 
 [params]
 

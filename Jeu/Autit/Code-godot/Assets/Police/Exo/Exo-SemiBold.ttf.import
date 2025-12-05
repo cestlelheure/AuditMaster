@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cdj50vsc4binb"
-path="res://.godot/imported/Ubuntu-Regular.ttf-f6d94823e0d49c233ed6ec9401aaa7e7.fontdata"
+uid="uid://bhhge5a4h2hy2"
+path="res://.godot/imported/Exo-SemiBold.ttf-8d85cc64aec98fe36bf8df8f018c36e8.fontdata"
 
 [deps]
 
-source_file="res://Assets/Police/Ubuntu-Regular.ttf"
-dest_files=["res://.godot/imported/Ubuntu-Regular.ttf-f6d94823e0d49c233ed6ec9401aaa7e7.fontdata"]
+source_file="res://Assets/Police/Exo/Exo-SemiBold.ttf"
+dest_files=["res://.godot/imported/Exo-SemiBold.ttf-8d85cc64aec98fe36bf8df8f018c36e8.fontdata"]
 
 [params]
 

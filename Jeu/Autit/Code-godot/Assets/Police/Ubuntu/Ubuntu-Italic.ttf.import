@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cw06oygnveml7"
-path="res://.godot/imported/Ubuntu-BoldItalic.ttf-b92ad363484fcf00db728bd2448609ec.fontdata"
+uid="uid://bvstiom4o406j"
+path="res://.godot/imported/Ubuntu-Italic.ttf-49e9d341346ff2dc25c4962d2dae2cbc.fontdata"
 
 [deps]
 
-source_file="res://Assets/Police/Ubuntu-BoldItalic.ttf"
-dest_files=["res://.godot/imported/Ubuntu-BoldItalic.ttf-b92ad363484fcf00db728bd2448609ec.fontdata"]
+source_file="res://Assets/Police/Ubuntu/Ubuntu-Italic.ttf"
+dest_files=["res://.godot/imported/Ubuntu-Italic.ttf-49e9d341346ff2dc25c4962d2dae2cbc.fontdata"]
 
 [params]
 
