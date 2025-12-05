@@ -1,0 +1,33 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="T3"
+run/main_scene="uid://bdiy4favdy40o"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+<<<<<<<HEADrun/main_scene="res://main.tscn"
+
+[autoload]
+
+ScoreManager="*res://ScoreManager.gd"
+QuestionManager="*res://QuestionManager.gd"
+PlayerStats="*res://PlayerStats.gd"
+Global="*res://Global.gd"
+
+[display]
+
+window/size/mode=3
+window/stretch/mode="canvas_items"
+
+[dotnet]
+
+project/assembly_name="T3"
