@@ -36,6 +36,14 @@ func _ready():
 	# --- 2. CONNEXION DES BOUTONS MENU ---
 	btn_valider.pressed.connect(_on_btn_valider_pressed)
 	btn_retour.pressed.connect(_on_btn_retour_pressed)
+	# A. Pour tous les boutons de villes (automatique)
+	for bouton in $ContainerPrincipale/HBoxBouton.get_children():
+		if bouton is Control: # Vérifie que c'est un élément d'interface
+			bouton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			
+	# B. Pour les boutons isolés
+	btn_valider.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	btn_retour.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 func reset_affichages():
 	# On cache toutes les descriptions (Elles sont à la racine selon ton image)

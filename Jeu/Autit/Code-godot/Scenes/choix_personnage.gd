@@ -12,6 +12,13 @@ func _ready() -> void:
 	# On cache les boutons d'action tant qu'aucun choix n'est fait
 	$btnAnnuler.visible = true # Annuler devrait être visible dès le début pour revenir en arrière si on veut
 	$btnValider.visible = false
+	var tous_les_boutons = [
+		$btnExpert, $btnGenie, $btnVeteran, $btnSocial, # Boutons personnages
+		$btnAnnuler, $btnValider # Boutons menu
+	]
+	# On leur donne le curseur
+	for b in tous_les_boutons:
+		if b: b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 func nvLbl() -> void:
 	$lblExpert.visible = false

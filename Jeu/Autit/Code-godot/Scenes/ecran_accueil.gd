@@ -7,6 +7,17 @@ extends Control
 func _ready() -> void:
 	panel_quitter.visible = false
 	main_btns.visible = true
+	# --- AJOUT : CURSEUR MAIN (AUTOMATIQUE) ---
+	# 1. On donne la main à tous les boutons du menu principal
+	for bouton in main_btns.get_children():
+		if bouton is BaseButton:
+			bouton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			
+	# 2. On cherche tous les boutons dans le panneau quitter (Oui/Non)
+	# (find_children cherche partout à l'intérieur, peu importe leur rangement)
+	var boutons_quitter = panel_quitter.find_children("", "BaseButton", true)
+	for bouton in boutons_quitter:
+		bouton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	
 
 ################ Start #####################

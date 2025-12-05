@@ -79,11 +79,13 @@ func connecter_boutons_audit() -> void:
 		if enfant is BaseButton:
 			if not enfant.pressed.is_connected(_on_batiment_click):
 				enfant.pressed.connect(_on_batiment_click.bind(enfant.name))
+				enfant.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 func connecter_boutons_reponse() -> void:
 	for btn in qcm_btns:
 		if not btn.pressed.is_connected(_on_reponse_click):
 			btn.pressed.connect(_on_reponse_click.bind(btn))
+			btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 func connecter_boutons_menu() -> void:
 	$FondSceneP/MainBtns/btnHelp.pressed.connect(open_panel.bind(panel_aide))
@@ -102,6 +104,24 @@ func connecter_boutons_menu() -> void:
 		btn_go_qcm.pressed.connect(_on_btn_go_qcm_pressed)
 	if btn_retour_desc and not btn_retour_desc.pressed.is_connected(reset_affichage):
 		btn_retour_desc.pressed.connect(reset_affichage)
+	var tous_les_boutons = [
+		$FondSceneP/MainBtns/btnHelp,
+		$FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour,
+		$FondSceneP/MainBtns/btnOptions,
+		$FondSceneP/MainBtns/btnOptions/PanelOptions/btnRetour,
+		$FondSceneP/MainBtns/btnToMenu,
+		$FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnNon,
+		$FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnOui,
+		$QCM/HBoxBtnsQCM/btnValiderQCM,
+		$QCM/HBoxBtnsQCM/btnRetourQCM,
+		btn_go_qcm,      # Bouton Go description
+		btn_retour_desc  # Bouton Retour description
+	]
+	
+	# On applique le curseur à toute la liste d'un coup
+	for b in tous_les_boutons:
+		if b: # Sécurité si un bouton n'existe pas
+			b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 #endregion
 
 #region --- 4. LOGIQUE DE JEU ---

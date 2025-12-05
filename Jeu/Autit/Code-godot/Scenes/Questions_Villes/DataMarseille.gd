@@ -8,9 +8,6 @@ var data = {
 	"difficulte": "difficile",
 	"penalite_qcm": -2, 
 	"batiments": {
-		
-		# --- BÂTIMENTS DE DÉPART (FACILITÉS POUR POUVOIR COMMENCER) ---
-		
 		# 3. Salle de sport (Accessible : demande peu de Crédibilité)
 		"salle_de_sport": {
 			"requis": {"competence": 10, "credibilite": 5}, # <-- C'EST ICI QUE J'AI BAISSÉ

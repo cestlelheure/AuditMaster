@@ -406,10 +406,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -364.0
-offset_top = -240.0
-offset_right = 396.0
-offset_bottom = 294.0
+offset_left = -282.0
+offset_top = -174.0
+offset_right = 314.0
+offset_bottom = 228.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("14_kglot")
@@ -472,8 +472,7 @@ expand_icon = true
 [node name="btnGoQCM" type="Button" parent="DescAudit/HBoxBtnsDescriptionAudit"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Valider
-"
+text = "Faire le QCM"
 expand_icon = true
 
 [node name="QCM" type="TextureRect" parent="."]
