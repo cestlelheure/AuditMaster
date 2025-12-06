@@ -4,6 +4,7 @@ extends Node
 # --- CORRECTION 1 : On déclare que le signal transporte 3 valeurs ---
 signal stats_updated(competence, credibilite, points_de_vie)
 signal audit_reussi
+var tuto_deja_vu: bool = false
 
 # --- DONNÉES DU JOUEUR ---
 var points_de_vie: int = 3

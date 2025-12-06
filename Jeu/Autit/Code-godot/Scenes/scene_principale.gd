@@ -7,6 +7,9 @@ extends Control
 @onready var lbl_stat_comp: Label = $FondSceneP/LblCompetence
 @onready var lbl_stat_cred: Label = $FondSceneP/LblCredibilite
 @onready var lbl_vie: Label = $FondSceneP/LblPointDeVie
+@onready var panel_tuto: Panel = $PanelTuto
+@onready var lbl_tuto: Label = $PanelTuto/LblExplication
+@onready var btn_tuto: Button = $PanelTuto/BtnSuivant
 
 # --- POPUPS & PANELS ---
 @onready var panel_aide: Panel = $FondSceneP/MainBtns/btnHelp/PanelAide
@@ -80,6 +83,16 @@ func _ready() -> void:
 	_update_progress_logic()
 	_update_visuel_boutons(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
 	_update_labels_stats(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
+	# --- AJOUT TUTO ---
+	# 1. Connexion du bouton Suivant
+	if has_node("PanelTuto/BtnSuivant"):
+		btn_tuto.pressed.connect(_on_tuto_suivant_pressed)
+	
+	# 2. On lance le tuto SEULEMENT si c'est la première fois
+	if not PlayerStats.tuto_deja_vu:
+		demarrer_tutoriel()
+	else:
+		panel_tuto.visible = false
 
 func connecter_boutons_audit() -> void:
 	for enfant in conteneur_boutons.get_children():
@@ -352,4 +365,36 @@ func _declencher_game_over():
 func _on_quitter_oui_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
 	PlayerStats.reset_stats()
+#endregion
+#region --- 7. SYSTEME DE TUTORIEL ---
+var etape_tuto = 0
+var textes_tuto = [
+	"Bienvenue, Auditeur !\nVotre mission : Valider la conformité du campus.",
+	"EN HAUT : Vos statistiques (Compétence, Crédibilité, Vies).\nSi vos Vies ❤️ tombent à 0, c'est perdu !",
+	"SUR LA CARTE : Cliquez sur un bâtiment pour voir ses prérequis.",
+	"ATTENTION : Si vous entrez sans avoir les stats nécessaires,\nl'accès sera refusé et vous perdrez des points !",
+	"Si un bâtiment clignote (Génie uniquement), c'est qu'il est facile pour vous.",
+    "Bonne chance ! Gérez bien vos ressources."
+]
+
+func demarrer_tutoriel():
+	panel_tuto.visible = true
+	etape_tuto = 0
+	afficher_etape_tuto()
+
+func afficher_etape_tuto():
+	# On vérifie qu'on ne dépasse pas la fin de la liste
+	if etape_tuto < textes_tuto.size():
+		lbl_tuto.text = textes_tuto[etape_tuto]
+	else:
+		fin_tutoriel()
+
+func _on_tuto_suivant_pressed():
+	etape_tuto += 1
+	afficher_etape_tuto()
+
+func fin_tutoriel():
+	panel_tuto.visible = false
+	PlayerStats.tuto_deja_vu = true
+	# Le jeu continue normalement...
 #endregion

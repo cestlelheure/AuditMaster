@@ -16,8 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://cgno2skulme6k" path="res://Assets/Images/Pôles/Services_administratifs.png" id="12_jol01"]
 [ext_resource type="Texture2D" uid="uid://hfjub3u4t4k" path="res://Assets/Images/Pôles/SUAPS(services sportifs).png" id="13_qasy3"]
 [ext_resource type="Texture2D" uid="uid://hudl48tf6quu" path="res://Images/fondQCM.png" id="16_wj60q"]
-[ext_resource type="Theme" path="res://Scenes/PoliceLabels.tres" id="17_wj60q"]
-[ext_resource type="Theme" path="res://Scenes/PoliceTitres.tres" id="18_fh0lf"]
+[ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="17_wj60q"]
+[ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="18_fh0lf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s5k2"]
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
@@ -708,6 +708,29 @@ theme_override_font_sizes/font_size = 32
 text = "Valider
 "
 expand_icon = true
+
+[node name="PanelTuto" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 87.0
+offset_right = 1032.0
+offset_bottom = 564.0
+
+[node name="LblExplication" type="Label" parent="PanelTuto"]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 31.0
+offset_right = 864.0
+offset_bottom = 263.0
+text = "label pour text"
+
+[node name="BtnSuivant" type="Button" parent="PanelTuto"]
+layout_mode = 0
+offset_left = 675.0
+offset_top = 430.0
+offset_right = 897.0
+offset_bottom = 461.0
+text = "Suivant"
 
 [connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit CROUS" to="." method="_on_btn_audit_pressed"]
 [connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit BU" to="." method="_on_btn_audit_pressed"]
