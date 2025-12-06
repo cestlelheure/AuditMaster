@@ -69,10 +69,19 @@ func a_deja_reussi(building_id: String) -> bool:
 	return building_id in audits_reussis
 
 func reset_stats() -> void:
-	competence = competence_initiale
-	credibilite = credibilite_initiale
-	points_de_vie = 3
+	# 1. Remettre les stats de base
+	competence = 10  # Ou les valeurs par défaut
+	credibilite = 10
+	
+	# 2. TRES IMPORTANT : Remettre la vie !
+	points_de_vie = 3 
+	
+	# 3. Vider la mémoire des audits
 	audits_reussis.clear()
-	personnage_choisi = ""
+	personnage_choisi = "" 
+	
+	# Note : Ne remets PAS "tuto_deja_vu" à false, 
+	# sinon le joueur devra se retaper le tuto à chaque défaite !
+	
+	# 4. Prévenir tout le monde (pour mettre à jour l'affichage si besoin)
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)
-	emit_signal("audit_reussi")

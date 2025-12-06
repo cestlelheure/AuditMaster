@@ -396,5 +396,4 @@ func _on_tuto_suivant_pressed():
 func fin_tutoriel():
 	panel_tuto.visible = false
 	PlayerStats.tuto_deja_vu = true
-	# Le jeu continue normalement...
 #endregion
