@@ -25,7 +25,7 @@ extends Control
 @onready var lbl_desc_titre: Label = $DescAudit/lbl_title_audit
 @onready var lbl_desc_texte: Label = $DescAudit/lbl_desc_audit
 
-# --- QCM ---
+
 @onready var qcm: TextureRect = $QCM
 @onready var lbl_title_audit: Label = $QCM/lbl_title_audit
 @onready var lbl_question: Label = $QCM/lblQuestionQcm
@@ -44,7 +44,7 @@ extends Control
 	$QCM/VBoxRepQCM/btnRep4/lblRep4
 ]
 
-# --- DONNÉES DE JEU ---
+
 var current_qcm_data = null
 var nom_audit: String = ""
 var action_done: bool = false
@@ -65,20 +65,20 @@ var building_map = {
 
 #region --- 2. INITIALISATION & CONNEXIONS ---
 func _ready() -> void:
-	# 1. Configuration initiale
+	# Configuration initiale
 	PlayerStats.appliquer_bonus_demarrage()
 	
-	# 2. Connexions Observer (Signaux)
+	# Connexions Observer (Signaux)
 	PlayerStats.audit_reussi.connect(_update_progress_logic)
 	PlayerStats.stats_updated.connect(_update_visuel_boutons)
 	PlayerStats.stats_updated.connect(_update_labels_stats)
 	
-	# 3. Connexions Boutons
+	# Connexions Boutons
 	connecter_boutons_audit()
 	connecter_boutons_reponse()
 	connecter_boutons_menu()
 	
-	# 4. Premier affichage
+	# Premier affichage
 	reset_affichage()
 	_update_progress_logic()
 	_update_visuel_boutons(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
@@ -369,12 +369,13 @@ func _on_quitter_oui_pressed() -> void:
 #region --- 7. SYSTEME DE TUTORIEL ---
 var etape_tuto = 0
 var textes_tuto = [
-	"Bienvenue, Auditeur !\nVotre mission : Valider la conformité du campus.",
-	"EN HAUT : Vos statistiques (Compétence, Crédibilité, Vies).\nSi vos Vies ❤️ tombent à 0, c'est perdu !",
-	"SUR LA CARTE : Cliquez sur un bâtiment pour voir ses prérequis.",
-	"ATTENTION : Si vous entrez sans avoir les stats nécessaires,\nl'accès sera refusé et vous perdrez des points !",
-	"Si un bâtiment clignote (Génie uniquement), c'est qu'il est facile pour vous.",
-    "Bonne chance ! Gérez bien vos ressources."
+	"Bienvenue, Auditeur !\nVotre mission est cruciale : Vous devez valider la conformité de tous les bâtiments de la ville.",
+	"ANALYSEZ VOS RESSOURCES (En haut) :\n🔵 Compétence & 🟠 Crédibilité : Ce sont vos 'clés' pour entrer dans les lieux.\n❤️ Vies : Si vous tombez à 0, vous êtes viré (GAME OVER) !",
+	"SUR LA CARTE :\nCliquez sur un bâtiment pour voir le COÛT D'ENTRÉE.\nComparez-le avec vos stats actuelles avant de valider.",
+	"⚠️ ATTENTION - RÈGLE D'OR ⚠️\nSi vous forcez l'entrée sans avoir les stats requises :\n⛔ L'accès sera refusé.\n📉 Vous perdrez des points ET de la vie.",
+	"L'AUDIT (QCM) :\nUne fois à l'intérieur, répondez juste aux questions.\n✅ Juste : Vous gagnez des stats pour la suite.\n❌ Faux : Vous perdez de la vie.",
+	"ASTUCE (Pour le Génie) :\nVotre instinct est affûté : les bâtiments qui clignotent en VERT sont ceux où vous pouvez entrer sans danger immédiat.",
+	"STRATÉGIE :\nCommencez par les bâtiments faciles pour 'farmer' des stats, puis attaquez les plus durs.\nBonne chance !"
 ]
 
 func demarrer_tutoriel():

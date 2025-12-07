@@ -14,7 +14,6 @@ extends Node
 @export var lbl_question: Label
 @export var boutons_reponse: Array[Button] # Glisse tes 4 boutons ici
 
-# --- DONNÉES DU JEU ---
 var building_map = {
 	"Button1": "salle_de_sport",
 	"Button2": "logement_crous",
