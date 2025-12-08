@@ -16,7 +16,7 @@ extends Control
 @onready var panel_options: Panel = $FondSceneP/MainBtns/btnOptions/PanelOptions
 @onready var panel_quitter: Panel = $FondSceneP/MainBtns/btnToMenu/PanelQuitter
 @onready var pnl_realisation_audit: Panel = $PnlRealisationAudit
-@onready var echec_popup = $EchecPopup 
+@onready var echec_popup = $EchecPopup
 
 # --- DESCRIPTION AUDIT ---
 @onready var desc_audit: TextureRect = $DescAudit
@@ -25,7 +25,8 @@ extends Control
 @onready var lbl_desc_titre: Label = $DescAudit/lbl_title_audit
 @onready var lbl_desc_texte: Label = $DescAudit/lbl_desc_audit
 
-
+#@onready var le_texte: Label = $EchecPopup/LblEchec
+#@onready var le_bouton: Button = $EchecPopup/BtnEchec
 @onready var qcm: TextureRect = $QCM
 @onready var lbl_title_audit: Label = $QCM/lbl_title_audit
 @onready var lbl_question: Label = $QCM/lblQuestionQcm
