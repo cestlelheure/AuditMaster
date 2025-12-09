@@ -1,6 +1,9 @@
 extends Control
 
 #region --- 1. VARIABLES & RÉFÉRENCES ---
+# Optimisation : Cache pour accès direct aux boutons (O(1))
+var boutons_cache = {}
+
 # --- UI PRINCIPALE ---
 @onready var conteneur_boutons: Control = $FondSceneP/Control_boutons_audit
 @onready var progress_bar: ProgressBar = $FondSceneP/ProgressBar
@@ -73,12 +76,10 @@ func _ready() -> void:
 	PlayerStats.audit_reussi.connect(_update_progress_logic)
 	PlayerStats.stats_updated.connect(_update_visuel_boutons)
 	PlayerStats.stats_updated.connect(_update_labels_stats)
-	
 	# Connexions Boutons
 	connecter_boutons_audit()
 	connecter_boutons_reponse()
 	connecter_boutons_menu()
-	
 	# Premier affichage
 	reset_affichage()
 	_update_progress_logic()
@@ -88,7 +89,6 @@ func _ready() -> void:
 	# 1. Connexion du bouton Suivant
 	if has_node("PanelTuto/BtnSuivant"):
 		btn_tuto.pressed.connect(_on_tuto_suivant_pressed)
-	
 	# 2. On lance le tuto SEULEMENT si c'est la première fois
 	if not PlayerStats.tuto_deja_vu:
 		demarrer_tutoriel()
@@ -96,11 +96,22 @@ func _ready() -> void:
 		panel_tuto.visible = false
 
 func connecter_boutons_audit() -> void:
+	# On vide le cache par sécurité
+	boutons_cache.clear() 
+	# On parcourt tous les enfants du conteneur UNE SEULE FOIS
 	for enfant in conteneur_boutons.get_children():
 		if enfant is BaseButton:
+			# 1. Connexion du clic (Ton code d'avant)
 			if not enfant.pressed.is_connected(_on_batiment_click):
 				enfant.pressed.connect(_on_batiment_click.bind(enfant.name))
 				enfant.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			# 2. OPTIMISATION : Remplissage du cache (Indexation)
+			# On cherche à quel bâtiment ce bouton appartient
+			for nom_batiment_cle in building_map.keys():
+				if enfant.name.begins_with(nom_batiment_cle):
+					# Clé = "Audit BU", Valeur = Le nœud du bouton
+					boutons_cache[nom_batiment_cle] = enfant
+					break
 
 func connecter_boutons_reponse() -> void:
 	for btn in qcm_btns:
@@ -272,31 +283,35 @@ func _on_btn_valider_final_pressed() -> void:
 
 #region --- 5. VISUEL & ANIMATIONS ---
 func _update_visuel_boutons(comp, cred, vie):
+	# Variables pour l'algo de prédiction (Anti-Softlock)
+	var nombre_options_jouables = 0
+	var tout_est_fini = true
+	
 	for nom_btn in building_map.keys():
 		var id_batiment = building_map[nom_btn]
-		var btn_node = null
-		for enfant in conteneur_boutons.get_children():
-			if enfant.name.begins_with(nom_btn):
-				btn_node = enfant
-				break
 		
+		# --- OPTIMISATION 1 : ACCÈS DIRECT PAR CACHE (O(1)) ---
+		if not boutons_cache.has(nom_btn):
+			continue
+		var btn_node = boutons_cache[nom_btn]
 		if btn_node:
-			# CAS 1 : DÉJÀ FAIT -> GRIS
+			# Si un seul bâtiment n'est pas fait, le jeu n'est pas fini
+			if not PlayerStats.a_deja_reussi(id_batiment):
+				tout_est_fini = false
 			if PlayerStats.a_deja_reussi(id_batiment):
 				if active_tweens.has(nom_btn):
 					active_tweens[nom_btn].kill()
 					active_tweens.erase(nom_btn)
 				btn_node.modulate = Color(0.5, 0.5, 0.5, 1.0)
 				btn_node.disabled = true
-			
-			# CAS 2 : PAS ENCORE FAIT
 			else:
 				var data = QuestionManager.get_building_data(id_batiment)
 				var est_accessible = (data and comp >= data.requis.competence and cred >= data.requis.credibilite)
 				
 				if est_accessible:
+					nombre_options_jouables += 1
+					
 					btn_node.disabled = false
-					# C'est pour le geni
 					if PlayerStats.personnage_choisi == "Genie":
 						if not active_tweens.has(nom_btn):
 							_animer_clignotement(btn_node, nom_btn)
@@ -306,11 +321,18 @@ func _update_visuel_boutons(comp, cred, vie):
 							active_tweens.erase(nom_btn)
 						btn_node.modulate = Color(1, 1, 1, 1)
 				else:
+					# Pas accessible
 					if active_tweens.has(nom_btn):
 						active_tweens[nom_btn].kill()
 						active_tweens.erase(nom_btn)
 					btn_node.disabled = false
 					btn_node.modulate = Color(1, 1, 1, 1)
+	if not tout_est_fini and PlayerStats.points_de_vie > 0 and nombre_options_jouables == 0:
+		print("SOFT LOCK DÉTECTÉ : Le joueur est bloqué !")
+		if echec_popup:
+			echec_popup.afficher("BLOCAGE TECHNIQUE !\nVous avez de la vie, mais plus assez de ressources pour entrer nulle part.\n\nGAME OVER.")
+		await get_tree().create_timer(4.0).timeout
+		_declencher_game_over()
 
 func _animer_clignotement(btn, nom_btn):
 	var tween = create_tween()
