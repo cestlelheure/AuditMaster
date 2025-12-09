@@ -1,7 +1,6 @@
 extends Control
 
 #region --- 1. VARIABLES & RÉFÉRENCES ---
-# Optimisation : Cache pour accès direct aux boutons (O(1))
 var boutons_cache = {}
 
 # --- UI PRINCIPALE ---
@@ -28,8 +27,6 @@ var boutons_cache = {}
 @onready var lbl_desc_titre: Label = $DescAudit/lbl_title_audit
 @onready var lbl_desc_texte: Label = $DescAudit/lbl_desc_audit
 
-#@onready var le_texte: Label = $EchecPopup/LblEchec
-#@onready var le_bouton: Button = $EchecPopup/BtnEchec
 @onready var qcm: TextureRect = $QCM
 @onready var lbl_title_audit: Label = $QCM/lbl_title_audit
 @onready var lbl_question: Label = $QCM/lblQuestionQcm
@@ -85,7 +82,6 @@ func _ready() -> void:
 	_update_progress_logic()
 	_update_visuel_boutons(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
 	_update_labels_stats(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
-	# --- AJOUT TUTO ---
 	# 1. Connexion du bouton Suivant
 	if has_node("PanelTuto/BtnSuivant"):
 		btn_tuto.pressed.connect(_on_tuto_suivant_pressed)
@@ -238,7 +234,6 @@ func _on_batiment_click(nom_du_bouton: String) -> void:
 func _on_btn_go_qcm_pressed() -> void:
 	reset_affichage()
 	var data = QuestionManager.get_building_data(nom_audit)
-	
 	if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
 		open_qcm(nom_audit)
 	else:
@@ -290,7 +285,7 @@ func _update_visuel_boutons(comp, cred, vie):
 	for nom_btn in building_map.keys():
 		var id_batiment = building_map[nom_btn]
 		
-		# --- OPTIMISATION 1 : ACCÈS DIRECT PAR CACHE (O(1)) ---
+		# --- OPTIMISATION 1 : ACCÈS DIRECT PAR CACHE (O(1)) ---HashMap
 		if not boutons_cache.has(nom_btn):
 			continue
 		var btn_node = boutons_cache[nom_btn]
@@ -373,7 +368,6 @@ func _verifier_etat_partie():
 	if PlayerStats.points_de_vie <= 0:
 		print("GAME OVER : Compétence à 0.")
 		est_mort = true
-		
 	if est_mort:
 		_declencher_game_over()
 	else:
