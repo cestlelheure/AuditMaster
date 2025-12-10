@@ -1,10 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://bdiy4favdy40o"]
+[gd_scene load_steps=14 format=3 uid="uid://bdiy4favdy40o"]
 
 [ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_accueil.gd" id="1_my308"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="1_ne1ap"]
 [ext_resource type="Texture2D" uid="uid://bncymg6b6r5nd" path="res://Assets/Images/Fonds/EcranAccueil.png" id="2_ta1iy"]
 [ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="3_ta1iy"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="5_66mp0"]
+[ext_resource type="StyleBox" uid="uid://bl4ivc56stc5l" path="res://Scenes/theme_boutons_SPpressed.tres" id="5_ioaus"]
+[ext_resource type="StyleBox" uid="uid://cwijbpwsc0oub" path="res://Scenes/theme_boutons_SP.tres" id="5_jyojg"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="6_jyojg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1iy"]
@@ -27,6 +29,24 @@ corner_radius_top_left = 30
 corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyojg"]
+bg_color = Color(0, 0, 0, 1)
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioaus"]
+bg_color = Color(0, 0, 0, 1)
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="EcranAcceuil" type="Control"]
 layout_mode = 3
@@ -83,18 +103,24 @@ theme_override_constants/separation = 32
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ta1iy")
+theme_override_styles/pressed = ExtResource("5_ioaus")
+theme_override_styles/hover = ExtResource("5_jyojg")
 text = "Commencer"
 
 [node name="btnCredits" type="Button" parent="btnsAcc"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ta1iy")
+theme_override_styles/pressed = ExtResource("5_ioaus")
+theme_override_styles/hover = ExtResource("5_jyojg")
 text = "Crédits"
 
 [node name="btnQuitter" type="Button" parent="btnsAcc"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ne1ap")
+theme_override_styles/pressed = ExtResource("5_ioaus")
+theme_override_styles/hover = ExtResource("5_jyojg")
 text = "Quitter"
 
 [node name="PanelQuitter" type="Panel" parent="."]
@@ -151,29 +177,36 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -162.0
-offset_top = -50.0
+offset_top = -57.0
 offset_right = 162.0
+offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 80
 alignment = 1
 
-[node name="btnOui" type="Button" parent="PanelQuitter/HBoxContainer"]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 26
-text = "Oui"
-expand_icon = true
-
 [node name="btnNon" type="Button" parent="PanelQuitter/HBoxContainer"]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_jyojg")
+theme_override_styles/pressed = ExtResource("5_ioaus")
+theme_override_styles/hover = ExtResource("5_jyojg")
 text = "Non"
+expand_icon = true
+
+[node name="btnOui" type="Button" parent="PanelQuitter/HBoxContainer"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_ioaus")
+theme_override_styles/pressed = ExtResource("5_ioaus")
+theme_override_styles/hover = ExtResource("5_jyojg")
+text = "Oui"
 expand_icon = true
 
 [connection signal="button_down" from="btnsAcc/btnStart" to="." method="_on_btn_start_button_down"]
 [connection signal="pressed" from="btnsAcc/btnCredits" to="." method="_on_btn_credits_pressed"]
 [connection signal="pressed" from="btnsAcc/btnQuitter" to="." method="_on_btn_quitter_pressed"]
-[connection signal="pressed" from="PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
 [connection signal="pressed" from="PanelQuitter/HBoxContainer/btnNon" to="." method="_on_btn_quitter_non_pressed"]
+[connection signal="pressed" from="PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
