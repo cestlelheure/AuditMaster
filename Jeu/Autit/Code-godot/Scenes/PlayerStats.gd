@@ -1,7 +1,6 @@
 # PlayerStats.gd
 extends Node
 
-# --- CORRECTION 1 : On déclare que le signal transporte 3 valeurs ---
 signal stats_updated(competence, credibilite, points_de_vie)
 signal audit_reussi
 var tuto_deja_vu: bool = false
@@ -39,12 +38,11 @@ func appliquer_bonus_demarrage():
 		"Genie":
 			points_de_vie = 2
 			competence += 8
-			credibilite -= 2 # J'ai remis le malus que tu avais oublié ici
+			credibilite -= 2
 			print("Bonus Génie appliqué")
 			
 	competence_initiale = competence
 	credibilite_initiale = credibilite
-	
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 
 func modifier_stats(comp_diff: int, cred_diff: int) -> void:
@@ -69,19 +67,13 @@ func a_deja_reussi(building_id: String) -> bool:
 	return building_id in audits_reussis
 
 func reset_stats() -> void:
-	# 1. Remettre les stats de base
+	#Remettre les stats de base
 	competence = 10  # Ou les valeurs par défaut
 	credibilite = 10
 	
-	# 2. TRES IMPORTANT : Remettre la vie !
 	points_de_vie = 3 
 	
-	# 3. Vider la mémoire des audits
 	audits_reussis.clear()
-	personnage_choisi = "" 
+	personnage_choisi = "" 	
 	
-	# Note : Ne remets PAS "tuto_deja_vu" à false, 
-	# sinon le joueur devra se retaper le tuto à chaque défaite !
-	
-	# 4. Prévenir tout le monde (pour mettre à jour l'affichage si besoin)
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)

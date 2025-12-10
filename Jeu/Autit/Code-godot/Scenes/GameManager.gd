@@ -27,31 +27,49 @@ var building_map = {
 
 var nom_audit_en_cours: String = ""
 var current_qcm_data = null
+var boutons_cache = {}
 
-# --- INITIALISATION ---
 func _ready() -> void:
 	# 1. On applique les bonus de départ
 	PlayerStats.appliquer_bonus_demarrage()
 	
-	# 2. On connecte les signaux des stats
+	# 2. On connecte les signaux des stats (Observer)
 	PlayerStats.stats_updated.connect(_update_labels)
 	PlayerStats.audit_reussi.connect(_update_barre)
 	
-	# 3. On connecte les boutons de la ville (Bâtiments)
+	# 3. On connecte les boutons de la ville ET on remplit le Cache
+	boutons_cache.clear() # On vide par sécurité
+	
 	for bouton in conteneur_boutons_ville.get_children():
 		if bouton is BaseButton:
-			bouton.pressed.connect(_on_batiment_click.bind(bouton))
+			# A. Connexion du signal (Ton code d'origine)
+			if not bouton.pressed.is_connected(_on_batiment_click):
+				bouton.pressed.connect(_on_batiment_click.bind(bouton))
 			
+			# B. OPTIMISATION : Indexation (Nom du bouton -> Nœud Réel)
+			var nom_btn = bouton.name
+			if building_map.has(nom_btn):
+				var id_batiment = building_map[nom_btn]
+				# On stocke le lien direct pour l'utiliser plus tard en O(1)
+				boutons_cache[id_batiment] = bouton
+
 	# 4. On connecte les boutons du QCM (Réponses)
 	for btn in boutons_reponse:
-		btn.pressed.connect(_on_reponse_click.bind(btn))
-	
+		if not btn.pressed.is_connected(_on_reponse_click):
+			btn.pressed.connect(_on_reponse_click.bind(btn))
+			
 	# 5. Mise à jour initiale
 	_update_labels(PlayerStats.competence, PlayerStats.credibilite)
 	_update_barre()
-	_colorier_boutons() # Ajoute les bordures de difficulté
+	_colorier_boutons() 
+	
+	# 6. (Bonus) On grise immédiatement ceux déjà réussis (Persistance)
+	# Grâce au cache qu'on vient de remplir, c'est instantané !
+	for id_batiment in building_map.values():
+		if PlayerStats.a_deja_reussi(id_batiment):
+			_griser_bouton(id_batiment)
 
-# --- LOGIQUE : QUAND ON CLIQUE SUR UN BÂTIMENT ---
+#logic quand on click sur un batiment
 func _on_batiment_click(bouton: BaseButton) -> void:
 	var id_batiment = building_map.get(bouton.name)
 	if id_batiment == null: return
@@ -65,24 +83,18 @@ func _on_batiment_click(bouton: BaseButton) -> void:
 	# Vérif 2 : Stats suffisantes ?
 	var data = QuestionManager.get_building_data(id_batiment)
 	if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
-		# SUCCÈS -> On prépare les données pour l'UI
 		nom_audit_en_cours = id_batiment
 		_preparer_qcm(id_batiment)
-		
 		# On demande au script d'affichage d'ouvrir le QCM
-		# (Assure-toi que ton script UI a bien la fonction open_qcm)
 		if scene_ui.has_method("open_qcm"):
 			scene_ui.open_qcm("Audit : " + id_batiment.capitalize())
 	else:
-		# ÉCHEC -> Message + Blocage
 		var msg = "Niveau insuffisant !\nRequis : Comp %d | Créd %d" % [data.requis.competence, data.requis.credibilite]
 		if echec_popup: echec_popup.afficher(msg)
-		
 		bouton.disabled = true
 		await get_tree().create_timer(2.0).timeout
 		bouton.disabled = false
 
-# --- LOGIQUE : PRÉPARATION DU QCM ---
 func _preparer_qcm(id_batiment):
 	current_qcm_data = QuestionManager.get_random_question(id_batiment)
 	
@@ -99,7 +111,7 @@ func _preparer_qcm(id_batiment):
 			else:
 				boutons_reponse[i].visible = false
 
-# --- LOGIQUE : QUAND ON RÉPOND AU QCM ---
+#logic pour traiter la reponse
 func _on_reponse_click(bouton: Button) -> void:
 	var texte = bouton.text
 	var data_batiment = QuestionManager.get_building_data(nom_audit_en_cours)
@@ -109,7 +121,7 @@ func _on_reponse_click(bouton: Button) -> void:
 		scene_ui.reset_affichage()
 	
 	if texte == current_qcm_data.correcte:
-		# GAGNÉ
+		#il va falloir enleve tous les prints et c est le truc ou le chinois qui vont le faire
 		print("Bonne réponse !")
 		var recompense = data_batiment.recompense
 		PlayerStats.modifier_stats(recompense.competence, recompense.credibilite)
@@ -121,9 +133,8 @@ func _on_reponse_click(bouton: Button) -> void:
 		var ville_data = QuestionManager.get_city_data()
 		var malus = ville_data.penalite_qcm
 		PlayerStats.modifier_stats(malus, malus)
-		
 		if echec_popup: 
-			echec_popup.afficher("Faux !\n\n" + current_qcm_data.explication)
+			echec_popup.afficher("Fausse Reponse !\n\n" + current_qcm_data.explication)
 
 # --- MISES À JOUR VISUELLES ---
 func _update_labels(comp, cred):
@@ -139,13 +150,15 @@ func _update_barre():
 			await get_tree().create_timer(1.0).timeout
 			get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
 
-func _griser_bouton(id):
-	for nom in building_map:
-		if building_map[nom] == id:
-			var btn = conteneur_boutons_ville.get_node(nom)
-			if btn:
-				btn.modulate = Color(0.5, 0.5, 0.5)
-				btn.disabled = true
+func _griser_bouton(id_batiment):
+	# OPTIMISATION O(1) : Accès direct sans boucle
+	if boutons_cache.has(id_batiment):
+		var btn = boutons_cache[id_batiment]
+		btn.modulate = Color(0.5, 0.5, 0.5)
+		btn.disabled = true
+	else:
+		# Juste pour le debug, au cas où
+		print("Erreur : Bouton introuvable dans le cache pour ", id_batiment)
 
 func _colorier_boutons():
 	# Copie ici ta fonction de bordures colorées si tu veux
