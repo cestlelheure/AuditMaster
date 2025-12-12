@@ -316,7 +316,6 @@ func _update_visuel_boutons(comp, cred, vie):
 							active_tweens.erase(nom_btn)
 						btn_node.modulate = Color(1, 1, 1, 1)
 				else:
-					# Pas accessible
 					if active_tweens.has(nom_btn):
 						active_tweens[nom_btn].kill()
 						active_tweens.erase(nom_btn)
@@ -360,6 +359,7 @@ func _update_progress_logic():
 		action_done = true
 		await get_tree().create_timer(1.0).timeout
 		get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
+		PlayerStats.reset_stats()
 	elif not action_done: 
 		_verifier_etat_partie()
 
