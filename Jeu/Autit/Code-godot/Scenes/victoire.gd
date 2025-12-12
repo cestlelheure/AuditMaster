@@ -4,9 +4,11 @@ extends Control
 @onready var panel_victoire := get_node_or_null("TextureRect/PanelVictoire")
 @onready var video_victoire := get_node_or_null("VideoVictoire")
 @onready var fond := get_node_or_null("Fond")
+@onready var logo := get_node_or_null("Logo")
 
 func _ready() -> void:
 	fond.visible = false
+	logo.visible = false
 
 func _on_video_stream_player_finished() -> void:
 	# sécurité : n'affecte visible que si le nœud existe
@@ -19,6 +21,11 @@ func _on_video_stream_player_finished() -> void:
 		fond.visible = true
 	else:
 		push_warning("_on_video_stream_player_finished : fond est null")
+		
+	if logo:
+		logo.visible = true
+	else:
+		push_warning("_on_video_stream_player_finished : logo est null")
 
 	if panel_victoire:
 		panel_victoire.visible = true

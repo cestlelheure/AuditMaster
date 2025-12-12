@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://b3gb6x5syjy3w"]
+[gd_scene load_steps=8 format=3 uid="uid://b3gb6x5syjy3w"]
 
 [ext_resource type="VideoStream" uid="uid://6bux3cgpddx8" path="res://Assets/Video/Video_Victoire.ogv" id="1_jxr4d"]
 [ext_resource type="Script" uid="uid://bn5sxk31qs6ou" path="res://Scenes/victoire.gd" id="1_ocr03"]
-[ext_resource type="Texture2D" uid="uid://qgxu4fxvw4wq" path="res://Assets/Images/Fonds/FondVictoire.png" id="3_hh4v6"]
+[ext_resource type="Texture2D" uid="uid://bpxm8bimmloqo" path="res://Images/fondChoixPersonnage.jpg" id="3_khno0"]
+[ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="4_1h2l8"]
+[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="5_rcc3w"]
+[ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="6_harnp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hh4v6"]
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
@@ -40,10 +43,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -848.5
+offset_top = -404.5
+offset_right = 999.5
+offset_bottom = 947.5
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_hh4v6")
-expand_mode = 2
+texture = ExtResource("3_khno0")
 
 [node name="PanelVictoire" type="Panel" parent="Fond"]
 layout_mode = 1
@@ -52,12 +58,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -132.0
-offset_right = 222.0
-offset_bottom = 132.0
+offset_left = -297.5
+offset_top = -403.5
+offset_right = 146.5
+offset_bottom = -139.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("4_1h2l8")
 theme_override_styles/panel = SubResource("StyleBoxFlat_hh4v6")
 
 [node name="lbl_victoire" type="Label" parent="Fond/PanelVictoire"]
@@ -101,9 +108,24 @@ offset_top = -53.0
 offset_right = 125.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("5_rcc3w")
 theme_override_font_sizes/font_size = 32
 text = "Retourner au menu"
 expand_icon = true
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -205.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 196.0
+grow_horizontal = 2
+texture = ExtResource("6_harnp")
+expand_mode = 2
+stretch_mode = 6
 
 [connection signal="finished" from="VideoVictoire" to="." method="_on_video_stream_player_finished"]
 [connection signal="pressed" from="Fond/PanelVictoire/btnRetourMenu" to="." method="_on_btn_retour_menu_pressed"]

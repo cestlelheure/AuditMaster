@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://d1rj3q4uomxre"]
+[gd_scene load_steps=6 format=3 uid="uid://d1rj3q4uomxre"]
 
 [ext_resource type="Script" uid="uid://qran3fn5kuq6" path="res://Scenes/Defaite.gd" id="1_y5mtf"]
+[ext_resource type="Texture2D" uid="uid://bpxm8bimmloqo" path="res://Images/fondChoixPersonnage.jpg" id="2_djyjg"]
+[ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="3_21cwn"]
+[ext_resource type="FontFile" uid="uid://do83k2nivj05" path="res://Assets/Police/Exo/Exo-Bold.ttf" id="4_nn8p4"]
+[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="5_giy4o"]
 
 [node name="Defaite" type="Control"]
 layout_mode = 3
@@ -10,6 +14,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_y5mtf")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -924.0
+offset_top = -676.0
+offset_right = 924.0
+offset_bottom = 676.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_djyjg")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -27,11 +44,15 @@ grow_vertical = 2
 
 [node name="LabelDefaite" type="Label" parent="VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_21cwn")
+theme_override_fonts/font = ExtResource("4_nn8p4")
 theme_override_font_sizes/font_size = 32
 text = "Tu as perdu"
 horizontal_alignment = 1
 
 [node name="BtnRetourAcceuil" type="Button" parent="VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("5_giy4o")
+theme_override_fonts/font = ExtResource("4_nn8p4")
 theme_override_font_sizes/font_size = 32
 text = "Retour a l'acceuil"

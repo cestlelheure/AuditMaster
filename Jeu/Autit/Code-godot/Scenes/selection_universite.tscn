@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cx8ifjfhyoe5f"]
+[gd_scene load_steps=11 format=3 uid="uid://cx8ifjfhyoe5f"]
 
 [ext_resource type="Script" uid="uid://b2r0brx4jkrfi" path="res://Scenes/selection_universite.gd" id="1_lngea"]
 [ext_resource type="Texture2D" uid="uid://ccignisbmohdb" path="res://Images/stras.jpg" id="2_jgcqn"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bwsbxi76irxtp" path="res://Images/bordeaux.jpg" id="5_gj3xv"]
 [ext_resource type="Texture2D" uid="uid://bedp5fy3g30v7" path="res://Images/rennes.jpeg" id="6_7ykgc"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="8_gj3xv"]
+[ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="10_7ykgc"]
 
 [node name="SelectionUniversite" type="Control"]
 layout_mode = 3
@@ -155,6 +156,7 @@ offset_left = 36.0
 offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
+theme = ExtResource("10_7ykgc")
 text = "Difficulté : ☆
 Université de Strasbourg
 
@@ -169,6 +171,7 @@ offset_left = 36.0
 offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
+theme = ExtResource("10_7ykgc")
 text = "Difficulté : ☆☆
 Université de Bordeaux
 
@@ -183,6 +186,7 @@ offset_left = 36.0
 offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
+theme = ExtResource("10_7ykgc")
 text = "Difficulté : ☆☆☆
 Université de Paris
 
@@ -197,6 +201,7 @@ offset_left = 36.0
 offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
+theme = ExtResource("10_7ykgc")
 text = "Difficulté : ☆☆☆☆
 Université de Rennes
 
@@ -211,6 +216,7 @@ offset_left = 36.0
 offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
+theme = ExtResource("10_7ykgc")
 text = "Difficulté : ☆☆☆☆☆
 Université de Marseille
 
