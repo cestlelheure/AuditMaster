@@ -68,12 +68,9 @@ func a_deja_reussi(building_id: String) -> bool:
 
 func reset_stats() -> void:
 	#Remettre les stats de base
-	competence = 10  # Ou les valeurs par défaut
+	competence = 10
 	credibilite = 10
-	
 	points_de_vie = 3 
-	
 	audits_reussis.clear()
-	personnage_choisi = "" 	
-	
+	personnage_choisi = ""
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)
