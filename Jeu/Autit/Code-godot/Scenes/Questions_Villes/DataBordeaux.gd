@@ -1,274 +1,271 @@
 # DataBordeaux.gd
 extends Node
 
-# Données pour le niveau FACILE (Bordeaux)
-# Même difficulté que Toulouse : Pénalité QCM = 0.
-
 var data = {
 	"difficulte": "facile",
 	"penalite_qcm": 0, 
 	"batiments": {
-		# 1. Resto U
-		"resto_u": {
-			"requis": {"competence": 5, "credibilite": 0},
-			"recompense": {"competence": 5, "credibilite": 5},
-			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Audit du Restaurant Universitaire. Votre mission est de vérifier le respect des normes d'hygiène (HACCP), la bonne application de la tarification sociale et le fonctionnement des moyens de paiement.",
-			"questions": [
-				{
-					"question": "Doit-on débarrasser son plateau ?",
-					"reponses": ["Oui, sur les chariots", "Non, il y a du personnel", "Seulement les couverts", "On le laisse sur la table"],
-					"correcte": "Oui, sur les chariots",
-					"explication": "Le débarrassage et le tri des déchets sont à la charge de l'étudiant."
-				},
-				{
-					"question": "Combien de points (plats) compose un repas standard ?",
-					"reponses": ["6 points", "3 points", "10 points", "À volonté"],
-					"correcte": "6 points",
-					"explication": "Généralement : 1 plat principal (4 ou 5 pts) + 1 ou 2 périphériques (entrée/dessert)."
-				},
-				{
-					"question": "Peut-on inviter une personne extérieure ?",
-					"reponses": ["Oui, tarif passager", "Non, interdit", "Seulement la famille", "Oui, c'est gratuit"],
-					"correcte": "Oui, tarif passager",
-					"explication": "Les extérieurs peuvent manger mais paient un tarif plus élevé."
-				},
-				{
-					"question": "Y a-t-il de l'eau potable gratuite ?",
-					"reponses": ["Oui, aux fontaines", "Non, payante", "Seulement en bouteille", "Juste l'eau de pluie"],
-					"correcte": "Oui, aux fontaines",
-					"explication": "L'eau est gratuite et en libre-service dans tous les RU."
-				}
-			]
-		},
-		# 2. Bibliothèque
-		"bibliotheque": {
-			"requis": {"competence": 5, "credibilite": 5},
-			"recompense": {"competence": 5, "credibilite": 5},
-			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Audit de la Bibliothèque Universitaire. Contrôlez les règles d'emprunt des ouvrages, le respect du silence dans les salles de lecture et l'accès aux ressources numériques.",
-			"questions": [
-				{
-					"question": "Si j'oublie ma carte étudiante, puis-je emprunter ?",
-					"reponses": ["Non", "Oui, avec une CNI", "Oui, en donnant mon nom", "Seulement un magazine"],
-					"correcte": "Non",
-					"explication": "La carte étudiante (ou appli) est indispensable pour biper les livres."
-				},
-				{
-					"question": "Peut-on travailler en groupe ?",
-					"reponses": ["Oui, dans les salles dédiées", "Non, silence absolu", "Oui, partout", "Seulement dans le couloir"],
-					"correcte": "Oui, dans les salles dédiées",
-					"explication": "Les BU modernes disposent de 'box' ou salles de travail en groupe insonorisées."
-				},
-				{
-					"question": "Comment se connecter au Wifi ?",
-					"reponses": ["Réseau Eduroam", "Réseau FreeWifi", "Réseau Profs", "Pas de wifi"],
-					"correcte": "Réseau Eduroam",
-					"explication": "Eduroam est le réseau sécurisé pour les étudiants."
-				},
-				{
-					"question": "Que se passe-t-il en cas de retard de rendu ?",
-					"reponses": ["Suspension de prêt", "Amende de 100€", "Exclusion de la fac", "Rien"],
-					"correcte": "Suspension de prêt",
-					"explication": "Une pénalité de temps (jours de suspension) est appliquée en cas de retard."
-				}
-			]
-		},
-		# 3. Salle de sport
-		"salle_de_sport": {
-			"requis": {"competence": 5, "credibilite": 0},
-			"recompense": {"competence": 5, "credibilite": 5},
-			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Audit des installations sportives (SUAPS). Inspectez la sécurité des équipements, les conditions d'accès pour les étudiants et la couverture des risques en pratique libre.",
-			"questions": [
-				{
-					"question": "L'accès à la piscine universitaire est-il possible ?",
-					"reponses": ["Souvent oui (créneaux)", "Non, jamais", "C'est réservé aux nageurs pro", "Seulement l'été"],
-					"correcte": "Souvent oui (créneaux)",
-					"explication": "Le SUAPS propose souvent des créneaux piscine inclus ou à tarif réduit."
-				},
-				{
-					"question": "Le sport rapporte-t-il des points bonus ?",
-					"reponses": ["Oui, selon les facs", "Non, jamais", "Seulement si on gagne", "C'est une légende"],
-					"correcte": "Oui, selon les facs",
-					"explication": "La plupart des universités offrent une option 'Bonus Sport' dans la moyenne."
-				},
-				{
-					"question": "Peut-on emprunter du matériel (raquettes...) ?",
-					"reponses": ["Oui, contre carte étudiant", "Non, il faut le sien", "Seulement les balles", "C'est payant"],
-					"correcte": "Oui, contre carte étudiant",
-					"explication": "Le matériel est prêté en échange de la carte étudiante laissée en caution."
-				},
-				{
-					"question": "Y a-t-il des douches ?",
-					"reponses": ["Oui", "Non", "Seulement pour les profs", "Seulement de l'eau froide"],
-					"correcte": "Oui",
-					"explication": "Des vestiaires et douches sont disponibles dans les installations du SUAPS."
-				}
-			]
-		},
-		# 4. Service Administratif
-		"service_admin": {
-			"requis": {"competence": 10, "credibilite": 5},
-			"recompense": {"competence": 5, "credibilite": 5},
-			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Audit des Services Administratifs. Vérifiez l'efficacité des procédures d'inscription, la gestion des bourses et la transparence des instances décisionnelles (CA, CFVU).",
-			"questions": [
-				{
-					"question": "J'ai perdu ma carte étudiante (Izly), que faire ?",
-					"reponses": ["Faire opposition sur le web", "Appeler la police", "Racheter un repas", "Attendre"],
-					"correcte": "Faire opposition sur le web",
-					"explication": "Il faut bloquer le compte Izly immédiatement en ligne pour protéger son argent."
-				},
-				{
-					"question": "La bourse est versée :",
-					"reponses": ["Tous les mois", "Une fois par an", "Tous les trimestres", "À la fin de l'année"],
-					"correcte": "Tous les mois",
-					"explication": "Le versement est mensuel, généralement sur 10 mois."
-				},
-				{
-					"question": "Quel papier faut-il pour un examen ?",
-					"reponses": ["Carte étudiant + CNI", "Juste un stylo", "Le carnet de santé", "Une lettre de motivation"],
-					"correcte": "Carte étudiant + CNI",
-					"explication": "L'identité doit être prouvée pour passer l'épreuve."
-				},
-				{
-					"question": "Qui décide des notes finales ?",
-					"reponses": ["Le jury souverain", "Le prof seul", "L'ordinateur", "Le délégué"],
-					"correcte": "Le jury souverain",
-					"explication": "Le jury d'examen valide les notes et la délivrance du diplôme."
-				}
-			]
-		},
-		# 5. Infirmerie
-		"infirmerie": {
-			"requis": {"competence": 5, "credibilite": 10},
-			"recompense": {"competence": 5, "credibilite": 5},
-			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Audit du Service de Santé (SSU). Assurez-vous du strict respect du secret médical, de la gestion sécurisée des déchets de soins (DASRI) et de l'accès gratuit aux soins.",
-			"questions": [
-				{
-					"question": "Peut-on obtenir une contraception gratuite ?",
-					"reponses": ["Oui (préservatifs, pilule...)", "Non, c'est payant", "Seulement les mineurs", "Non, aller en pharmacie"],
-					"correcte": "Oui (préservatifs, pilule...)",
-					"explication": "Les SSU distribuent gratuitement des moyens de contraception et dépistage."
-				},
-				{
-					"question": "Les vaccins sont-ils possibles sur place ?",
-					"reponses": ["Oui", "Non", "Seulement la grippe", "C'est interdit"],
-					"correcte": "Oui",
-					"explication": "Le service de santé peut mettre à jour vos vaccinations."
-				},
-				{
-					"question": "Je suis malade pour un partiel, qui me justifie ?",
-					"reponses": ["Médecin traitant ou SSU", "Mes parents", "Je m'auto-justifie", "L'infirmière scolaire"],
-					"correcte": "Médecin traitant ou SSU",
-					"explication": "Seul un certificat médical officiel peut justifier une absence à un examen."
-				},
-				{
-					"question": "Y a-t-il des dentistes au SSU ?",
-					"reponses": ["Rarement, mais orientation possible", "Oui, toujours", "C'est obligatoire", "Non, jamais"],
-					"correcte": "Rarement, mais orientation possible",
-					"explication": "Certains centres ont des dentistes, sinon ils orientent vers des partenaires."
-				}
-			]
-		},
-		# 6. Matériel Informatique
-		"batiment_informatique": {
-			"requis": {"competence": 10, "credibilite": 0},
-			"recompense": {"competence": 10, "credibilite": 5},
-			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Audit du Parc Informatique. Vérifiez la sécurité du réseau (Wifi), la protection des données personnelles (RGPD) et le respect de la charte informatique par les usagers.",
-			"questions": [
-				{
-					"question": "J'ai trouvé une clé USB par terre, je fais quoi ?",
-					"reponses": ["Je ne la branche surtout pas", "Je regarde ce qu'il y a dessus", "Je la garde", "Je la formate"],
-					"correcte": "Je ne la branche surtout pas",
-					"explication": "Brancher une clé inconnue est un risque majeur de virus pour le réseau."
-				},
-				{
-					"question": "Y a-t-il un quota d'impression ?",
-					"reponses": ["Souvent oui (ex: Corep)", "Non, illimité", "On n'imprime plus", "C'est 1000 pages/jour"],
-					"correcte": "Souvent oui (ex: Corep)",
-					"explication": "L'impression est souvent payante ou limitée par un quota annuel."
-				},
-				{
-					"question": "C'est quoi Moodle ?",
-					"reponses": ["Plateforme de cours en ligne", "Une marque de nouilles", "Le nom du Wifi", "Un logiciel de dessin"],
-					"correcte": "Plateforme de cours en ligne",
-					"explication": "Moodle est l'outil standard pour récupérer les cours et rendre les devoirs."
-				},
-				{
-					"question": "À quoi sert le VPN de la fac ?",
-					"reponses": ["Accéder aux ressources depuis chez soi", "Pirater des films", "Aller sur le Darknet", "Jouer en ligne"],
-					"correcte": "Accéder aux ressources depuis chez soi",
-					"explication": "Le VPN permet d'accéder aux revues scientifiques et serveurs comme si on était sur le campus."
-				}
-			]
-		},
-		# 7. Chambre Étudiante
-		"logement_crous": {
-			"requis": {"competence": 5, "credibilite": 5},
-			"recompense": {"competence": 5, "credibilite": 5},
-			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Audit des Résidences Universitaires. Contrôlez la conformité des normes incendie, les règles de vie commune et les procédures légales d'entrée et de sortie des lieux.",
-			"questions": [
-				{
-					"question": "Puis-je avoir un animal de compagnie ?",
-					"reponses": ["Généralement interdit", "Oui, un chien", "Oui, un chat", "Oui, un poney"],
-					"correcte": "Généralement interdit",
-					"explication": "Pour des raisons d'hygiène et de bruit, les animaux sont souvent interdits en Cité U."
-				},
-				{
-					"question": "Ai-je le droit de repeindre les murs ?",
-					"reponses": ["Non", "Oui en blanc", "Oui en rouge", "Si je remets comme avant"],
-					"correcte": "Non",
-					"explication": "Il est interdit de modifier la structure ou la peinture du logement."
-				},
-				{
-					"question": "Puis-je inviter un ami à dormir ?",
-					"reponses": ["Oui, temporairement", "Non, jamais", "Oui, il peut emménager", "Seulement s'il paie"],
-					"correcte": "Oui, temporairement",
-					"explication": "L'hébergement temporaire est toléré, mais pas l'installation durable d'un tiers."
-				},
-				{
-					"question": "Où jeter mes poubelles ?",
-					"reponses": ["Locaux poubelles (tri sélectif)", "Par la fenêtre", "Dans le couloir", "Dans la cuisine commune"],
-					"correcte": "Locaux poubelles (tri sélectif)",
-					"explication": "Le respect du tri et la propreté des parties communes sont obligatoires."
-				}
-			]
-		},
-		# 8. Orientation
+		# --- TIER 1 : Démarrage (Requis 10/10) ---
+		
 		"orientation": {
-			"requis": {"competence": 0, "credibilite": 5},
-			"recompense": {"competence": 10, "credibilite": 0},
+			"requis": {"competence": 10, "credibilite": 10},
+			"recompense": {"competence": 15, "credibilite": 10},
 			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Audit du Service d'Orientation et Insertion. Évaluez la qualité de l'accompagnement des étudiants, la gestion administrative des stages et l'aide à la poursuite d'études.",
+			"description": "Audit du Service Orientation. Vérifiez que les étudiants sont bien conseillés pour leur avenir. [Niveau : Débutant]",
 			"questions": [
 				{
-					"question": "La convention de stage est-elle obligatoire ?",
-					"reponses": ["Oui, toujours", "Non, si c'est l'été", "Non, si c'est court", "Seulement si payé"],
-					"correcte": "Oui, toujours",
-					"explication": "C'est le document légal obligatoire qui couvre l'étudiant (assurance) en entreprise."
+					"question": "Un étudiant part en stage demain mais n'a pas signé sa convention. Que dites-vous ?",
+					"reponses": ["Interdit de partir (Pas d'assurance)", "C'est bon, il la signera après", "Il peut y aller s'il est payé", "Juste un accord oral suffit"],
+					"correcte": "Interdit de partir (Pas d'assurance)",
+					"explication": "Sans convention signée AVANT le début, l'étudiant n'est pas couvert en cas d'accident."
 				},
 				{
-					"question": "C'est quoi une année de césure ?",
-					"reponses": ["Une pause d'un an approuvée", "Un redoublement", "Un arrêt définitif", "Des vacances"],
-					"correcte": "Une pause d'un an approuvée",
-					"explication": "L'étudiant peut suspendre ses études pendant un an pour un projet personnel ou pro."
+					"question": "Vous vérifiez les dossiers de Césure. À quoi sert ce statut ?",
+					"reponses": ["Faire une pause d'un an utile", "C'est pour redoubler sans payer", "C'est des vacances payées", "Ça sert à arrêter les cours"],
+					"correcte": "Faire une pause d'un an utile",
+					"explication": "La césure permet de suspendre ses études (projet pro ou personnel) tout en restant étudiant."
 				},
 				{
-					"question": "Qui sont les Alumni ?",
-					"reponses": ["Les anciens élèves", "Les profs", "Les nouveaux", "Les étrangers"],
-					"correcte": "Les anciens élèves",
-					"explication": "Le réseau des anciens est crucial pour trouver des opportunités professionnelles."
+					"question": "On vous parle des 'Alumni'. Qui devez-vous contacter ?",
+					"reponses": ["Les anciens élèves diplômés", "Les nouveaux inscrits", "Les profs de sport", "Les étudiants étrangers"],
+					"correcte": "Les anciens élèves diplômés",
+					"explication": "Le réseau des anciens (Alumni) est vital pour aider les étudiants à trouver du travail."
 				},
 				{
-					"question": "C'est quoi un Job Dating ?",
-					"reponses": ["Rencontre express recruteurs", "Site de rencontre", "Travail de nuit", "Stage d'été"],
-					"correcte": "Rencontre express recruteurs",
-					"explication": "Des événements organisés par la fac pour rencontrer des entreprises rapidement."
+					"question": "Le service organise un 'Job Dating'. Quel est le principe ?",
+					"reponses": ["Entretiens d'embauche express", "Rencontres amoureuses", "Cours de cuisine", "Distribution de flyers"],
+					"correcte": "Entretiens d'embauche express",
+					"explication": "Ce sont des sessions rapides pour rencontrer des recruteurs et trouver un stage ou un emploi."
+				}
+			]
+		},
+		"salle_de_sport": {
+			"requis": {"competence": 10, "credibilite": 5},
+			"recompense": {"competence": 10, "credibilite": 15},
+			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Inspection du Sport. Vérifiez que personne ne se blesse et que le matériel est là. [Niveau : Débutant]",
+			"questions": [
+				{
+					"question": "Vous contrôlez l'accès à la piscine. Est-ce ouvert aux étudiants ?",
+					"reponses": ["Oui, sur des créneaux réservés", "Non, interdit aux étudiants", "Seulement s'ils savent plonger", "C'est réservé aux profs"],
+					"correcte": "Oui, sur des créneaux réservés",
+					"explication": "Le sport universitaire (SUAPS) négocie souvent des accès gratuits ou réduits à la piscine."
+				},
+				{
+					"question": "Un étudiant demande si le sport compte dans sa moyenne. Réponse ?",
+					"reponses": ["Oui, souvent en 'Bonus'", "Non, ça sert à rien", "Seulement si tu gagnes", "Ça fait baisser la moyenne"],
+					"correcte": "Oui, souvent en 'Bonus'",
+					"explication": "La pratique notée du sport apporte souvent des points bonus (ou une note d'UE) dans la moyenne."
+				},
+				{
+					"question": "Pour emprunter une raquette de tennis, que doit laisser l'étudiant ?",
+					"reponses": ["Sa carte étudiante (Caution)", "Ses chaussures", "50 euros", "Rien du tout"],
+					"correcte": "Sa carte étudiante (Caution)",
+					"explication": "Laisser sa carte en caution est la procédure standard pour garantir le retour du matériel."
+				},
+				{
+					"question": "Inspection des vestiaires : quel équipement est obligatoire ?",
+					"reponses": ["Des douches fonctionnelles", "Un sauna", "Une télé", "Un distributeur de boissons"],
+					"correcte": "Des douches fonctionnelles",
+					"explication": "L'hygiène est primordiale : les étudiants doivent pouvoir se laver après le cours."
+				}
+			]
+		},
+
+		# --- TIER 2 : Intermédiaire (Requis 25) ---
+
+		"resto_u": {
+			"requis": {"competence": 25, "credibilite": 20},
+			"recompense": {"competence": 15, "credibilite": 15},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Inspection du Resto U. Regardez si les plateaux sont propres et les règles suivies. [Niveau : Intermédiaire]",
+			"questions": [
+				{
+					"question": "Vous voyez un étudiant laisser son plateau sur la table. Est-ce conforme ?",
+					"reponses": ["Non, il doit débarrasser et trier", "Oui, il y a des serveurs", "Oui, si c'est sale", "Peu importe"],
+					"correcte": "Non, il doit débarrasser et trier",
+					"explication": "Au RU, chacun est responsable de rapporter son plateau et de trier ses déchets."
+				},
+				{
+					"question": "Vous comptez les points du plateau d'un étudiant. Le repas standard c'est...",
+					"reponses": ["6 points (Plat + périphériques)", "10 points", "Tout à volonté", "Juste le plat"],
+					"correcte": "6 points (Plat + périphériques)",
+					"explication": "La formule sociale correspond généralement à 6 points (ex: Plat = 4pts, Entrée = 1pt, Dessert = 1pt)."
+				},
+				{
+					"question": "Une personne non-étudiante veut manger. Vous l'autorisez ?",
+					"reponses": ["Oui, mais elle paie plus cher", "Non, interdit", "Oui, c'est gratuit pour elle", "Seulement si elle est sympa"],
+					"correcte": "Oui, mais elle paie plus cher",
+					"explication": "Les passagers extérieurs sont acceptés mais paient le tarif réel (non subventionné)."
+				},
+				{
+					"question": "Un étudiant cherche de l'eau. Que lui montrez-vous ?",
+					"reponses": ["La fontaine à eau gratuite", "La caisse pour acheter une bouteille", "Les toilettes", "La sortie"],
+					"correcte": "La fontaine à eau gratuite",
+					"explication": "L'accès à l'eau potable doit être gratuit et libre dans tous les lieux de restauration."
+				}
+			]
+		},
+		"bibliotheque": {
+			"requis": {"competence": 20, "credibilite": 25},
+			"recompense": {"competence": 15, "credibilite": 15},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit de la Bibliothèque. Vérifiez le silence et les emprunts de livres. [Niveau : Intermédiaire]",
+			"questions": [
+				{
+					"question": "Un étudiant veut emprunter un livre mais a oublié sa carte. Verdict ?",
+					"reponses": ["Refusé, carte obligatoire", "Accepté avec sa bonne tête", "Accepté avec son permis", "Il peut prendre le livre"],
+					"correcte": "Refusé, carte obligatoire",
+					"explication": "La carte étudiante est la seule clé pour valider informatiquement un prêt."
+				},
+				{
+					"question": "Un groupe parle fort dans la salle de lecture. Que faites-vous ?",
+					"reponses": ["Direction les salles de groupe (Box)", "Rien", "Vous criez aussi", "Vous les virez dehors"],
+					"correcte": "Direction les salles de groupe (Box)",
+					"explication": "Les salles de lecture sont silencieuses. Les travaux de groupe se font dans des box fermés."
+				},
+				{
+					"question": "Un étudiant demande quel Wifi utiliser. Lequel est sécurisé ?",
+					"reponses": ["Eduroam", "FreeWifi", "Wifi Public", "Le partage de connexion"],
+					"correcte": "Eduroam",
+					"explication": "Eduroam est le réseau sécurisé officiel des universités (fonctionne partout dans le monde)."
+				},
+				{
+					"question": "Un livre est rendu avec 5 jours de retard. Quelle sanction ?",
+					"reponses": ["5 jours sans pouvoir emprunter", "5 euros d'amende", "Exclusion de la fac", "Aucune sanction"],
+					"correcte": "5 jours sans pouvoir emprunter",
+					"explication": "La règle est simple : jours de retard = jours de suspension de prêt."
+				}
+			]
+		},
+		"logement_crous": {
+			"requis": {"competence": 25, "credibilite": 25},
+			"recompense": {"competence": 15, "credibilite": 15},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Visite des Résidences. Vérifiez qu'il n'y a pas d'infraction dans les chambres. [Niveau : Intermédiaire]",
+			"questions": [
+				{
+					"question": "Vous entendez un chien aboyer dans une chambre. Est-ce autorisé ?",
+					"reponses": ["Non, animaux interdits", "Oui, si c'est un petit chien", "Oui, tout est autorisé", "Seulement les chats"],
+					"correcte": "Non, animaux interdits",
+					"explication": "Pour l'hygiène et le bruit, les animaux sont interdits en résidence universitaire (sauf guide)."
+				},
+				{
+					"question": "Un étudiant repeint sa chambre en noir. Vous validez ?",
+					"reponses": ["Non, interdiction de modifier les murs", "Oui, c'est joli", "Oui, s'il paie la peinture", "Peu importe"],
+					"correcte": "Non, interdiction de modifier les murs",
+					"explication": "On ne touche pas aux murs ni aux sols. Le logement doit rester neutre pour le suivant."
+				},
+				{
+					"question": "Un locataire héberge son cousin pour 2 mois. Verdict ?",
+					"reponses": ["Interdit (Occupation durable)", "Autorisé", "Autorisé s'il paie", "C'est sympa"],
+					"correcte": "Interdit (Occupation durable)",
+					"explication": "L'hébergement temporaire (une nuit) est toléré, mais pas l'installation durable d'une autre personne."
+				},
+				{
+					"question": "Inspection des poubelles : tout est mélangé. Que dites-vous ?",
+					"reponses": ["Le tri sélectif est obligatoire", "C'est pas grave", "Brûlez tout", "Jetez par la fenêtre"],
+					"correcte": "Le tri sélectif est obligatoire",
+					"explication": "Les résidences disposent de locaux de tri. Les étudiants doivent respecter l'environnement."
+				}
+			]
+		},
+
+		# --- TIER 3 : Avancé (Requis 40+) ---
+
+		"infirmerie": {
+			"requis": {"competence": 40, "credibilite": 40},
+			"recompense": {"competence": 10, "credibilite": 10},
+			"penalite": {"competence": -3, "credibilite": -3},
+			"description": "Audit du Service Santé. Vérifiez que les soins sont accessibles à tous. [Niveau : Avancé]",
+			"questions": [
+				{
+					"question": "Une étudiante demande une contraception. Est-ce payant ?",
+					"reponses": ["Non, c'est gratuit ici", "Oui, comme à la pharmacie", "Seulement si elle est boursière", "On ne fait pas ça"],
+					"correcte": "Non, c'est gratuit ici",
+					"explication": "L'infirmerie distribue gratuitement préservatifs, pilules d'urgence et autres contraceptifs."
+				},
+				{
+					"question": "Peut-on se faire vacciner à l'infirmerie de la fac ?",
+					"reponses": ["Oui, c'est possible", "Non, interdit", "Seulement contre la grippe", "Il faut aller à l'hôpital"],
+					"correcte": "Oui, c'est possible",
+					"explication": "Le service de santé peut effectuer les rappels de vaccins obligatoires."
+				},
+				{
+					"question": "Un étudiant a raté un partiel car il était malade. Qui fait le justificatif ?",
+					"reponses": ["Le médecin (Certificat)", "L'infirmière", "Ses parents", "Lui-même"],
+					"correcte": "Le médecin (Certificat)",
+					"explication": "Seul un médecin peut rédiger un certificat médical valable pour l'administration."
+				},
+				{
+					"question": "Un étudiant a mal aux dents. Y a-t-il un dentiste ici ?",
+					"reponses": ["Rarement, on vous orientera ailleurs", "Oui, toujours", "C'est obligatoire", "Jamais de la vie"],
+					"correcte": "Rarement, on vous orientera ailleurs",
+					"explication": "Les SSU ont rarement des dentistes, mais ils ont des adresses de partenaires."
+				}
+			]
+		},
+		"batiment_informatique": {
+			"requis": {"competence": 45, "credibilite": 35},
+			"recompense": {"competence": 15, "credibilite": 10},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit Informatique. Testez si les étudiants protègent bien leurs données. [Niveau : Avancé]",
+			"questions": [
+				{
+					"question": "Vous trouvez une clé USB par terre. Que faites-vous ?",
+					"reponses": ["Ne surtout pas la brancher (Virus)", "Regarder les photos dessus", "La formater", "La garder pour vous"],
+					"correcte": "Ne surtout pas la brancher (Virus)",
+					"explication": "Une clé inconnue est le meilleur moyen d'infecter tout le réseau de la fac."
+				},
+				{
+					"question": "Un étudiant veut imprimer 500 pages. Est-ce gratuit ?",
+					"reponses": ["Non, il y a souvent un quota payant", "Oui, tout est gratuit", "C'est interdit d'imprimer", "Oui si c'est en noir et blanc"],
+					"correcte": "Non, il y a souvent un quota payant",
+					"explication": "L'impression a un coût. Les facs utilisent des systèmes de quotas (ex: Corep)."
+				},
+				{
+					"question": "Où l'étudiant doit-il aller pour rendre ses devoirs en ligne ?",
+					"reponses": ["Sur Moodle (Plateforme cours)", "Par mail perso", "Sur Facebook", "Sur Discord"],
+					"correcte": "Sur Moodle (Plateforme cours)",
+					"explication": "Moodle est la plateforme officielle pour récupérer les cours et déposer les devoirs."
+				},
+				{
+					"question": "À quoi sert le VPN de l'université ?",
+					"reponses": ["Accéder aux ressources depuis chez soi", "Cacher son adresse IP", "Pirater des films", "Jouer en ligne"],
+					"correcte": "Accéder aux ressources depuis chez soi",
+					"explication": "Le VPN permet d'être reconnu comme 'étudiant' depuis la maison pour accéder aux revues scientifiques."
+				}
+			]
+		},
+		"service_admin": {
+			"requis": {"competence": 40, "credibilite": 45},
+			"recompense": {"competence": 20, "credibilite": 20},
+			"penalite": {"competence": -3, "credibilite": -3},
+			"description": "Audit Administratif. Vérifiez que l'argent et les papiers sont bien gérés. [Niveau : Avancé]",
+			"questions": [
+				{
+					"question": "Un étudiant a perdu sa carte Izly. Que doit-il faire tout de suite ?",
+					"reponses": ["Faire opposition sur Internet", "Appeler la police", "Rien, tant pis", "Pleurer"],
+					"correcte": "Faire opposition sur Internet",
+					"explication": "Comme une carte bancaire, il faut bloquer le compte immédiatement pour ne pas se faire voler son solde."
+				},
+				{
+					"question": "À quel rythme la bourse est-elle versée ?",
+					"reponses": ["Tous les mois", "Une fois par an", "Tous les 3 mois", "Quand ils ont le temps"],
+					"correcte": "Tous les mois",
+					"explication": "Le Crous verse la bourse mensuellement (généralement sur 10 mois)."
+				},
+				{
+					"question": "Contrôle à l'entrée d'un examen. Que faut-il présenter ?",
+					"reponses": ["Carte étudiant + Carte d'identité", "Juste une convocation", "Sa trousse", "Son carnet de santé"],
+					"correcte": "Carte étudiant + Carte d'identité",
+					"explication": "On ne rigole pas avec la fraude : il faut prouver son identité pour composer."
+				},
+				{
+					"question": "Qui a le dernier mot sur les notes de l'année ?",
+					"reponses": ["Le Jury d'examen", "Le prof tout seul", "L'ordinateur", "Le délégué de classe"],
+					"correcte": "Le Jury d'examen",
+					"explication": "Les notes ne sont officielles qu'après la délibération du Jury souverain."
 				}
 			]
 		}

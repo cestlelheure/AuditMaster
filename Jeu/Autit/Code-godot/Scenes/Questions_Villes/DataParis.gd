@@ -2,273 +2,272 @@
 extends Node
 
 # Données pour le niveau MOYEN (Paris)
-# Particularité : Pénalité QCM = -1 point.
+# Pénalité QCM = -1.
 
 var data = {
 	"difficulte": "moyen",
 	"penalite_qcm": -1, 
 	"batiments": {
-		# 1. Resto U
-		"resto_u": {
-			"requis": {"competence": 15, "credibilite": 10},
-			"recompense": {"competence": 8, "credibilite": 8},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Restaurant Universitaire. Votre mission est de vérifier le respect des normes d'hygiène (HACCP), la bonne application de la tarification sociale et le fonctionnement des moyens de paiement.",
-			"questions": [
-				{
-					"question": "Que signifie l'acronyme CROUS ?",
-					"reponses": ["Centre Régional des Œuvres Universitaires et Scolaires", "Comité Restauration Ouverte Universitaire", "Centre de Recherche Organisationnelle", "Cantine Rapide Ouest Université"],
-					"correcte": "Centre Régional des Œuvres Universitaires et Scolaires",
-					"explication": "C'est l'établissement public qui gère la vie étudiante (bourses, logement, resto)."
-				},
-				{
-					"question": "Quel est le plafond de paiement journalier standard avec Izly ?",
-					"reponses": ["30€", "10€", "100€", "Pas de limite"],
-					"correcte": "30€",
-					"explication": "Un plafond de sécurité est fixé pour limiter les pertes en cas de vol."
-				},
-				{
-					"question": "La formule 'Repas à points', c'est quoi ?",
-					"reponses": ["On compose son plateau (entrée+plat...)", "On gagne des cadeaux", "C'est un concours de cuisine", "On note le chef"],
-					"correcte": "On compose son plateau (entrée+plat...)",
-					"explication": "Chaque élément (entrée, dessert) vaut des points pour atteindre le tarif du repas complet."
-				},
-				{
-					"question": "Les étudiants d'autres universités peuvent-ils manger au RU ?",
-					"reponses": ["Oui, avec leur carte étudiante", "Non, jamais", "Seulement les parisiens", "Il faut un passeport"],
-					"correcte": "Oui, avec leur carte étudiante",
-					"explication": "L'accès aux RU est national pour tous les étudiants inscrits dans le supérieur."
-				}
-			]
-		},
-		# 2. Bibliothèque
-		"bibliotheque": {
+		# Tier 1 (10 pts)
+		"salle_de_sport": {
 			"requis": {"competence": 10, "credibilite": 10},
 			"recompense": {"competence": 8, "credibilite": 8},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit de la Bibliothèque Universitaire. Contrôlez les règles d'emprunt des ouvrages, le respect du silence dans les salles de lecture et l'accès aux ressources numériques.",
+			"description": "Audit des Sportifs. Vérifiez les règles spéciales. [Niveau : Standard]",
 			"questions": [
 				{
-					"question": "Qu'est-ce que le SUDOC ?",
-					"reponses": ["Le catalogue national des BU", "Un vent du sud", "Un logiciel de maths", "Le nom du directeur"],
-					"correcte": "Le catalogue national des BU",
-					"explication": "Le Système Universitaire de Documentation recense tous les ouvrages des universités françaises."
+					"question": "Vous contrôlez le dossier d'un athlète olympique. Quel est son statut ?",
+					"reponses": ["SHN (Sportif de Haut Niveau)", "VIP", "Super Étudiant", "Dispensé"],
+					"correcte": "SHN (Sportif de Haut Niveau)",
+					"explication": "Ce statut spécial permet d'aménager l'emploi du temps pour s'entraîner et étudier."
 				},
 				{
-					"question": "Peut-on emprunter un livre d'une autre université ?",
-					"reponses": ["Oui, via le PEB (Prêt Entre Biblio)", "Non, impossible", "Il faut aller le chercher soi-même", "Seulement s'il est numérisé"],
-					"correcte": "Oui, via le PEB (Prêt Entre Biblio)",
-					"explication": "Le PEB permet de faire venir un livre d'une autre ville (service parfois payant)."
+					"question": "Pour valider le sport et avoir une note, il faut...",
+					"reponses": ["Venir aux cours et passer l'éval", "Juste s'inscrire", "Gagner un match", "Payer"],
+					"correcte": "Venir aux cours et passer l'éval",
+					"explication": "Le sport est une matière comme les autres : la présence et l'évaluation sont obligatoires."
 				},
 				{
-					"question": "Combien de temps peut-on réserver une salle de travail ?",
-					"reponses": ["Généralement 2h à 4h max", "Toute la journée", "10 minutes", "Une semaine"],
-					"correcte": "Généralement 2h à 4h max",
-					"explication": "Pour permettre à tous d'en profiter, la durée de réservation est limitée."
+					"question": "Un étudiant se blesse en jouant au foot tout seul le dimanche. Qui paie ?",
+					"reponses": ["Lui (Son assurance perso)", "La fac", "Le prof", "Personne"],
+					"correcte": "Lui (Son assurance perso)",
+					"explication": "Si ce n'est pas un cours officiel avec un prof, l'université n'est pas responsable."
 				},
 				{
-					"question": "A-t-on le droit de surligner dans les livres ?",
-					"reponses": ["Non, jamais", "Oui, au crayon gris", "Oui, si c'est propre", "Seulement les pages importantes"],
-					"correcte": "Non, jamais",
-					"explication": "Les ouvrages doivent rester intacts pour les futurs lecteurs."
+					"question": "Un étudiant dispensé de sport veut arbitrer le match. Vous acceptez ?",
+					"reponses": ["Non, dispense = repos complet", "Oui, c'est sympa", "Oui, s'il reste assis", "Seulement s'il a un sifflet"],
+					"correcte": "Non, dispense = repos complet",
+					"explication": "Juridiquement, un dispensé ne doit pas être sur le terrain, même pour arbitrer."
 				}
 			]
 		},
-		# 3. Salle de sport
-		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 5},
-			"recompense": {"competence": 8, "credibilite": 5},
+		
+		# Tier 2 (20-25 pts)
+		"orientation": {
+			"requis": {"competence": 18, "credibilite": 18},
+			"recompense": {"competence": 10, "credibilite": 8},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des installations sportives (SUAPS). Inspectez la sécurité des équipements, les conditions d'accès pour les étudiants et la couverture des risques en pratique libre.",
+			"description": "Audit des Diplômes. Vérifiez ce que valent les études. [Niveau : Exigeant]",
 			"questions": [
 				{
-					"question": "Qu'est-ce que le statut SHN ?",
-					"reponses": ["Sportif de Haut Niveau", "Sport Hors Norme", "Sans Heure Nocturne", "Section Handball Nationale"],
-					"correcte": "Sportif de Haut Niveau",
-					"explication": "Ce statut permet des aménagements d'emploi du temps pour les compétitions."
+					"question": "Quelle est la différence entre une Licence et un Bachelor privé ?",
+					"reponses": ["Licence = Diplôme d'État reconnu", "C'est pareil", "Le Bachelor est mieux", "La Licence c'est en 2 ans"],
+					"correcte": "Licence = Diplôme d'État reconnu",
+					"explication": "Attention aux écoles privées ! Seule la Licence universitaire est un diplôme national garanti par l'État."
 				},
 				{
-					"question": "Comment valider une UE Sport ?",
-					"reponses": ["Assiduité et note pratique/théorie", "Juste en venant", "En gagnant un match", "En payant"],
-					"correcte": "Assiduité et note pratique/théorie",
-					"explication": "Comme toute matière, le sport noté demande présence et évaluation."
+					"question": "C'est quoi une UE 'Libre' dans l'emploi du temps ?",
+					"reponses": ["Une option découverte (Sport, Langue...)", "Un cours où on fait ce qu'on veut", "Une heure de pause", "Un cours gratuit"],
+					"correcte": "Une option découverte (Sport, Langue...)",
+					"explication": "C'est une matière obligatoire mais au choix, pour s'ouvrir à d'autres disciplines."
 				},
 				{
-					"question": "L'assurance universitaire couvre-t-elle les blessures ?",
-					"reponses": ["Oui, durant les cours encadrés", "Non, jamais", "Seulement si c'est grave", "Seulement le prof"],
-					"correcte": "Oui, durant les cours encadrés",
-					"explication": "La pratique libre demande souvent une assurance responsabilité civile personnelle."
+					"question": "Vous contrôlez un stage de 3 mois. L'étudiant doit-il être payé ?",
+					"reponses": ["Oui, gratification obligatoire", "Non, pas forcément", "Seulement s'il travaille bien", "Jamais"],
+					"correcte": "Oui, gratification obligatoire",
+					"explication": "Au-delà de 2 mois de stage, l'entreprise est obligée de verser une gratification mensuelle."
 				},
 				{
-					"question": "Peut-on faire du sport si on est dispensé ?",
-					"reponses": ["Non, contre-indication médicale", "Oui, doucement", "Oui, en tant qu'arbitre", "Seulement du yoga"],
-					"correcte": "Non, contre-indication médicale",
-					"explication": "Une dispense médicale interdit la pratique pour protéger la santé de l'étudiant."
+					"question": "Un étudiant veut faire une pause d'un an dans ses études. Possible ?",
+					"reponses": ["Oui, ça s'appelle une Césure", "Non, il doit démissionner", "Seulement s'il est malade", "C'est interdit"],
+					"correcte": "Oui, ça s'appelle une Césure",
+					"explication": "La césure est un droit. On garde sa place et son statut étudiant pendant cette pause."
 				}
 			]
 		},
-		# 4. Service Administratif
-		"service_admin": {
-			"requis": {"competence": 20, "credibilite": 10},
+		"bibliotheque": {
+			"requis": {"competence": 25, "credibilite": 25},
+			"recompense": {"competence": 12, "credibilite": 12},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit du Réseau BU. Testez les services avancés. [Niveau : Exigeant]",
+			"questions": [
+				{
+					"question": "Un étudiant cherche un livre qui est dans une autre ville. Que proposez-vous ?",
+					"reponses": ["Le faire venir (PEB)", "D'aller le chercher en train", "D'abandonner", "De le photocopier"],
+					"correcte": "Le faire venir (PEB)",
+					"explication": "Le Prêt Entre Bibliothèques (PEB) permet de commander un livre n'importe où en France."
+				},
+				{
+					"question": "C'est quoi le SUDOC ?",
+					"reponses": ["Le catalogue national des livres", "Un vent du sud", "Un logiciel de maths", "Le nom du directeur"],
+					"correcte": "Le catalogue national des livres",
+					"explication": "C'est la base de données qui liste tous les livres de toutes les universités françaises."
+				},
+				{
+					"question": "Un étudiant veut réserver une salle de travail pour la journée entière. Verdict ?",
+					"reponses": ["Non, limité à quelques heures", "Oui, pas de souci", "Oui, s'il paie", "C'est interdit de réserver"],
+					"correcte": "Non, limité à quelques heures",
+					"explication": "Pour que tout le monde puisse en profiter, la réservation des box est limitée (ex: 4h max)."
+				},
+				{
+					"question": "Vous voyez quelqu'un surligner au fluo dans un livre. Réaction ?",
+					"reponses": ["Interdit ! On ne dégrade pas", "C'est bien, il travaille", "S'il utilise un crayon ça va", "Pas grave"],
+					"correcte": "Interdit ! On ne dégrade pas",
+					"explication": "Les livres sont pour tout le monde. On ne doit jamais écrire dessus, même au crayon."
+				}
+			]
+		},
+
+		# Tier 3 (35-40 pts)
+		"resto_u": {
+			"requis": {"competence": 35, "credibilite": 35},
 			"recompense": {"competence": 10, "credibilite": 10},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des Services Administratifs. Vérifiez l'efficacité des procédures d'inscription, la gestion des bourses et la transparence des instances décisionnelles (CA, CFVU).",
+			"description": "Audit de gestion du CROUS. Qui gère quoi ? [Niveau : Complexe]",
 			"questions": [
 				{
-					"question": "Qu'est-ce que les MCC ?",
-					"reponses": ["Modalités de Contrôle des Connaissances", "Menu Cantine Chaud", "Master Court Cursus", "Mon Compte Caf"],
-					"correcte": "Modalités de Contrôle des Connaissances",
-					"explication": "Ce document officiel définit comment vous serez noté (partiels, contrôle continu...)."
+					"question": "C'est quoi le CROUS exactement ?",
+					"reponses": ["L'organisme qui gère la vie étudiante", "Le nom du resto", "Une marque de nourriture", "Le conseil des profs"],
+					"correcte": "L'organisme qui gère la vie étudiante",
+					"explication": "C'est l'établissement public qui s'occupe des bourses, des logements et des restos U."
 				},
 				{
-					"question": "La présence aux TD (Travaux Dirigés) est-elle obligatoire ?",
-					"reponses": ["Oui, sauf dispense", "Non, jamais", "Seulement la première fois", "Ça dépend de l'humeur"],
-					"correcte": "Oui, sauf dispense",
-					"explication": "Au-delà de 3 absences injustifiées, on peut être déclaré défaillant."
+					"question": "Peut-on dépenser 100€ d'un coup avec sa carte Izly ?",
+					"reponses": ["Non, il y a un plafond (30€)", "Oui, pas de limite", "Oui, si on a l'argent", "Seulement le soir"],
+					"correcte": "Non, il y a un plafond (30€)",
+					"explication": "Par sécurité, on ne peut pas dépenser plus d'un certain montant par jour (souvent 30€)."
 				},
 				{
-					"question": "Comment transférer son dossier vers une autre fac ?",
-					"reponses": ["Demande de transfert départ/accueil", "Juste s'inscrire ailleurs", "Prendre ses papiers", "Ce n'est pas possible"],
-					"correcte": "Demande de transfert départ/accueil",
-					"explication": "Il faut l'accord des deux universités pour transférer le dossier administratif."
+					"question": "Le système 'Repas à points', comment ça marche ?",
+					"reponses": ["Chaque plat vaut des points", "On gagne des cadeaux", "C'est un concours", "On note les plats"],
+					"correcte": "Chaque plat vaut des points",
+					"explication": "Pour faire un repas complet, on additionne les points des plats (Entrée + Plat + Dessert = 6 pts)."
 				},
 				{
-					"question": "Qui vote les règles de l'université ?",
-					"reponses": ["Le Conseil d'Administration (CA)", "Le concierge", "Les étudiants seuls", "Le maire de la ville"],
-					"correcte": "Le Conseil d'Administration (CA)",
-					"explication": "Le CA, composé de profs, personnels et étudiants élus, vote le budget et les règles."
+					"question": "Un étudiant de Lyon veut manger au RU de Paris. Peut-il ?",
+					"reponses": ["Oui, sa carte marche partout", "Non, c'est régional", "Il faut refaire une carte", "Seulement s'il paie cash"],
+					"correcte": "Oui, sa carte marche partout",
+					"explication": "Le système est national. Votre carte étudiante fonctionne dans tous les RU de France."
 				}
 			]
 		},
-		# 5. Infirmerie
 		"infirmerie": {
-			"requis": {"competence": 10, "credibilite": 15},
-			"recompense": {"competence": 8, "credibilite": 10},
+			"requis": {"competence": 35, "credibilite": 40},
+			"recompense": {"competence": 10, "credibilite": 15},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Service de Santé (SSU). Assurez-vous du strict respect du secret médical, de la gestion sécurisée des déchets de soins (DASRI) et de l'accès gratuit aux soins.",
+			"description": "Audit Médical. Les aides spéciales. [Niveau : Difficile]",
 			"questions": [
 				{
-					"question": "Qu'est-ce que le Tiers Payant ?",
-					"reponses": ["Ne pas avancer les frais médicaux", "Payer 1/3 du prix", "Payer pour 3 personnes", "Une aide au logement"],
-					"correcte": "Ne pas avancer les frais médicaux",
-					"explication": "Cela permet à l'assurance maladie et la mutuelle de payer directement le médecin."
+					"question": "C'est quoi le 'Tiers Payant' chez le médecin ?",
+					"reponses": ["On n'avance pas l'argent", "On paie 1/3 du prix", "On paie pour 3 personnes", "Une aide au logement"],
+					"correcte": "On n'avance pas l'argent",
+					"explication": "La Sécu et la mutuelle paient directement le médecin. L'étudiant ne sort pas sa CB."
 				},
 				{
-					"question": "Peut-on voir une assistante sociale au SSU ?",
-					"reponses": ["Oui, sur rendez-vous", "Non, c'est au CROUS", "Seulement pour les boursiers", "Jamais"],
-					"correcte": "Oui, sur rendez-vous",
-					"explication": "Les services de santé travaillent avec des assistantes sociales pour les difficultés de vie."
+					"question": "Un étudiant a des gros soucis d'argent. Qui voir à l'infirmerie ?",
+					"reponses": ["L'assistante sociale", "Le médecin", "L'agent de sécurité", "Le directeur"],
+					"correcte": "L'assistante sociale",
+					"explication": "Les assistantes sociales font des permanences pour aider les étudiants en difficulté financière."
 				},
 				{
-					"question": "L'infirmerie gère-t-elle les aménagements handicap ?",
-					"reponses": ["Oui, avec le médecin", "Non, c'est la scolarité", "C'est le prof", "Il n'y en a pas"],
-					"correcte": "Oui, avec le médecin",
-					"explication": "Le médecin universitaire valide les besoins d'aménagement (tiers temps, secrétaire...)"
+					"question": "Un étudiant handicapé a besoin de plus de temps pour les examens. Qui décide ?",
+					"reponses": ["Le médecin de la fac", "Le prof", "L'étudiant lui-même", "Le président"],
+					"correcte": "Le médecin de la fac",
+					"explication": "Seul le médecin universitaire peut valider un 'Tiers Temps' (temps supplémentaire)."
 				},
 				{
-					"question": "Peut-on se faire dépister (IST) gratuitement ?",
-					"reponses": ["Oui, c'est confidentiel", "Non, c'est payant", "Seulement le SIDA", "Il faut aller à l'hôpital"],
-					"correcte": "Oui, c'est confidentiel",
-					"explication": "Les CeGIDD et SSU proposent des dépistages gratuits et anonymes."
+					"question": "Peut-on se faire dépister (IST/SIDA) gratuitement ?",
+					"reponses": ["Oui, c'est gratuit et anonyme", "Non, c'est payant", "Il faut aller à l'hôpital", "Seulement si on est malade"],
+					"correcte": "Oui, c'est gratuit et anonyme",
+					"explication": "La prévention est une priorité. Les tests sont accessibles à tous sans payer."
 				}
 			]
 		},
-		# 6. Matériel Informatique
-		"batiment_informatique": {
-			"requis": {"competence": 20, "credibilite": 5},
-			"recompense": {"competence": 12, "credibilite": 5},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Parc Informatique. Vérifiez la sécurité du réseau (Wifi), la protection des données personnelles (RGPD) et le respect de la charte informatique par les usagers.",
-			"questions": [
-				{
-					"question": "Qu'est-ce que le 'Phishing' ?",
-					"reponses": ["Une arnaque par email (hameçonnage)", "Un logiciel de pêche", "Un virus qui efface tout", "Une mise à jour"],
-					"correcte": "Une arnaque par email (hameçonnage)",
-					"explication": "C'est une technique pour voler vos identifiants en se faisant passer pour un service officiel."
-				},
-				{
-					"question": "Puis-je brancher mon PC perso sur le réseau filaire ?",
-					"reponses": ["Souvent interdit (sécurité)", "Oui, aucun problème", "Seulement s'il est neuf", "Oui, avec un câble bleu"],
-					"correcte": "Souvent interdit (sécurité)",
-					"explication": "Pour protéger le réseau des virus externes, les ports Ethernet sont souvent restreints."
-				},
-				{
-					"question": "À quoi sert l'ENT (Espace Numérique de Travail) ?",
-					"reponses": ["Accéder aux notes, mails, cours", "Jouer en ligne", "Commander des pizzas", "Discuter avec le recteur"],
-					"correcte": "Accéder aux notes, mails, cours",
-					"explication": "C'est le portail unique pour tous les services numériques de l'étudiant."
-				},
-				{
-					"question": "Un mot de passe sécurisé contient...",
-					"reponses": ["Majuscules, chiffres, symboles", "Sa date de naissance", "123456", "Le nom de son chien"],
-					"correcte": "Majuscules, chiffres, symboles",
-					"explication": "La complexité du mot de passe retarde le piratage par force brute."
-				}
-			]
-		},
-		# 7. Chambre Étudiante
 		"logement_crous": {
-			"requis": {"competence": 15, "credibilite": 15},
-			"recompense": {"competence": 8, "credibilite": 8},
+			"requis": {"competence": 40, "credibilite": 40},
+			"recompense": {"competence": 15, "credibilite": 15},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des Résidences Universitaires. Contrôlez la conformité des normes incendie, les règles de vie commune et les procédures légales d'entrée et de sortie des lieux.",
+			"description": "Audit des Contrats. Aides et obligations. [Niveau : Difficile]",
 			"questions": [
 				{
-					"question": "Qu'est-ce que l'APL ?",
-					"reponses": ["Aide Personnalisée au Logement", "Association Pour le Logement", "Assurance Privée Locative", "Avance Pour Loyer"],
-					"correcte": "Aide Personnalisée au Logement",
-					"explication": "C'est une aide financière de la CAF pour payer le loyer."
+					"question": "L'aide au logement de la CAF s'appelle...",
+					"reponses": ["APL (Aide Personnalisée)", "TVA", "RSA", "Pôle Emploi"],
+					"correcte": "APL (Aide Personnalisée)",
+					"explication": "C'est l'aide principale pour payer son loyer. Presque tous les étudiants y ont droit."
 				},
 				{
-					"question": "L'assurance habitation est-elle obligatoire ?",
-					"reponses": ["Oui, dès l'entrée", "Non, facultative", "Seulement pour le vol", "C'est le Crous qui l'a"],
-					"correcte": "Oui, dès l'entrée",
-					"explication": "Le locataire doit obligatoirement s'assurer contre les risques locatifs (incendie, dégât des eaux)."
+					"question": "Faut-il une assurance habitation pour une chambre Crous ?",
+					"reponses": ["Oui, obligatoire", "Non, c'est inclus", "Seulement si on a une télé", "Pas besoin"],
+					"correcte": "Oui, obligatoire",
+					"explication": "Comme pour tout appartement, il faut s'assurer contre les incendies et dégâts des eaux."
 				},
 				{
-					"question": "Peut-on modifier les meubles ?",
-					"reponses": ["Non, on ne peut rien jeter", "Oui, tout changer", "Oui, peindre en rose", "On peut les vendre"],
-					"correcte": "Non, on ne peut rien jeter",
-					"explication": "Le mobilier appartient au CROUS et doit être présent et en bon état à la sortie."
+					"question": "Un étudiant veut jeter la chaise du bureau. Peut-il ?",
+					"reponses": ["Non, les meubles appartiennent à l'État", "Oui s'il en rachète une", "Oui c'est moche", "Il fait ce qu'il veut"],
+					"correcte": "Non, les meubles appartiennent à l'État",
+					"explication": "Le mobilier est fourni et doit rester dans la chambre en bon état."
 				},
 				{
-					"question": "La taxe d'habitation est-elle due en Cité U ?",
-					"reponses": ["Non, exonéré", "Oui, toujours", "Ça dépend de la ville", "Seulement si TV"],
+					"question": "Doit-on payer la Taxe d'Habitation en Cité U ?",
+					"reponses": ["Non, exonéré", "Oui, tout le monde paie", "Seulement les riches", "Ça dépend de la ville"],
 					"correcte": "Non, exonéré",
-					"explication": "Les résidences gérées par le CROUS (résidences universitaires) sont exonérées."
+					"explication": "Bonne nouvelle : les chambres en résidence universitaire ne sont pas soumises à cet impôt."
 				}
 			]
 		},
-		# 8. Orientation
-		"orientation": {
-			"requis": {"competence": 10, "credibilite": 10},
-			"recompense": {"competence": 10, "credibilite": 5},
+		
+		# Tier 4 (50 pts) - Expert
+		"service_admin": {
+			"requis": {"competence": 50, "credibilite": 45},
+			"recompense": {"competence": 20, "credibilite": 20},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Service d'Orientation et Insertion. Évaluez la qualité de l'accompagnement des étudiants, la gestion administrative des stages et l'aide à la poursuite d'études.",
+			"description": "Audit de la Direction. Les règles suprêmes. [Niveau : Expert]",
 			"questions": [
 				{
-					"question": "Quelle est la différence entre Licence et Bachelor ?",
-					"reponses": ["Licence = Diplôme d'État", "C'est pareil", "Bachelor est mieux", "Licence c'est en 2 ans"],
-					"correcte": "Licence = Diplôme d'État",
-					"explication": "La Licence est un diplôme national universitaire, le Bachelor est souvent un diplôme d'école privée."
+					"question": "C'est quoi les 'MCC' ?",
+					"reponses": ["Les règles des examens (Comment on est noté)", "Une marque de café", "Le menu de la cantine", "Mon Compte Caf"],
+					"correcte": "Les règles des examens (Comment on est noté)",
+					"explication": "C'est le document officiel qui dit si vous êtes en contrôle continu ou en partiel."
 				},
 				{
-					"question": "Qu'est-ce qu'une UE 'libre' ou 'ouverture' ?",
-					"reponses": ["Une option hors filière", "Un cours gratuit", "Une pause", "Un examen facultatif"],
-					"correcte": "Une option hors filière",
-					"explication": "Elle permet de découvrir une autre discipline (langue, sport, culture) et rapporte des crédits."
+					"question": "Est-ce grave de sécher les TD (Travaux Dirigés) ?",
+					"reponses": ["Oui, au bout de 3 on est 'Défaillant'", "Non, c'est pas grave", "Seulement si le prof fait l'appel", "On s'en fiche"],
+					"correcte": "Oui, au bout de 3 on est 'Défaillant'",
+					"explication": "Attention : être défaillant signifie 0/20 et pas de diplôme à la fin de l'année."
 				},
 				{
-					"question": "Le stage est-il rémunéré ?",
-					"reponses": ["Oui, si > 2 mois", "Toujours", "Jamais", "Seulement en Master"],
-					"correcte": "Oui, si > 2 mois",
-					"explication": "La gratification est obligatoire pour tout stage supérieur à 2 mois (ou 44 jours)."
+					"question": "Un étudiant veut changer de fac. Il suffit de s'inscrire ailleurs ?",
+					"reponses": ["Non, il faut demander le transfert de dossier", "Oui, c'est automatique", "Il faut juste déménager", "C'est impossible"],
+					"correcte": "Non, il faut demander le transfert de dossier",
+					"explication": "L'ancienne fac doit envoyer le dossier officiel à la nouvelle. C'est une procédure obligatoire."
 				},
 				{
-					"question": "Peut-on faire une année de césure ?",
-					"reponses": ["Oui, pour projet pro ou personnel", "Non, interdit", "Seulement si malade", "C'est payer pour rien"],
-					"correcte": "Oui, pour projet pro ou personnel",
-					"explication": "La césure permet de suspendre ses études temporairement tout en gardant le statut étudiant."
+					"question": "Qui vote le budget et les règles de la fac ?",
+					"reponses": ["Le Conseil d'Administration (CA)", "Le maire", "Les étudiants", "Le concierge"],
+					"correcte": "Le Conseil d'Administration (CA)",
+					"explication": "C'est le 'parlement' de l'université, où siègent des profs et des étudiants élus."
+				}
+			]
+		},
+		"batiment_informatique": {
+			"requis": {"competence": 55, "credibilite": 35},
+			"recompense": {"competence": 20, "credibilite": 5},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit Cybersécurité. Les pièges du net. [Niveau : Expert]",
+			"questions": [
+				{
+					"question": "C'est quoi le 'Phishing' (Hameçonnage) ?",
+					"reponses": ["Un faux mail pour voler vos mots de passe", "Un logiciel de pêche", "Un virus", "Une mise à jour"],
+					"correcte": "Un faux mail pour voler vos mots de passe",
+					"explication": "Méfiez-vous des mails qui demandent vos codes, même s'ils ressemblent à ceux de la fac."
+				},
+				{
+					"question": "Peut-on brancher son PC portable sur la prise réseau murale ?",
+					"reponses": ["Souvent non, c'est bloqué", "Oui, ça marche direct", "Oui, avec un câble bleu", "Il faut demander la clé"],
+					"correcte": "Souvent non, c'est bloqué",
+					"explication": "Pour éviter les virus, les prises filaires sont souvent désactivées pour les ordis personnels."
+				},
+				{
+					"question": "L'ENT (Espace Numérique), ça sert à quoi ?",
+					"reponses": ["Tout faire (Notes, Mails, Cours)", "Juste voir les notes", "Rien du tout", "Commander des pizzas"],
+					"correcte": "Tout faire (Notes, Mails, Cours)",
+					"explication": "C'est votre bureau virtuel. Tout passe par là, c'est le site le plus important."
+				},
+				{
+					"question": "Un bon mot de passe, c'est...",
+					"reponses": ["Long avec chiffres et symboles", "Sa date de naissance", "123456", "Le prénom du chat"],
+					"correcte": "Long avec chiffres et symboles",
+					"explication": "Plus c'est complexe, plus c'est dur à pirater. Ne mettez jamais des infos personnelles."
 				}
 			]
 		}

@@ -2,273 +2,270 @@
 extends Node
 
 # Données pour le niveau MOYEN (Strasbourg)
-# Particularité : Pénalité QCM = -1 point.
+# Progression linéaire.
 
 var data = {
 	"difficulte": "moyen",
 	"penalite_qcm": -1, 
 	"batiments": {
-		# 1. Resto U
-		"resto_u": {
-			"requis": {"competence": 15, "credibilite": 10},
-			"recompense": {"competence": 8, "credibilite": 8},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Restaurant Universitaire. Votre mission est de vérifier le respect des normes d'hygiène (HACCP), la bonne application de la tarification sociale et le fonctionnement des moyens de paiement.",
-			"questions": [
-				{
-					"question": "Peut-on recharger son compte Izly en espèces au guichet ?",
-					"reponses": ["Non, jamais", "Oui, au guichet central", "Seulement les billets", "Oui, à la borne"],
-					"correcte": "Non, jamais",
-					"explication": "Le rechargement se fait par carte bancaire (internet/borne) ou virement, mais plus d'espèces aux caisses."
-				},
-				{
-					"question": "Quelle est la règle concernant le tri des déchets ?",
-					"reponses": ["Obligatoire (tri sélectif)", "Facultatif", "C'est le personnel qui le fait", "Tout dans la même poubelle"],
-					"correcte": "Obligatoire (tri sélectif)",
-					"explication": "Les Restos U sont équipés de poubelles de tri que les étudiants doivent utiliser."
-				},
-				{
-					"question": "Le tarif 'étudiant' est-il valable le soir ?",
-					"reponses": ["Oui, dans les RU ouverts", "Non, c'est plus cher", "Seulement le midi", "Le soir c'est gratuit"],
-					"correcte": "Oui, dans les RU ouverts",
-					"explication": "Le tarif social subventionné s'applique midi et soir dans les structures ouvertes."
-				},
-				{
-					"question": "Peut-on manger son propre repas (lunchbox) au RU ?",
-					"reponses": ["Souvent toléré si on consomme", "Strictement interdit", "Oui, il y a des micro-ondes partout", "Non, question d'hygiène"],
-					"correcte": "Souvent toléré si on consomme",
-					"explication": "C'est généralement toléré si l'étudiant achète un complément ou s'il y a de la place."
-				}
-			]
-		},
-		# 2. Bibliothèque (BNU / BU)
-		"bibliotheque": {
-			"requis": {"competence": 10, "credibilite": 10},
-			"recompense": {"competence": 8, "credibilite": 8},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit de la Bibliothèque Universitaire. Contrôlez les règles d'emprunt des ouvrages, le respect du silence dans les salles de lecture et l'accès aux ressources numériques.",
-			"questions": [
-				{
-					"question": "Si je perds ma carte étudiante, puis-je entrer ?",
-					"reponses": ["Non, accès contrôlé", "Oui, en souriant", "Oui, je passe sous le portique", "Je donne mon nom"],
-					"correcte": "Non, accès contrôlé",
-					"explication": "L'accès aux BU est souvent sécurisé par portique nécessitant la carte (Léocarte)."
-				},
-				{
-					"question": "Peut-on emprunter des documents 'exclus du prêt' ?",
-					"reponses": ["Non, consultation sur place", "Oui pour 1h", "Oui avec caution", "Seulement les profs"],
-					"correcte": "Non, consultation sur place",
-					"explication": "Les dictionnaires, encyclopédies ou ouvrages rares sont consultables uniquement sur place."
-				},
-				{
-					"question": "Quelle est la sanction pour un retard de 3 jours ?",
-					"reponses": ["3 jours de suspension de prêt", "3 euros d'amende", "30 euros d'amende", "Rien"],
-					"correcte": "3 jours de suspension de prêt",
-					"explication": "La règle est souvent : jours de retard = jours d'interdiction d'emprunt."
-				},
-				{
-					"question": "A-t-on le droit de téléphoner dans les couloirs ?",
-					"reponses": ["Oui, mais pas en salle", "Non, jamais dans le bâtiment", "Oui, partout", "Seulement aux parents"],
-					"correcte": "Oui, mais pas en salle",
-					"explication": "Le téléphone est toléré dans les zones de circulation mais interdit dans les zones de travail."
-				}
-			]
-		},
-		# 3. Salle de sport
-		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 5},
-			"recompense": {"competence": 8, "credibilite": 5},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des installations sportives (SUAPS). Inspectez la sécurité des équipements, les conditions d'accès pour les étudiants et la couverture des risques en pratique libre.",
-			"questions": [
-				{
-					"question": "Un étudiant non-inscrit peut-il remplacer un joueur ?",
-					"reponses": ["Non, question d'assurance", "Oui, s'il est fort", "Oui, si le prof ne voit pas", "Seulement le gardien"],
-					"correcte": "Non, question d'assurance",
-					"explication": "Seuls les étudiants inscrits sont couverts par l'assurance de l'université en cas d'accident."
-				},
-				{
-					"question": "La notation du sport prend-elle en compte les progrès ?",
-					"reponses": ["Oui, souvent", "Non, seule la performance compte", "Non, c'est la présence", "C'est aléatoire"],
-					"correcte": "Oui, souvent",
-					"explication": "La notation intègre souvent le niveau de départ et la progression, pas juste la performance brute."
-				},
-				{
-					"question": "Peut-on garder son casier à l'année ?",
-					"reponses": ["Non, utilisation séance uniquement", "Oui, en payant", "Oui, avec un cadenas", "C'est réservé aux profs"],
-					"correcte": "Non, utilisation séance uniquement",
-					"explication": "Les casiers doivent être libérés après chaque séance pour les utilisateurs suivants."
-				},
-				{
-					"question": "Le sport universitaire est-il mixte ?",
-					"reponses": ["Oui, la plupart du temps", "Non, jamais", "Seulement le tennis", "Seulement la danse"],
-					"correcte": "Oui, la plupart du temps",
-					"explication": "Le sport universitaire favorise la mixité dans les entraînements et souvent les compétitions."
-				}
-			]
-		},
-		# 4. Service Administratif
-		"service_admin": {
-			"requis": {"competence": 20, "credibilite": 10},
-			"recompense": {"competence": 10, "credibilite": 10},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des Services Administratifs. Vérifiez l'efficacité des procédures d'inscription, la gestion des bourses et la transparence des instances décisionnelles (CA, CFVU).",
-			"questions": [
-				{
-					"question": "À quoi sert la 'Carte Culture' (fréquente en Alsace) ?",
-					"reponses": ["Tarifs réduits musées/ciné", "Manger gratuit", "Prendre le bus", "Avoir des bonnes notes"],
-					"correcte": "Tarifs réduits musées/ciné",
-					"explication": "Ce dispositif permet aux étudiants d'accéder à la culture à des tarifs très préférentiels."
-				},
-				{
-					"question": "La sécurité sociale étudiante existe-t-elle encore ?",
-					"reponses": ["Non, régime général (CPAM)", "Oui, obligatoire", "Oui, LMDE", "Seulement pour les étrangers"],
-					"correcte": "Non, régime général (CPAM)",
-					"explication": "Depuis 2019, les étudiants sont rattachés au régime général de la Sécurité Sociale."
-				},
-				{
-					"question": "Qu'est-ce qu'une U.E. obligatoire ?",
-					"reponses": ["Un cours indispensable au diplôme", "Un cours optionnel", "Un cours de sport", "Une Union Étudiante"],
-					"correcte": "Un cours indispensable au diplôme",
-					"explication": "Si une UE obligatoire n'est pas validée (ou compensée), le diplôme ne peut pas être obtenu."
-				},
-				{
-					"question": "Le vote aux élections étudiantes est-il obligatoire ?",
-					"reponses": ["Non, mais conseillé", "Oui, sous peine d'amende", "Oui, pour valider l'année", "Seulement pour les L1"],
-					"correcte": "Non, mais conseillé",
-					"explication": "Voter permet d'élire vos représentants aux conseils centraux (CA, CFVU)."
-				}
-			]
-		},
-		# 5. Infirmerie (SSU / CAMUS)
-		"infirmerie": {
-			"requis": {"competence": 10, "credibilite": 15},
-			"recompense": {"competence": 8, "credibilite": 10},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Service de Santé (SSU). Assurez-vous du strict respect du secret médical, de la gestion sécurisée des déchets de soins (DASRI) et de l'accès gratuit aux soins.",
-			"questions": [
-				{
-					"question": "Peut-on consulter un nutritionniste au SSU ?",
-					"reponses": ["Oui, souvent proposé", "Non, c'est du luxe", "Seulement pour les sportifs", "C'est payant"],
-					"correcte": "Oui, souvent proposé",
-					"explication": "Les services de santé proposent souvent des consultations diététiques gratuites."
-				},
-				{
-					"question": "Le SSU peut-il délivrer une contraception d'urgence ?",
-					"reponses": ["Oui, pilule du lendemain", "Non, aller à l'hôpital", "Non, aller en pharmacie", "Seulement sur ordonnance"],
-					"correcte": "Oui, pilule du lendemain",
-					"explication": "La contraception d'urgence est disponible gratuitement et anonymement à l'infirmerie."
-				},
-				{
-					"question": "Que faire en cas d'accident d'exposition au sang ?",
-					"reponses": ["Procéder au protocole AES (Urgence)", "Mettre un pansement", "Attendre demain", "Rien"],
-					"correcte": "Procéder au protocole AES (Urgence)",
-					"explication": "Il faut se rendre aux urgences ou contacter un médecin référent dans les 4h maximum."
-				},
-				{
-					"question": "Les consultations sont-elles ouvertes aux personnels ?",
-					"reponses": ["Non, réservées aux étudiants", "Oui, tout le monde", "Seulement les profs", "Oui, si urgence"],
-					"correcte": "Non, réservées aux étudiants",
-					"explication": "Le Service de Santé Universitaire est financé par la CVEC pour les étudiants uniquement."
-				}
-			]
-		},
-		# 6. Matériel Informatique
-		"batiment_informatique": {
-			"requis": {"competence": 20, "credibilite": 5},
-			"recompense": {"competence": 12, "credibilite": 5},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Parc Informatique. Vérifiez la sécurité du réseau (Wifi), la protection des données personnelles (RGPD) et le respect de la charte informatique par les usagers.",
-			"questions": [
-				{
-					"question": "Est-il prudent d'utiliser le même mot de passe partout ?",
-					"reponses": ["Non, risque de piratage total", "Oui, pour s'en souvenir", "Oui, si c'est complexe", "Ça dépend du site"],
-					"correcte": "Non, risque de piratage total",
-					"explication": "Si un site est piraté, tous vos autres comptes (mail, banque, fac) seront vulnérables."
-				},
-				{
-					"question": "Peut-on manger dans les salles informatiques ?",
-					"reponses": ["Non, risque pour le matériel", "Oui, si c'est sec", "Oui, des boissons", "Oui, tout le temps"],
-					"correcte": "Non, risque pour le matériel",
-					"explication": "Miettes et liquides sont les ennemis des claviers et unités centrales."
-				},
-				{
-					"question": "L'université sauvegarde-t-elle vos données perso ?",
-					"reponses": ["Non, c'est votre responsabilité", "Oui, tous les jours", "Oui, sur une clé USB", "Seulement les thèses"],
-					"correcte": "Non, c'est votre responsabilité",
-					"explication": "Vous devez faire vos propres copies de vos cours et mémoires sur des supports externes."
-				},
-				{
-					"question": "Qu'est-ce qu'un logiciel libre ?",
-					"reponses": ["Code source ouvert et modifiable", "Un logiciel gratuit (freeware)", "Un logiciel piraté", "Un logiciel sans virus"],
-					"correcte": "Code source ouvert et modifiable",
-					"explication": "Libre ne veut pas forcément dire gratuit, mais que la 'recette' du logiciel est publique."
-				}
-			]
-		},
-		# 7. Chambre Étudiante
-		"logement_crous": {
-			"requis": {"competence": 15, "credibilite": 15},
-			"recompense": {"competence": 8, "credibilite": 8},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des Résidences Universitaires. Contrôlez la conformité des normes incendie, les règles de vie commune et les procédures légales d'entrée et de sortie des lieux.",
-			"questions": [
-				{
-					"question": "A-t-on le droit d'utiliser un réchaud à gaz ?",
-					"reponses": ["Non, risque incendie", "Oui, pour le café", "Oui, fenêtre ouverte", "Si c'est du camping"],
-					"correcte": "Non, risque incendie",
-					"explication": "Les appareils à flamme nue ou résistance apparente sont strictement interdits en chambre."
-				},
-				{
-					"question": "Le ménage de la chambre est fait par...",
-					"reponses": ["L'étudiant lui-même", "Le personnel CROUS", "Une femme de ménage", "C'est automatique"],
-					"correcte": "L'étudiant lui-même",
-					"explication": "L'entretien des parties privatives est à la charge exclusive du résident."
-				},
-				{
-					"question": "Puis-je changer le barillet de ma porte ?",
-					"reponses": ["Non, interdit", "Oui, pour la sécurité", "Oui, si je donne le double", "Oui, c'est chez moi"],
-					"correcte": "Non, interdit",
-					"explication": "Le personnel doit pouvoir accéder en cas d'urgence technique ou de sécurité."
-				},
-				{
-					"question": "L'état des lieux de sortie est-il obligatoire ?",
-					"reponses": ["Oui, pour récupérer la caution", "Non, je pars juste", "Seulement si c'est sale", "Non, confiance"],
-					"correcte": "Oui, pour récupérer la caution",
-					"explication": "Il permet de vérifier qu'aucune dégradation n'a été commise durant l'année."
-				}
-			]
-		},
-		# 8. Orientation
+		# Starter Tier (10 pts)
 		"orientation": {
 			"requis": {"competence": 10, "credibilite": 10},
-			"recompense": {"competence": 10, "credibilite": 5},
+			"recompense": {"competence": 10, "credibilite": 10},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Service d'Orientation et Insertion. Évaluez la qualité de l'accompagnement des étudiants, la gestion administrative des stages et l'aide à la poursuite d'études.",
+			"description": "Audit des Études. Vérifiez les parcours. [Niveau : Standard]",
 			"questions": [
 				{
-					"question": "Qu'est-ce un Master MEEF ?",
-					"reponses": ["Métiers de l'Enseignement", "Master Économie et Finance", "Mathématiques et Études", "Mécanique des Fluides"],
-					"correcte": "Métiers de l'Enseignement",
-					"explication": "C'est le master dédié à la formation des futurs professeurs (concours CAPES/CRPE)."
+					"question": "Vous voulez devenir prof. Quel Master choisir ?",
+					"reponses": ["Master MEEF", "Master Finance", "Master Recherche", "Master Droit"],
+					"correcte": "Master MEEF",
+					"explication": "C'est le master spécialisé pour préparer les concours de l'enseignement (CAPES, Instit...)."
 				},
 				{
-					"question": "Peut-on faire un stage non obligatoire ?",
-					"reponses": ["Oui, stage facultatif", "Non, interdit", "Oui, sans convention", "Seulement l'été"],
-					"correcte": "Oui, stage facultatif",
-					"explication": "Il est possible de faire des stages volontaires, mais une convention reste obligatoire."
+					"question": "Peut-on faire un stage juste pour découvrir, sans obligation ?",
+					"reponses": ["Oui, c'est un stage facultatif", "Non, interdit", "Oui, sans papiers", "Seulement l'été"],
+					"correcte": "Oui, c'est un stage facultatif",
+					"explication": "On peut faire des stages volontaires, mais il faut quand même une convention signée !"
 				},
 				{
-					"question": "Qu'est-ce que la VAE ?",
-					"reponses": ["Validation des Acquis de l'Expérience", "Validation Annuelle d'Examen", "Vie Associative Étudiante", "Vacances Aux États-Unis"],
-					"correcte": "Validation des Acquis de l'Expérience",
-					"explication": "Cela permet d'obtenir un diplôme grâce à son expérience professionnelle sans suivre les cours."
+					"question": "J'ai travaillé 3 ans, puis-je avoir un diplôme sans suivre les cours ?",
+					"reponses": ["Oui, grâce à la VAE", "Non, impossible", "Il faut payer", "C'est de la triche"],
+					"correcte": "Oui, grâce à la VAE",
+					"explication": "La Validation des Acquis de l'Expérience (VAE) transforme votre travail en diplôme officiel."
 				},
 				{
-					"question": "Quand préparer son orientation Master ?",
-					"reponses": ["Dès la L3 (voire L2)", "Après la licence", "En septembre", "La veille"],
-					"correcte": "Dès la L3 (voire L2)",
-					"explication": "Les sélections en Master se préparent tôt (dossier, notes, stages) durant la Licence."
+					"question": "Quand faut-il préparer son dossier pour le Master ?",
+					"reponses": ["Dès la Licence 3 (L3)", "Après avoir fini", "La veille de la rentrée", "Jamais"],
+					"correcte": "Dès la Licence 3 (L3)",
+					"explication": "Attention aux dates ! Les sélections se font très tôt dans l'année de L3."
+				}
+			]
+		},
+		"salle_de_sport": {
+			"requis": {"competence": 10, "credibilite": 12},
+			"recompense": {"competence": 8, "credibilite": 8},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit du Sport. Vérifiez l'équité. [Niveau : Standard]",
+			"questions": [
+				{
+					"question": "Un ami non inscrit à la fac veut jouer au foot avec vous. Verdict ?",
+					"reponses": ["Interdit (Pas assuré)", "D'accord s'il est fort", "Ok si le prof ne voit pas", "Seulement le gardien"],
+					"correcte": "Interdit (Pas assuré)",
+					"explication": "S'il se blesse, l'université ne le couvrira pas. Seuls les étudiants inscrits ont le droit."
+				},
+				{
+					"question": "Le prof de sport note-t-il seulement la performance ?",
+					"reponses": ["Non, aussi les progrès", "Oui, que le chrono", "Non, que la présence", "C'est au hasard"],
+					"correcte": "Non, aussi les progrès",
+					"explication": "Heureusement, on note aussi votre investissement et votre progression, pas juste si vous êtes un champion."
+				},
+				{
+					"question": "Peut-on privatiser un casier pour toute l'année ?",
+					"reponses": ["Non, on le libère après le cours", "Oui en payant", "Oui avec un cadenas", "C'est réservé aux profs"],
+					"correcte": "Non, on le libère après le cours",
+					"explication": "Il n'y a pas assez de casiers pour tout le monde. Il faut les vider à la fin de la séance."
+				},
+				{
+					"question": "Les équipes de sport U sont-elles mixtes ?",
+					"reponses": ["Oui, c'est encouragé", "Non, jamais", "Seulement au tennis", "Seulement à la danse"],
+					"correcte": "Oui, c'est encouragé",
+					"explication": "Le sport à la fac promeut la mixité garçons/filles dans la plupart des activités."
+				}
+			]
+		},
+		
+		# Mid Tier (25 pts)
+		"bibliotheque": {
+			"requis": {"competence": 20, "credibilite": 25},
+			"recompense": {"competence": 10, "credibilite": 10},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit de la BNU. Les règles de vie. [Niveau : Exigeant]",
+			"questions": [
+				{
+					"question": "Vous avez oublié votre carte étudiante. Pouvez-vous entrer ?",
+					"reponses": ["Non, accès contrôlé", "Oui, avec le sourire", "Oui, en forçant le portique", "En donnant votre nom"],
+					"correcte": "Non, accès contrôlé",
+					"explication": "Sans carte, impossible de passer les portiques de sécurité. Ne l'oubliez jamais !"
+				},
+				{
+					"question": "Peut-on emprunter les gros dictionnaires rouges ?",
+					"reponses": ["Non, consultation sur place", "Oui pour 1h", "Oui avec caution", "Seulement les profs"],
+					"correcte": "Non, consultation sur place",
+					"explication": "Les ouvrages de référence (usuels) doivent rester à la bibliothèque pour que tout le monde puisse les lire."
+				},
+				{
+					"question": "Vous rendez un livre avec 3 jours de retard. Conséquence ?",
+					"reponses": ["3 jours interdits d'emprunt", "3 euros d'amende", "30 euros d'amende", "Rien"],
+					"correcte": "3 jours interdits d'emprunt",
+					"explication": "Pas d'amende en argent, mais une pénalité de temps : vous êtes bloqué pour emprunter."
+				},
+				{
+					"question": "Le téléphone sonne dans la salle de travail. Réaction ?",
+					"reponses": ["Interdit ! Sortez pour répondre", "Répondez doucement", "Envoyez un SMS", "Parlez fort"],
+					"correcte": "Interdit ! Sortez pour répondre",
+					"explication": "Le téléphone est autorisé dans les couloirs, mais interdit dans les salles de lecture."
+				}
+			]
+		},
+		"resto_u": {
+			"requis": {"competence": 25, "credibilite": 20},
+			"recompense": {"competence": 12, "credibilite": 10},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit du Self. Hygiène et paiements. [Niveau : Exigeant]",
+			"questions": [
+				{
+					"question": "Peut-on recharger sa carte Izly avec des pièces au guichet ?",
+					"reponses": ["Non, jamais", "Oui, si on insiste", "Seulement les billets", "Oui, à la borne"],
+					"correcte": "Non, jamais",
+					"explication": "Il n'y a plus de caisse espèces. On recharge par carte bancaire (sur internet ou borne)."
+				},
+				{
+					"question": "Que faire de ses restes de repas ?",
+					"reponses": ["Les trier dans les bonnes poubelles", "Tout jeter en vrac", "Laisser sur la table", "Donner aux oiseaux"],
+					"correcte": "Les trier dans les bonnes poubelles",
+					"explication": "Le tri sélectif est obligatoire : restes alimentaires d'un côté, emballages de l'autre."
+				},
+				{
+					"question": "Manger au Resto U le soir, c'est plus cher ?",
+					"reponses": ["Non, c'est le même tarif", "Oui, majoration nuit", "Seulement le midi", "C'est gratuit"],
+					"correcte": "Non, c'est le même tarif",
+					"explication": "Le tarif étudiant subventionné est valable midi et soir."
+				},
+				{
+					"question": "J'ai ramené ma propre gamelle. Puis-je manger avec mes amis au RU ?",
+					"reponses": ["Souvent oui, c'est toléré", "Strictement interdit", "Oui, il y a des micro-ondes", "Non, question d'hygiène"],
+					"correcte": "Souvent oui, c'est toléré",
+					"explication": "Si vous achetez un petit truc ou s'il y a de la place, c'est généralement accepté."
+				}
+			]
+		},
+		"logement_crous": {
+			"requis": {"competence": 25, "credibilite": 35},
+			"recompense": {"competence": 15, "credibilite": 10},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit des Chambres. Sécurité et ménage. [Niveau : Complexe]",
+			"questions": [
+				{
+					"question": "J'ai acheté un réchaud à gaz pour faire des pâtes. Verdict ?",
+					"reponses": ["Interdit ! Risque d'incendie", "C'est super", "Faut ouvrir la fenêtre", "Seulement le dimanche"],
+					"correcte": "Interdit ! Risque d'incendie",
+					"explication": "C'est la cause n°1 d'incendie. Les appareils de cuisson sont interdits en chambre."
+				},
+				{
+					"question": "Qui doit faire le ménage dans la chambre ?",
+					"reponses": ["L'étudiant lui-même", "Le personnel", "Une femme de ménage", "C'est automatique"],
+					"correcte": "L'étudiant lui-même",
+					"explication": "Vous êtes chez vous : l'entretien de votre chambre est votre responsabilité."
+				},
+				{
+					"question": "Je veux changer la serrure pour être plus sûr. Possible ?",
+					"reponses": ["Non, interdit", "Oui", "Oui si je donne le double", "Oui c'est ma porte"],
+					"correcte": "Non, interdit",
+					"explication": "Le personnel technique doit pouvoir entrer en cas d'urgence (fuite, feu)."
+				},
+				{
+					"question": "Je pars définitivement. L'état des lieux est-il obligatoire ?",
+					"reponses": ["Oui, pour récupérer la caution", "Non, je laisse les clés", "Seulement si c'est sale", "Non"],
+					"correcte": "Oui, pour récupérer la caution",
+					"explication": "C'est le seul moyen de prouver que vous n'avez rien cassé et de récupérer votre argent."
+				}
+			]
+		},
+		
+		# High Tier (45-50 pts)
+		"batiment_informatique": {
+			"requis": {"competence": 45, "credibilite": 35},
+			"recompense": {"competence": 15, "credibilite": 15},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit Informatique. Bonnes pratiques. [Niveau : Expert]",
+			"questions": [
+				{
+					"question": "Est-ce une bonne idée d'avoir le même mot de passe partout ?",
+					"reponses": ["Non, c'est très dangereux", "Oui, pour s'en souvenir", "Oui, si c'est compliqué", "Ça dépend"],
+					"correcte": "Non, c'est très dangereux",
+					"explication": "Si un pirate trouve votre mot de passe, il aura accès à tous vos comptes (mail, banque, fac)."
+				},
+				{
+					"question": "Peut-on manger un sandwich en salle informatique ?",
+					"reponses": ["Non, risque pour le matériel", "Oui, si on fait attention", "Oui, des boissons", "Oui"],
+					"correcte": "Non, risque pour le matériel",
+					"explication": "Les miettes et le soda sont les pires ennemis des claviers."
+				},
+				{
+					"question": "L'université sauvegarde-t-elle mes fichiers personnels ?",
+					"reponses": ["Non, c'est votre responsabilité", "Oui, tous les soirs", "Oui, sur une clé", "Seulement les thèses"],
+					"correcte": "Non, c'est votre responsabilité",
+					"explication": "Si le serveur plante, vous perdez tout. Faites toujours vos propres sauvegardes !"
+				},
+				{
+					"question": "C'est quoi un 'Logiciel Libre' ?",
+					"reponses": ["Un logiciel dont on a la recette (code)", "Un logiciel gratuit", "Un logiciel piraté", "Un logiciel sans virus"],
+					"correcte": "Un logiciel dont on a la recette (code)",
+					"explication": "Cela veut dire que le code de fabrication est ouvert et modifiable par tous."
+				}
+			]
+		},
+		"service_admin": {
+			"requis": {"competence": 40, "credibilite": 45},
+			"recompense": {"competence": 15, "credibilite": 15},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit Administration. Droits et Devoirs. [Niveau : Expert]",
+			"questions": [
+				{
+					"question": "C'est quoi la 'Carte Culture' ?",
+					"reponses": ["Des réductions ciné/musée énormes", "Manger gratuit", "Prendre le bus", "Avoir de bonnes notes"],
+					"correcte": "Des réductions ciné/musée énormes",
+					"explication": "C'est un dispositif génial pour aller au concert ou au musée pour quelques euros seulement."
+				},
+				{
+					"question": "Doit-on encore s'inscrire à la Sécu Étudiante ?",
+					"reponses": ["Non, c'est fini (Régime Général)", "Oui, obligatoire", "Oui, la LMDE", "Seulement les étrangers"],
+					"correcte": "Non, c'est fini (Régime Général)",
+					"explication": "C'est automatique et gratuit, vous restez rattaché au régime de vos parents ou au régime général."
+				},
+				{
+					"question": "C'est quoi une 'U.E. Obligatoire' ?",
+					"reponses": ["Un cours qu'il faut absolument valider", "Un cours optionnel", "Du sport", "Une association"],
+					"correcte": "Un cours qu'il faut absolument valider",
+					"explication": "Si vous ratez cette matière, vous n'aurez pas votre diplôme, même avec une bonne moyenne ailleurs."
+				},
+				{
+					"question": "Voter aux élections étudiantes, c'est obligatoire ?",
+					"reponses": ["Non, mais c'est important", "Oui, sinon amende", "Oui, pour valider l'année", "Seulement en L1"],
+					"correcte": "Non, mais c'est important",
+					"explication": "Ce sont ces élus qui vont défendre vos droits et décider du budget de la fac."
+				}
+			]
+		},
+		"infirmerie": {
+			"requis": {"competence": 40, "credibilite": 50},
+			"recompense": {"competence": 10, "credibilite": 15},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit Médical. Services spécialisés. [Niveau : Expert]",
+			"questions": [
+				{
+					"question": "Je veux maigrir ou grossir. Y a-t-il un nutritionniste ?",
+					"reponses": ["Oui, souvent gratuitement", "Non, c'est payant", "Seulement pour les sportifs", "C'est du luxe"],
+					"correcte": "Oui, souvent gratuitement",
+					"explication": "Les services de santé proposent souvent des consultations diététiques pour aider les étudiants."
+				},
+				{
+					"question": "L'infirmerie donne-t-elle la pilule du lendemain ?",
+					"reponses": ["Oui, gratuit et anonyme", "Non, allez à l'hôpital", "Non, allez à la pharmacie", "Sur ordonnance"],
+					"correcte": "Oui, gratuit et anonyme",
+					"explication": "En cas d'accident, vous pouvez l'obtenir immédiatement à l'infirmerie."
+				},
+				{
+					"question": "Je me suis piqué avec une seringue qui traînait. Que faire ?",
+					"reponses": ["Urgence absolue (Hôpital < 4h)", "Mettre un pansement", "Attendre demain", "Rien"],
+					"correcte": "Urgence absolue (Hôpital < 4h)",
+					"explication": "C'est un Accident d'Exposition au Sang (AES). Il faut un traitement préventif immédiat."
+				},
+				{
+					"question": "Les profs peuvent-ils se faire soigner à l'infirmerie ?",
+					"reponses": ["Non, réservé aux étudiants", "Oui, tout le monde", "Seulement les profs", "Oui"],
+					"correcte": "Non, réservé aux étudiants",
+					"explication": "Ce service est payé par votre CVEC, il est donc exclusivement réservé aux étudiants."
 				}
 			]
 		}
