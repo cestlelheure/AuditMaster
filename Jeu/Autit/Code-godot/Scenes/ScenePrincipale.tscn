@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="Texture2D" uid="uid://dvar38ayei4u0" path="res://Assets/Images/Fonds/FondP.png" id="3_3c2qn"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
-[ext_resource type="Script" uid="uid://di3hxry2bcwer" path="res://Scenes/audio_control.gd" id="4_rok6q"]
-[ext_resource type="Script" uid="uid://jbyjkjhxtcbp" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
+[ext_resource type="Script" path="res://Scenes/audio_control.gd" id="4_rok6q"]
+[ext_resource type="Script" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
 [ext_resource type="Texture2D" uid="uid://c753bueb82o6t" path="res://Assets/Images/Pôles/RU.png" id="6_3epop"]
 [ext_resource type="Texture2D" uid="uid://bvn4xeia61nfd" path="res://Images/IconeSon.png" id="6_7s5k2"]
 [ext_resource type="Texture2D" uid="uid://h3wk0n37k8ng" path="res://Assets/Images/Pôles/Logements.png" id="7_kglot"]
@@ -185,16 +185,17 @@ text = "AIDE"
 
 [node name="PanelAide" type="Panel" parent="FondSceneP/MainBtns/btnHelp"]
 visible = false
+custom_minimum_size = Vector2(600, 350)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -565.0
-offset_top = 162.0
-offset_right = -97.0
-offset_bottom = 424.0
+offset_left = -631.0
+offset_top = 118.0
+offset_right = -31.0
+offset_bottom = 468.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7s5k2")
@@ -205,7 +206,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 112.0
 grow_horizontal = 2
-theme = ExtResource("17_wj60q")
+theme = ExtResource("18_fh0lf")
 theme_override_font_sizes/font_size = 50
 text = "Bulle d'aide"
 horizontal_alignment = 1
@@ -241,16 +242,17 @@ text = "OPTIONS"
 
 [node name="PanelOptions" type="Panel" parent="FondSceneP/MainBtns/btnOptions"]
 visible = false
+custom_minimum_size = Vector2(600, 350)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -4.887
 anchor_top = 5.971
 anchor_right = -4.887
 anchor_bottom = 5.971
-offset_left = -172.29999
-offset_top = -154.492
-offset_right = 395.7
-offset_bottom = 187.508
+offset_left = -188.29999
+offset_top = -158.492
+offset_right = 411.7
+offset_bottom = 191.508
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2pwh4")
@@ -261,7 +263,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 112.0
 grow_horizontal = 2
-theme = ExtResource("17_wj60q")
+theme = ExtResource("18_fh0lf")
 theme_override_font_sizes/font_size = 50
 text = "Options"
 horizontal_alignment = 1
@@ -328,6 +330,7 @@ theme_override_styles/normal = ExtResource("14_3c2qn")
 theme_override_styles/pressed = ExtResource("15_e418u")
 theme_override_styles/hover = ExtResource("14_3c2qn")
 text = "Petit écran"
+alignment = 1
 script = ExtResource("5_6f48g")
 
 [node name="IconeSon" type="TextureRect" parent="FondSceneP/MainBtns/btnOptions/PanelOptions"]
@@ -356,16 +359,17 @@ expand_icon = true
 
 [node name="PanelQuitter" type="Panel" parent="FondSceneP/MainBtns/btnToMenu"]
 visible = false
+custom_minimum_size = Vector2(600, 350)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -752.0
-offset_top = 153.0
-offset_right = -308.0
-offset_bottom = 417.0
+offset_left = -830.0
+offset_top = 110.0
+offset_right = -230.0
+offset_bottom = 460.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
@@ -374,8 +378,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_r6b3u")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 88.0
+offset_top = 9.0
+offset_bottom = 116.0
 grow_horizontal = 2
+theme = ExtResource("18_fh0lf")
 theme_override_font_sizes/font_size = 50
 text = "Quitter"
 horizontal_alignment = 1
@@ -394,6 +400,7 @@ offset_right = 175.0
 offset_bottom = 45.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("17_wj60q")
 theme_override_font_sizes/font_size = 19
 text = "Êtes vous sûr de vouloir quitter ?
 (Aucune donnée ne sera sauvegardée)"
@@ -407,8 +414,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -162.0
-offset_top = -53.0
+offset_top = -60.0
 offset_right = 162.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 80
