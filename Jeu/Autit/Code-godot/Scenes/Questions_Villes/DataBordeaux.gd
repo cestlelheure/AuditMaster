@@ -5,10 +5,8 @@ var data = {
 	"difficulte": "facile",
 	"penalite_qcm": 0, 
 	"batiments": {
-		# --- TIER 1 : Démarrage (Requis 10/10) ---
-		
 		"orientation": {
-			"requis": {"competence": 10, "credibilite": 10},
+			"requis": {"competence": 10, "credibilite": 8},
 			"recompense": {"competence": 15, "credibilite": 10},
 			"penalite": {"competence": -1, "credibilite": -1},
 			"description": "Audit du Service Orientation. Vérifiez que les étudiants sont bien conseillés pour leur avenir. [Niveau : Débutant]",

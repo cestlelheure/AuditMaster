@@ -10,8 +10,8 @@ var data = {
 	"batiments": {
 		# Starter Tier (10 pts)
 		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 10},
-			"recompense": {"competence": 8, "credibilite": 5}, # Gain faible
+			"requis": {"competence": 10, "credibilite": 8},
+			"recompense": {"competence": 8, "credibilite": 5},
 			"penalite": {"competence": -3, "credibilite": -3},
 			"description": "Inspection du Sport. Règles de sécurité pointues. [Niveau : Facile]",
 			"questions": [

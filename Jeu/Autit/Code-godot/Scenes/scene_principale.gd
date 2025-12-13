@@ -323,10 +323,7 @@ func _update_visuel_boutons(comp, cred, vie):
 					btn_node.modulate = Color(1, 1, 1, 1)
 	if not tout_est_fini and PlayerStats.points_de_vie > 0 and nombre_options_jouables == 0:
 		print("SOFT LOCK DÉTECTÉ : Le joueur est bloqué !")
-		if echec_popup:
-			echec_popup.afficher("BLOCAGE TECHNIQUE !\nVous avez de la vie, mais plus assez de ressources pour entrer nulle part.\n\nGAME OVER.")
-		await get_tree().create_timer(4.0).timeout
-		_declencher_game_over()
+		
 
 func _animer_clignotement(btn, nom_btn):
 	var tween = create_tween()

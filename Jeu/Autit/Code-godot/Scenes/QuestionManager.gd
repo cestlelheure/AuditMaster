@@ -13,7 +13,7 @@ var cache_villes_chargees = {}
 var historique_utilisation = [] 
 
 var chemins_villes = {
-	"toulouse": "res://Scenes/Questions_Villes/DataToulouse.gd",
+	"rennes": "res://Scenes/Questions_Villes/DataRennes.gd",
 	"bordeaux": "res://Scenes/Questions_Villes/DataBordeaux.gd",
 	"strasbourg": "res://Scenes/Questions_Villes/DataStrasbourg.gd",
 	"paris": "res://Scenes/Questions_Villes/DataParis.gd",

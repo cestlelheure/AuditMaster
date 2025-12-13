@@ -14,15 +14,11 @@ func _ready():
 	reset_affichages()
 	btn_valider.visible = false
 	
-	# --- 1. CONNEXION DES BOUTONS DE VILLE ---
-	# Attention aux chemins : ContainerPrincipale -> HBoxBouton -> Btn...
-	
 	# Bordeaux (Facile)
 	$ContainerPrincipale/HBoxBouton/BtnBordeaux.pressed.connect(on_ville_choisie.bind("bordeaux"))
 	
-	# Rennes (On va dire Facile -> Toulouse pour l'instant si tu n'as pas DataRennes)
-	# Si tu as créé DataRennes.gd, change "toulouse" par "rennes"
-	$ContainerPrincipale/HBoxBouton/BtnRennes.pressed.connect(on_ville_choisie.bind("toulouse"))
+	#rennes
+	$ContainerPrincipale/HBoxBouton/BtnRennes.pressed.connect(on_ville_choisie.bind("rennes"))
 	
 	# Strasbourg (Moyen)
 	$ContainerPrincipale/HBoxBouton/BtnStrasbourg.pressed.connect(on_ville_choisie.bind("strasbourg"))
@@ -33,12 +29,11 @@ func _ready():
 	# Marseille (Difficile)
 	$ContainerPrincipale/HBoxBouton/BtnMarseille.pressed.connect(on_ville_choisie.bind("marseille"))
 
-	# --- 2. CONNEXION DES BOUTONS MENU ---
 	btn_valider.pressed.connect(_on_btn_valider_pressed)
 	btn_retour.pressed.connect(_on_btn_retour_pressed)
 	# A. Pour tous les boutons de villes (automatique)
 	for bouton in $ContainerPrincipale/HBoxBouton.get_children():
-		if bouton is Control: # Vérifie que c'est un élément d'interface
+		if bouton is Control:
 			bouton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			
 	# B. Pour les boutons isolés
@@ -63,7 +58,6 @@ func on_ville_choisie(ville_id: String):
 	choix_temporaire = ville_id
 	
 	# On affiche la description correspondante
-	# (Note: J'utilise "toulouse" pour le bouton Rennes si tu n'as pas fait le fichier Rennes)
 	match ville_id:
 		"strasbourg":
 			$DescStrasbourg.visible = true
@@ -73,9 +67,6 @@ func on_ville_choisie(ville_id: String):
 			$DescMarseille.visible = true
 		"bordeaux":
 			$DescBordeaux.visible = true
-		"toulouse": 
-			# Si le bouton Rennes envoie "toulouse", on affiche la desc de Rennes (ou Toulouse si tu as renommé)
-			$DescRennes.visible = true 
 		"rennes":
 			$DescRennes.visible = true
 

@@ -7,7 +7,7 @@ var data = {
 	"batiments": {
 		# Tier 1 (10 pts)
 		"resto_u": {
-			"requis": {"competence": 10, "credibilite": 10},
+			"requis": {"competence": 10, "credibilite": 8},
 			"recompense": {"competence": 12, "credibilite": 12},
 			"penalite": {"competence": -1, "credibilite": -1},
 			"description": "Inspection du Resto U. Vérifiez les prix et les paiements. [Niveau : Débutant]",
