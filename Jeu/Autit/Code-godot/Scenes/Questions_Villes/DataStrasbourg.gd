@@ -1,11 +1,8 @@
 # DataStrasbourg.gd
 extends Node
 
-# Données pour le niveau MOYEN (Strasbourg)
-# Progression linéaire.
-
 var data = {
-	"difficulte": "moyen",
+	"difficulte": "facile",
 	"penalite_qcm": -1, 
 	"batiments": {
 		# Starter Tier (10 pts)

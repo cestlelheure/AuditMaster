@@ -174,7 +174,9 @@ func _update_labels_stats(comp: int, cred: int, vie: int) -> void:
 	# On met à jour les textes à l'écran. Les 'if' servent de sécurité pour ne pas faire planter le jeu si un label est manquant.
 	if lbl_stat_comp: lbl_stat_comp.text = "Compétence : " + str(comp)
 	if lbl_stat_cred: lbl_stat_cred.text = "Crédibilité : " + str(cred)
-	if lbl_vie:       lbl_vie.text = "Vies : " + str(vie) + " ❤️"
+	if lbl_vie:
+		# Version ultra-courte : on répète l'emoji autant de fois que nécessaire
+		lbl_vie.text = "❤️ ".repeat(vie)
 
 func afficher_description(id_batiment: String, data: Dictionary) -> void:
 	# On ferme les autres fenêtres pour avoir un affichage propre

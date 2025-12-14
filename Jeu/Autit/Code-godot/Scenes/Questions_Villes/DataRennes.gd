@@ -2,7 +2,7 @@
 extends Node
 
 var data = {
-	"difficulte": "facile",
+	"difficulte": "moyen",
 	"penalite_qcm": 0, 
 	"batiments": {
 		# Tier 1 (10 pts)
