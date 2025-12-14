@@ -48,13 +48,16 @@ func appliquer_bonus_demarrage():
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 
 func modifier_stats(comp_diff: int, cred_diff: int) -> void:
-	# On applique directement les changements (ça gère aussi bien les bonus + que les malus -)
 	competence += comp_diff
 	credibilite += cred_diff
-	# Petite sécurité : on bloque à 0 pour éviter d'avoir des stats négatives bizarres
-	if competence < 0: competence = 0
-	if credibilite < 0: credibilite = 0
-	# On dit à l'interface de se mettre à jour tout de suite
+	
+	# On empêche de descendre en dessous du score de départ
+	if competence < competence_initiale:
+		competence = competence_initiale
+		
+	if credibilite < credibilite_initiale:
+		credibilite = credibilite_initiale
+	
 	emit_signal("stats_updated", competence, credibilite, points_de_vie)
 
 func perdre_vie(montant: int) -> void:
