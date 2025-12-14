@@ -3,14 +3,16 @@ extends Node
 
 var data = {
 	"difficulte": "facile",
-	"penalite_qcm": -1, 
+	"penalite_qcm": -2, 
 	"batiments": {
-		# Starter Tier (10 pts)
+		
+		# --- TIER 1 : ACCESSIBLE À TOUS (Même au Génie avec Cred 8) ---
 		"orientation": {
-			"requis": {"competence": 10, "credibilite": 10},
-			"recompense": {"competence": 10, "credibilite": 10},
+			# J'ai baissé les requis pour que ce soit la première étape facile
+			"requis": {"competence": 5, "credibilite": 5},
+			"recompense": {"competence": 5, "credibilite": 5},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des Études. Vérifiez les parcours. [Niveau : Standard]",
+			"description": "Audit des Études. Vérifiez les parcours. [Niveau : Introduction]",
 			"questions": [
 				{
 					"question": "Vous voulez devenir prof. Quel Master choisir ?",
@@ -39,10 +41,11 @@ var data = {
 			]
 		},
 		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 12},
-			"recompense": {"competence": 8, "credibilite": 8},
+			# Accessible au Génie (Cred 8) de justesse
+			"requis": {"competence": 8, "credibilite": 8},
+			"recompense": {"competence": 5, "credibilite": 8}, # Donne beaucoup de crédibilité pour la suite
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Sport. Vérifiez l'équité. [Niveau : Standard]",
+			"description": "Audit du Sport. Vérifiez l'équité. [Niveau : Facile]",
 			"questions": [
 				{
 					"question": "Un ami non inscrit à la fac veut jouer au foot avec vous. Verdict ?",
@@ -71,44 +74,13 @@ var data = {
 			]
 		},
 		
-		# Mid Tier (25 pts)
-		"bibliotheque": {
-			"requis": {"competence": 20, "credibilite": 25},
-			"recompense": {"competence": 10, "credibilite": 10},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit de la BNU. Les règles de vie. [Niveau : Exigeant]",
-			"questions": [
-				{
-					"question": "Vous avez oublié votre carte étudiante. Pouvez-vous entrer ?",
-					"reponses": ["Non, accès contrôlé", "Oui, avec le sourire", "Oui, en forçant le portique", "En donnant votre nom"],
-					"correcte": "Non, accès contrôlé",
-					"explication": "Sans carte, impossible de passer les portiques de sécurité. Ne l'oubliez jamais !"
-				},
-				{
-					"question": "Peut-on emprunter les gros dictionnaires rouges ?",
-					"reponses": ["Non, consultation sur place", "Oui pour 1h", "Oui avec caution", "Seulement les profs"],
-					"correcte": "Non, consultation sur place",
-					"explication": "Les ouvrages de référence (usuels) doivent rester à la bibliothèque pour que tout le monde puisse les lire."
-				},
-				{
-					"question": "Vous rendez un livre avec 3 jours de retard. Conséquence ?",
-					"reponses": ["3 jours interdits d'emprunt", "3 euros d'amende", "30 euros d'amende", "Rien"],
-					"correcte": "3 jours interdits d'emprunt",
-					"explication": "Pas d'amende en argent, mais une pénalité de temps : vous êtes bloqué pour emprunter."
-				},
-				{
-					"question": "Le téléphone sonne dans la salle de travail. Réaction ?",
-					"reponses": ["Interdit ! Sortez pour répondre", "Répondez doucement", "Envoyez un SMS", "Parlez fort"],
-					"correcte": "Interdit ! Sortez pour répondre",
-					"explication": "Le téléphone est autorisé dans les couloirs, mais interdit dans les salles de lecture."
-				}
-			]
-		},
+		# --- TIER 2 : INTERMÉDIAIRE (Nécessite d'avoir réussi le Tier 1) ---
 		"resto_u": {
-			"requis": {"competence": 25, "credibilite": 20},
-			"recompense": {"competence": 12, "credibilite": 10},
+			# Devient accessible après avoir fait Sport ou Orientation
+			"requis": {"competence": 15, "credibilite": 15},
+			"recompense": {"competence": 8, "credibilite": 8},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Self. Hygiène et paiements. [Niveau : Exigeant]",
+			"description": "Audit du Self. Hygiène et paiements. [Niveau : Moyen]",
 			"questions": [
 				{
 					"question": "Peut-on recharger sa carte Izly avec des pièces au guichet ?",
@@ -136,11 +108,45 @@ var data = {
 				}
 			]
 		},
-		"logement_crous": {
-			"requis": {"competence": 25, "credibilite": 35},
-			"recompense": {"competence": 15, "credibilite": 10},
+		"bibliotheque": {
+			"requis": {"competence": 18, "credibilite": 18},
+			"recompense": {"competence": 10, "credibilite": 10},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des Chambres. Sécurité et ménage. [Niveau : Complexe]",
+			"description": "Audit de la BNU. Les règles de vie. [Niveau : Moyen]",
+			"questions": [
+				{
+					"question": "Vous avez oublié votre carte étudiante. Pouvez-vous entrer ?",
+					"reponses": ["Non, accès contrôlé", "Oui, avec le sourire", "Oui, en forçant le portique", "En donnant votre nom"],
+					"correcte": "Non, accès contrôlé",
+					"explication": "Sans carte, impossible de passer les portiques de sécurité. Ne l'oubliez jamais !"
+				},
+				{
+					"question": "Peut-on emprunter les gros dictionnaires rouges ?",
+					"reponses": ["Non, consultation sur place", "Oui pour 1h", "Oui avec caution", "Seulement les profs"],
+					"correcte": "Non, consultation sur place",
+					"explication": "Les ouvrages de référence (usuels) doivent rester à la bibliothèque pour que tout le monde puisse les lire."
+				},
+				{
+					"question": "Vous rendez un livre avec 3 jours de retard. Conséquence ?",
+					"reponses": ["3 jours interdits d'emprunt", "3 euros d'amende", "30 euros d'amende", "Rien"],
+					"correcte": "3 jours interdits d'emprunt",
+					"explication": "Pas d'amende en argent, mais une pénalité de temps : vous êtes bloqué pour emprunter."
+				},
+				{
+					"question": "Le téléphone sonne dans la salle de travail. Réaction ?",
+					"reponses": ["Interdit ! Sortez pour répondre", "Répondez doucement", "Envoyez un SMS", "Parlez fort"],
+					"correcte": "Interdit ! Sortez pour répondre",
+					"explication": "Le téléphone est autorisé dans les couloirs, mais interdit dans les salles de lecture."
+				}
+			]
+		},
+
+		# --- TIER 3 : AVANCÉ ---
+		"logement_crous": {
+			"requis": {"competence": 25, "credibilite": 22},
+			"recompense": {"competence": 12, "credibilite": 12},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit des Chambres. Sécurité et ménage. [Niveau : Avancé]",
 			"questions": [
 				{
 					"question": "J'ai acheté un réchaud à gaz pour faire des pâtes. Verdict ?",
@@ -168,10 +174,42 @@ var data = {
 				}
 			]
 		},
-		
-		# High Tier (45-50 pts)
+		"infirmerie": {
+			"requis": {"competence": 22, "credibilite": 28},
+			"recompense": {"competence": 12, "credibilite": 12},
+			"penalite": {"competence": -2, "credibilite": -2},
+			"description": "Audit Médical. Services spécialisés. [Niveau : Avancé]",
+			"questions": [
+				{
+					"question": "Je veux maigrir ou grossir. Y a-t-il un nutritionniste ?",
+					"reponses": ["Oui, souvent gratuitement", "Non, c'est payant", "Seulement pour les sportifs", "C'est du luxe"],
+					"correcte": "Oui, souvent gratuitement",
+					"explication": "Les services de santé proposent souvent des consultations diététiques pour aider les étudiants."
+				},
+				{
+					"question": "L'infirmerie donne-t-elle la pilule du lendemain ?",
+					"reponses": ["Oui, gratuit et anonyme", "Non, allez à l'hôpital", "Non, allez à la pharmacie", "Sur ordonnance"],
+					"correcte": "Oui, gratuit et anonyme",
+					"explication": "En cas d'accident, vous pouvez l'obtenir immédiatement à l'infirmerie."
+				},
+				{
+					"question": "Je me suis piqué avec une seringue qui traînait. Que faire ?",
+					"reponses": ["Urgence absolue (Hôpital < 4h)", "Mettre un pansement", "Attendre demain", "Rien"],
+					"correcte": "Urgence absolue (Hôpital < 4h)",
+					"explication": "C'est un Accident d'Exposition au Sang (AES). Il faut un traitement préventif immédiat."
+				},
+				{
+					"question": "Les profs peuvent-ils se faire soigner à l'infirmerie ?",
+					"reponses": ["Non, réservé aux étudiants", "Oui, tout le monde", "Seulement les profs", "Oui"],
+					"correcte": "Non, réservé aux étudiants",
+					"explication": "Ce service est payé par votre CVEC, il est donc exclusivement réservé aux étudiants."
+				}
+			]
+		},
+
+		# --- TIER 4 : LES BOSS (Fin de jeu) ---
 		"batiment_informatique": {
-			"requis": {"competence": 45, "credibilite": 35},
+			"requis": {"competence": 35, "credibilite": 30},
 			"recompense": {"competence": 15, "credibilite": 15},
 			"penalite": {"competence": -2, "credibilite": -2},
 			"description": "Audit Informatique. Bonnes pratiques. [Niveau : Expert]",
@@ -203,7 +241,7 @@ var data = {
 			]
 		},
 		"service_admin": {
-			"requis": {"competence": 40, "credibilite": 45},
+			"requis": {"competence": 30, "credibilite": 35},
 			"recompense": {"competence": 15, "credibilite": 15},
 			"penalite": {"competence": -2, "credibilite": -2},
 			"description": "Audit Administration. Droits et Devoirs. [Niveau : Expert]",
@@ -231,38 +269,6 @@ var data = {
 					"reponses": ["Non, mais c'est important", "Oui, sinon amende", "Oui, pour valider l'année", "Seulement en L1"],
 					"correcte": "Non, mais c'est important",
 					"explication": "Ce sont ces élus qui vont défendre vos droits et décider du budget de la fac."
-				}
-			]
-		},
-		"infirmerie": {
-			"requis": {"competence": 40, "credibilite": 50},
-			"recompense": {"competence": 10, "credibilite": 15},
-			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit Médical. Services spécialisés. [Niveau : Expert]",
-			"questions": [
-				{
-					"question": "Je veux maigrir ou grossir. Y a-t-il un nutritionniste ?",
-					"reponses": ["Oui, souvent gratuitement", "Non, c'est payant", "Seulement pour les sportifs", "C'est du luxe"],
-					"correcte": "Oui, souvent gratuitement",
-					"explication": "Les services de santé proposent souvent des consultations diététiques pour aider les étudiants."
-				},
-				{
-					"question": "L'infirmerie donne-t-elle la pilule du lendemain ?",
-					"reponses": ["Oui, gratuit et anonyme", "Non, allez à l'hôpital", "Non, allez à la pharmacie", "Sur ordonnance"],
-					"correcte": "Oui, gratuit et anonyme",
-					"explication": "En cas d'accident, vous pouvez l'obtenir immédiatement à l'infirmerie."
-				},
-				{
-					"question": "Je me suis piqué avec une seringue qui traînait. Que faire ?",
-					"reponses": ["Urgence absolue (Hôpital < 4h)", "Mettre un pansement", "Attendre demain", "Rien"],
-					"correcte": "Urgence absolue (Hôpital < 4h)",
-					"explication": "C'est un Accident d'Exposition au Sang (AES). Il faut un traitement préventif immédiat."
-				},
-				{
-					"question": "Les profs peuvent-ils se faire soigner à l'infirmerie ?",
-					"reponses": ["Non, réservé aux étudiants", "Oui, tout le monde", "Seulement les profs", "Oui"],
-					"correcte": "Non, réservé aux étudiants",
-					"explication": "Ce service est payé par votre CVEC, il est donc exclusivement réservé aux étudiants."
 				}
 			]
 		}

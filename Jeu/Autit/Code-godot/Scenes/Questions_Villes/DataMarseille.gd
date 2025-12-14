@@ -3,17 +3,21 @@ extends Node
 
 # Données pour le niveau DIFFICILE (Marseille)
 # Pénalité QCM = -2.
+# Pénalités internes aux bâtiments = -3 (Très punitif)
 
 var data = {
 	"difficulte": "difficile",
 	"penalite_qcm": -2, 
 	"batiments": {
-		# Starter Tier (10 pts)
+		
+		# --- TIER 1 : LE SEUL ACCÈS (Début de partie) ---
+		# Requis : Comp 10 / Cred 8. C'est la seule porte d'entrée pour les profils faibles.
+		
 		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 8},
+			"requis": {"competence": 10, "credibilite": 8}, # Accessible au Génie (Cred 8) de justesse
 			"recompense": {"competence": 8, "credibilite": 5},
 			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Inspection du Sport. Règles de sécurité pointues. [Niveau : Facile]",
+			"description": "Inspection du Sport. [Niveau : Facile] Règles de sécurité pointues. Commencez ici.",
 			"questions": [
 				{
 					"question": "Vous jouez au basket hors cours et vous vous cassez la jambe. Qui est responsable ?",
@@ -42,10 +46,10 @@ var data = {
 			]
 		},
 		"orientation": {
-			"requis": {"competence": 10, "credibilite": 12},
+			"requis": {"competence": 10, "credibilite": 12}, # Demande un peu plus de crédibilité que le sport
 			"recompense": {"competence": 10, "credibilite": 5},
 			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Audit des Cursus. Règles techniques. [Niveau : Facile]",
+			"description": "Audit des Cursus. [Niveau : Facile] Règles techniques sur les diplômes.",
 			"questions": [
 				{
 					"question": "Combien de crédits ECTS faut-il pour avoir sa Licence ?",
@@ -74,12 +78,13 @@ var data = {
 			]
 		},
 
-		# Tier 2 (20+ pts) - Ça se corse très vite
+		# --- TIER 2 : LE MILIEU DE PARTIE (Requis 20+) ---
+		
 		"bibliotheque": {
 			"requis": {"competence": 20, "credibilite": 15},
 			"recompense": {"competence": 10, "credibilite": 10},
 			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Audit Droits d'Auteur. Ne trichez pas ! [Niveau : Ardu]",
+			"description": "Audit Droits d'Auteur. [Niveau : Ardu] Ne trichez pas !",
 			"questions": [
 				{
 					"question": "Copier un texte d'internet sans citer l'auteur, c'est...",
@@ -111,7 +116,7 @@ var data = {
 			"requis": {"competence": 20, "credibilite": 20},
 			"recompense": {"competence": 10, "credibilite": 10},
 			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Audit Juridique Logement. Connaissez vos droits. [Niveau : Ardu]",
+			"description": "Audit Juridique Logement. [Niveau : Ardu] Connaissez vos droits.",
 			"questions": [
 				{
 					"question": "Quand récupère-t-on sa caution après le départ ?",
@@ -140,12 +145,13 @@ var data = {
 			]
 		},
 
-		# Tier 3 (30-35 pts)
+		# --- TIER 3 : LE MUR (Requis 30-40) ---
+		
 		"resto_u": {
 			"requis": {"competence": 30, "credibilite": 30},
 			"recompense": {"competence": 10, "credibilite": 10},
 			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Inspection Hygiène Stricte. Températures et règles. [Niveau : Critique]",
+			"description": "Inspection Hygiène Stricte. [Niveau : Critique] Températures et règles.",
 			"questions": [
 				{
 					"question": "À quelle température minimum doit être le plat chaud ?",
@@ -177,7 +183,7 @@ var data = {
 			"requis": {"competence": 40, "credibilite": 30},
 			"recompense": {"competence": 10, "credibilite": 5},
 			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Audit RGPD. Vos données personnelles. [Niveau : Critique]",
+			"description": "Audit RGPD. [Niveau : Critique] Vos données personnelles.",
 			"questions": [
 				{
 					"question": "Une adresse IP, est-ce une donnée personnelle ?",
@@ -206,12 +212,14 @@ var data = {
 			]
 		},
 
-		# Tier 4 (50-55 pts) - Très difficile à atteindre
+		# --- TIER 4 : LE FINAL (Requis 50+) ---
+		# Très difficile à atteindre sans avoir tout réussi avant
+		
 		"infirmerie": {
 			"requis": {"competence": 50, "credibilite": 40},
 			"recompense": {"competence": 10, "credibilite": 15},
 			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Audit Urgences Vitales. Situations graves. [Niveau : Infernal]",
+			"description": "Audit Urgences Vitales. [Niveau : Infernal] Situations graves.",
 			"questions": [
 				{
 					"question": "Où jeter une aiguille usagée (DASRI) ?",
@@ -243,7 +251,7 @@ var data = {
 			"requis": {"competence": 55, "credibilite": 55},
 			"recompense": {"competence": 20, "credibilite": 20},
 			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Le Conseil d'Administration. Le sommet du pouvoir. [Niveau : Infernal]",
+			"description": "Le Conseil d'Administration. [Niveau : Infernal] Le sommet du pouvoir.",
 			"questions": [
 				{
 					"question": "Quelle commission s'occupe de la vie étudiante et sociale ?",

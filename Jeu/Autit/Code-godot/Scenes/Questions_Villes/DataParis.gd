@@ -8,12 +8,15 @@ var data = {
 	"difficulte": "moyen",
 	"penalite_qcm": -1, 
 	"batiments": {
-		# Tier 1 (10 pts)
+		
+		# --- TIER 1 : LE DÉMARRAGE (Accessibles à tous) ---
+		# Requis : Competence <= 10, Credibilite <= 8 (Pour le Génie)
+		
 		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 7},
-			"recompense": {"competence": 8, "credibilite": 8},
+			"requis": {"competence": 10, "credibilite": 7}, # Accessible au Génie (Cred 8)
+			"recompense": {"competence": 8, "credibilite": 8}, # Boost pour la suite
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des Sportifs. Vérifiez les règles spéciales. [Niveau : Standard]",
+			"description": "Audit des Sportifs. [Niveau : Débutant] Commencez par ici pour obtenir vos premiers points.",
 			"questions": [
 				{
 					"question": "Vous contrôlez le dossier d'un athlète olympique. Quel est son statut ?",
@@ -42,12 +45,14 @@ var data = {
 			]
 		},
 		
-		# Tier 2 (20-25 pts)
+		# --- TIER 2 : INTERMÉDIAIRE (Requis 15-20) ---
+		# Accessibles après avoir réussi la Salle de Sport
+		
 		"orientation": {
-			"requis": {"competence": 18, "credibilite": 16},
-			"recompense": {"competence": 10, "credibilite": 8},
+			"requis": {"competence": 15, "credibilite": 12},
+			"recompense": {"competence": 10, "credibilite": 10},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des Diplômes. Vérifiez ce que valent les études. [Niveau : Exigeant]",
+			"description": "Audit des Diplômes. [Niveau : Intermédiaire] Vérifiez ce que valent les études.",
 			"questions": [
 				{
 					"question": "Quelle est la différence entre une Licence et un Bachelor privé ?",
@@ -76,10 +81,10 @@ var data = {
 			]
 		},
 		"bibliotheque": {
-			"requis": {"competence": 25, "credibilite": 25},
+			"requis": {"competence": 20, "credibilite": 20},
 			"recompense": {"competence": 12, "credibilite": 12},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit du Réseau BU. Testez les services avancés. [Niveau : Exigeant]",
+			"description": "Audit du Réseau BU. [Niveau : Intermédiaire] Testez les services avancés.",
 			"questions": [
 				{
 					"question": "Un étudiant cherche un livre qui est dans une autre ville. Que proposez-vous ?",
@@ -108,12 +113,13 @@ var data = {
 			]
 		},
 
-		# Tier 3 (35-40 pts)
+		# --- TIER 3 : AVANCÉ (Requis 25-35) ---
+		
 		"resto_u": {
-			"requis": {"competence": 35, "credibilite": 35},
-			"recompense": {"competence": 10, "credibilite": 10},
+			"requis": {"competence": 25, "credibilite": 25},
+			"recompense": {"competence": 12, "credibilite": 12},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit de gestion du CROUS. Qui gère quoi ? [Niveau : Complexe]",
+			"description": "Audit de gestion du CROUS. [Niveau : Confirmé] Qui gère quoi ?",
 			"questions": [
 				{
 					"question": "C'est quoi le CROUS exactement ?",
@@ -142,10 +148,10 @@ var data = {
 			]
 		},
 		"infirmerie": {
-			"requis": {"competence": 35, "credibilite": 40},
-			"recompense": {"competence": 10, "credibilite": 15},
+			"requis": {"competence": 30, "credibilite": 30},
+			"recompense": {"competence": 15, "credibilite": 15},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit Médical. Les aides spéciales. [Niveau : Difficile]",
+			"description": "Audit Médical. [Niveau : Confirmé] Les aides spéciales.",
 			"questions": [
 				{
 					"question": "C'est quoi le 'Tiers Payant' chez le médecin ?",
@@ -174,10 +180,10 @@ var data = {
 			]
 		},
 		"logement_crous": {
-			"requis": {"competence": 40, "credibilite": 40},
+			"requis": {"competence": 35, "credibilite": 35},
 			"recompense": {"competence": 15, "credibilite": 15},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit des Contrats. Aides et obligations. [Niveau : Difficile]",
+			"description": "Audit des Contrats. [Niveau : Difficile] Aides et obligations.",
 			"questions": [
 				{
 					"question": "L'aide au logement de la CAF s'appelle...",
@@ -206,12 +212,13 @@ var data = {
 			]
 		},
 		
-		# Tier 4 (50 pts) - Expert
+		# --- TIER 4 : EXPERT (Fin de jeu) ---
+
 		"service_admin": {
-			"requis": {"competence": 50, "credibilite": 45},
+			"requis": {"competence": 40, "credibilite": 40},
 			"recompense": {"competence": 20, "credibilite": 20},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit de la Direction. Les règles suprêmes. [Niveau : Expert]",
+			"description": "Audit de la Direction. [Niveau : Expert] Les règles suprêmes.",
 			"questions": [
 				{
 					"question": "C'est quoi les 'MCC' ?",
@@ -240,10 +247,10 @@ var data = {
 			]
 		},
 		"batiment_informatique": {
-			"requis": {"competence": 55, "credibilite": 35},
-			"recompense": {"competence": 20, "credibilite": 5},
+			"requis": {"competence": 45, "credibilite": 35},
+			"recompense": {"competence": 20, "credibilite": 20},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit Cybersécurité. Les pièges du net. [Niveau : Expert]",
+			"description": "Audit Cybersécurité. [Niveau : Expert] Les pièges du net.",
 			"questions": [
 				{
 					"question": "C'est quoi le 'Phishing' (Hameçonnage) ?",
