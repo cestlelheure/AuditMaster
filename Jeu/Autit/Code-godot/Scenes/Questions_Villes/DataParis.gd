@@ -44,7 +44,7 @@ var data = {
 		
 		# Tier 2 (20-25 pts)
 		"orientation": {
-			"requis": {"competence": 18, "credibilite": 18},
+			"requis": {"competence": 18, "credibilite": 16},
 			"recompense": {"competence": 10, "credibilite": 8},
 			"penalite": {"competence": -2, "credibilite": -2},
 			"description": "Audit des Diplômes. Vérifiez ce que valent les études. [Niveau : Exigeant]",

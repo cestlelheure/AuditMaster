@@ -4,6 +4,9 @@ extends TextureRect
 @onready var le_texte: Label = $LblEchec
 @onready var le_bouton: Button = $BtnEchec
 
+#signal
+signal popup_ferme
+
 func _ready():
 	# 1. On se cache au lancement
 	visible = false
@@ -26,3 +29,4 @@ func afficher(message_erreur: String):
 
 func _on_fermer_pressed():
 	visible = false
+	popup_ferme.emit()

@@ -4,7 +4,7 @@ extends Node
 signal stats_updated(competence, credibilite, points_de_vie)
 signal audit_reussi
 var tuto_deja_vu: bool = false
-
+var message_defaite = ""
 # --- DONNÉES DU JOUEUR ---
 # Le compteur vital : si ça tombe à 0, c'est Game Over direct
 var points_de_vie: int = 3

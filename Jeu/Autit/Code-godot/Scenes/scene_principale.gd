@@ -375,7 +375,8 @@ func _update_visuel_boutons(comp, cred, vie):
 		print("SOFT LOCK DÉTECTÉ : Le joueur est bloqué !")
 		if echec_popup:
 			echec_popup.afficher("BLOCAGE TECHNIQUE !\nVous avez de la vie, mais plus assez de ressources pour entrer nulle part.\n\nGAME OVER.")
-		await get_tree().create_timer(4.0).timeout
+			await echec_popup.popup_ferme
+		PlayerStats.message_defaite = "Vous avez perdu a cause du Soft Lock, Vous etes bloque"
 		_declencher_game_over()
 		
 
@@ -437,7 +438,7 @@ func _verifier_etat_partie():
 	var est_mort = false
 	# Condition de DÉFAITE : Si on n'a plus de vie, on lève le drapeau "mort"
 	if PlayerStats.points_de_vie <= 0:
-		print("GAME OVER : Compétence à 0.")
+		PlayerStats.message_defaite = "Vos PV sont a 0"
 		est_mort = true
 	# Si le joueur est mort, on lance la séquence de fin de partie
 	if est_mort:

@@ -755,7 +755,6 @@ text = "Valider
 expand_icon = true
 
 [node name="EchecPopup" type="TextureRect" parent="."]
-visible = false
 layout_mode = 0
 offset_left = 289.0
 offset_top = 203.0
