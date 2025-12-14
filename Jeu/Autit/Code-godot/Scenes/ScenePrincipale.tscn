@@ -458,6 +458,14 @@ offset_right = 661.0
 offset_bottom = 50.0
 text = "Credibilite"
 
+[node name="LblVille" type="Label" parent="FondSceneP"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 86.0
+offset_right = 186.0
+offset_bottom = 113.0
+text = "Ville : "
+
 [node name="LblCompetence" type="Label" parent="FondSceneP"]
 layout_mode = 0
 offset_left = 347.0

@@ -10,7 +10,7 @@ var data = {
 	"batiments": {
 		# Tier 1 (10 pts)
 		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 10},
+			"requis": {"competence": 10, "credibilite": 7},
 			"recompense": {"competence": 8, "credibilite": 8},
 			"penalite": {"competence": -2, "credibilite": -2},
 			"description": "Audit des Sportifs. Vérifiez les règles spéciales. [Niveau : Standard]",

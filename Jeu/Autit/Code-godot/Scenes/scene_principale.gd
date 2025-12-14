@@ -8,6 +8,7 @@ var boutons_cache = {}
 @onready var progress_bar: ProgressBar = $FondSceneP/ProgressBar
 @onready var lbl_stat_comp: Label = $FondSceneP/LblCompetence
 @onready var lbl_stat_cred: Label = $FondSceneP/LblCredibilite
+@onready var lbl_ville = $FondSceneP/LblVille
 @onready var lbl_vie: Label = $FondSceneP/LblPointDeVie
 @onready var panel_tuto: Panel = $PanelTuto
 @onready var lbl_tuto: Label = $PanelTuto/LblExplication
@@ -174,6 +175,8 @@ func _update_labels_stats(comp: int, cred: int, vie: int) -> void:
 	# On met à jour les textes à l'écran. Les 'if' servent de sécurité pour ne pas faire planter le jeu si un label est manquant.
 	if lbl_stat_comp: lbl_stat_comp.text = "Compétence : " + str(comp)
 	if lbl_stat_cred: lbl_stat_cred.text = "Crédibilité : " + str(cred)
+	if lbl_ville:
+		lbl_ville.text = "Ville : " + QuestionManager.ville_choisie.capitalize()
 	if lbl_vie:
 		# Version ultra-courte : on répète l'emoji autant de fois que nécessaire
 		lbl_vie.text = "❤️ ".repeat(vie)
@@ -323,7 +326,7 @@ func _on_btn_valider_final_pressed() -> void:
 	reponse_selectionnee = ""
 #endregion
 
-#region --- 5. VISUEL & ANIMATIONS ---
+#region --- 5. VISUEL & ANIMATIONS ---	
 func _update_visuel_boutons(comp, cred, vie):
 	# Variables pour l'algo de prédiction (Anti-Softlock)
 	var nombre_options_jouables = 0
@@ -459,6 +462,7 @@ func _on_quitter_oui_pressed() -> void:
 	# Si on ne fait pas ça, la prochaine partie commencerait avec les dégâts de l'ancienne !
 	PlayerStats.reset_stats()
 #endregion
+
 #region --- 7. SYSTEME DE TUTORIEL ---
 var etape_tuto = 0
 var textes_tuto = [
