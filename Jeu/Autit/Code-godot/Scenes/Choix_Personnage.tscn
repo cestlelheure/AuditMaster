@@ -58,7 +58,7 @@ il aborde chaque mission avec une précision presque intuitive.
 Son expertise exceptionnelle fait de lui un atout majeur
 pour toute organisation cherchant à optimiser ses processus et
 à atteindre un niveau d’excellence rarement égalé.
-BONUS : Voir les pôles faisables"
+BONUS : Pôles faisables en surbrillance"
 horizontal_alignment = 1
 
 [node name="lblVeteran" type="Label" parent="."]
@@ -77,7 +77,7 @@ situations les plus complexes. Solide, posé et respecté,
 il apporte à chaque mission une expertise mature
 et une vision éprouvée, rassurant immédiatement
 ceux qui font appel à lui.
-BONUS : Barre de confiance ++"
+BONUS : Points de vie ++"
 horizontal_alignment = 1
 
 [node name="lblSocial" type="Label" parent="."]
