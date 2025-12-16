@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bpxm8bimmloqo" path="res://Images/fondChoixPersonnage.jpg" id="2_djyjg"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="3_21cwn"]
 [ext_resource type="FontFile" uid="uid://do83k2nivj05" path="res://Assets/Police/Exo/Exo-Bold.ttf" id="4_nn8p4"]
-[ext_resource type="Theme" uid="uid://dvrd8noj4hnnu" path="res://Scenes/theme_boutonsV2.tres" id="5_djyjg"]
+[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="5_giy4o"]
 
 [node name="Defaite" type="Control"]
 layout_mode = 3
@@ -50,15 +50,15 @@ theme_override_font_sizes/font_size = 32
 text = "Tu as perdu"
 horizontal_alignment = 1
 
-[node name="BtnRetourAcceuil" type="Button" parent="VBoxContainer"]
-layout_mode = 2
-theme = ExtResource("5_djyjg")
-theme_override_fonts/font = ExtResource("4_nn8p4")
-theme_override_font_sizes/font_size = 32
-text = "Retour a l'acceuil"
-
 [node name="LblMessage" type="Label" parent="VBoxContainer"]
 layout_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="BtnRetourAcceuil" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("5_giy4o")
+theme_override_fonts/font = ExtResource("4_nn8p4")
+theme_override_font_sizes/font_size = 32
+text = "Retour a l'acceuil"
