@@ -119,19 +119,28 @@ func configurer_ville_actuelle() -> void:
 				bouton.position = positions[nom_bouton]
 
 func connecter_boutons_audit() -> void:
-	# On s'assure que le cache est vide avant de commencer pour éviter les doublons
-	boutons_cache.clear() 
-	# On parcourt tous les éléments graphiques pour trouver les boutons
+	boutons_cache.clear()
 	for enfant in conteneur_boutons.get_children():
 		if enfant is BaseButton:
-			# Si le bouton n'est pas encore relié au script, on le connecte
+			
+			# --- AJOUT : PRÉPARATION ANIMATION ---
+			# On met le point de pivot au centre du bouton
+			# Sinon, quand on grossit, ça se décale vers le bas-droite
+			enfant.pivot_offset = enfant.size / 2
+			
+			# Connexion du survol (Hover) avec .bind(enfant) pour savoir QUI est survolé
+			if not enfant.mouse_entered.is_connected(_on_bouton_hover):
+				enfant.mouse_entered.connect(_on_bouton_hover.bind(enfant))
+			
+			# Connexion de la sortie de souris (Exit)
+			if not enfant.mouse_exited.is_connected(_on_bouton_exit):
+				enfant.mouse_exited.connect(_on_bouton_exit.bind(enfant))
+
 			if not enfant.pressed.is_connected(_on_batiment_click):
 				enfant.pressed.connect(_on_batiment_click.bind(enfant.name))
-				# Petit bonus UX : le curseur devient une main au survol
 				enfant.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			# OPTIMISATION : On indexe les boutons dans un dictionnaire (Hash Map)
-			# Ça permet de retrouver un bouton instantanément plus tard sans refaire de boucle
-			for nom_batiment_cle in building_map.keys():
+			
+			for nom_batiment_cle in CityData.CONFIG[QuestionManager.ville_choisie]["positions"].keys():
 				if enfant.name.begins_with(nom_batiment_cle):
 					boutons_cache[nom_batiment_cle] = enfant
 					break
@@ -259,6 +268,20 @@ func open_qcm(id_batiment: String) -> void:
 			else:
 				# Utile pour les questions Vrai/Faux où on n'a que 2 choix, on cache les boutons en trop
 				qcm_btns[i].visible = false
+				
+func _on_bouton_hover(btn: BaseButton) -> void:
+	# Si le bouton est désactivé (déjà fait), on ne l'anime pas
+	if btn.disabled: return
+	
+	# On crée un Tween pour animer l'échelle (Scale)
+	var tween = create_tween()
+	# On grossit à 110% (1.1) en 0.1 seconde
+	tween.tween_property(btn, "scale", Vector2(1.1, 1.1), 0.1).set_trans(Tween.TRANS_SINE)
+
+func _on_bouton_exit(btn: BaseButton) -> void:
+	# On remet à la taille normale (1.0)
+	var tween = create_tween()
+	tween.tween_property(btn, "scale", Vector2(1.0, 1.0), 0.1).set_trans(Tween.TRANS_SINE)
 #endregion
 
 #region --- 4. LOGIQUE DU JEU (ACTIONS) ---
@@ -526,3 +549,7 @@ func fin_tutoriel():
 	panel_tuto.visible = false
 	PlayerStats.tuto_deja_vu = true
 #endregion
+
+#aggrandi le bouton quand la souris passe dessus
+func _on_audit_mouse_entered() -> void:
+	pass # Replace with function body.

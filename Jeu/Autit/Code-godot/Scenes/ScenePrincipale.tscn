@@ -68,6 +68,7 @@ script = ExtResource("1_t2pxv")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_acu7q")
+autoplay = true
 bus = &"AmbiantMusic"
 
 [node name="FondSceneP" type="TextureRect" parent="."]
@@ -825,6 +826,7 @@ offset_bottom = 263.0
 theme = ExtResource("12_bv5cm")
 text = "Suivant"
 
+[connection signal="mouse_entered" from="FondSceneP/Control_boutons_audit/Audit CROUS" to="." method="_on_audit_mouse_entered"]
 [connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit CROUS" to="." method="_on_btn_audit_pressed"]
 [connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit BU" to="." method="_on_btn_audit_pressed"]
 [connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit Materiel informatique" to="." method="_on_btn_audit_pressed"]
