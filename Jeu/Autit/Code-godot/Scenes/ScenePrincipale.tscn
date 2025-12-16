@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
 [ext_resource type="Texture2D" uid="uid://c72gyhletvilw" path="res://Assets/Images/Fonds/FondBordeaux.png" id="3_e418u"]
-[ext_resource type="Script" path="res://Scenes/audio_control.gd" id="4_rok6q"]
-[ext_resource type="Script" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
+[ext_resource type="Script" uid="uid://di3hxry2bcwer" path="res://Scenes/audio_control.gd" id="4_rok6q"]
+[ext_resource type="Script" uid="uid://jbyjkjhxtcbp" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
 [ext_resource type="Texture2D" uid="uid://c753bueb82o6t" path="res://Assets/Images/Pôles/RU.png" id="6_3epop"]
 [ext_resource type="Texture2D" uid="uid://bvn4xeia61nfd" path="res://Images/IconeSon.png" id="6_7s5k2"]
 [ext_resource type="Texture2D" uid="uid://h3wk0n37k8ng" path="res://Assets/Images/Pôles/Logements.png" id="7_kglot"]
@@ -601,6 +601,7 @@ text = "Faire le QCM"
 expand_icon = true
 
 [node name="QCM" type="TextureRect" parent="."]
+visible = false
 custom_minimum_size = Vector2(600, 420)
 layout_mode = 1
 anchors_preset = 8
@@ -791,6 +792,7 @@ text = "Valider
 expand_icon = true
 
 [node name="EchecPopup" type="TextureRect" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 289.0
 offset_top = 203.0
