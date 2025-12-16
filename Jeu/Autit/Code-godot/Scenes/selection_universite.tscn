@@ -62,6 +62,7 @@ offset_right = 571.0
 offset_bottom = 299.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 14
 
 [node name="HBoxImages" type="HBoxContainer" parent="ContainerPrincipale"]
 layout_mode = 2
@@ -132,6 +133,7 @@ text = "Université de
 Marseille"
 
 [node name="BtnRetour" type="Button" parent="."]
+custom_minimum_size = Vector2(80, 40)
 layout_mode = 0
 offset_left = 449.0
 offset_top = 579.0
@@ -141,6 +143,7 @@ theme = ExtResource("8_gj3xv")
 text = "Retour"
 
 [node name="BtnValider" type="Button" parent="."]
+custom_minimum_size = Vector2(80, 40)
 layout_mode = 0
 offset_left = 620.0
 offset_top = 580.0
@@ -157,7 +160,7 @@ offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
 theme = ExtResource("10_7ykgc")
-text = "Difficulté : ☆
+text = "Difficulté : Facile
 Université de Strasbourg
 
 Idéale pour les débutants. L'environnement est bienveillant et les dossiers d'audit sont clairs et guidés.
@@ -172,7 +175,7 @@ offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
 theme = ExtResource("10_7ykgc")
-text = "Difficulté : ☆☆
+text = "Difficulté : Facile
 Université de Bordeaux
 
 Le rythme s'accélère. Ici, la théorie ne suffit plus, il faut commencer à faire preuve de rigueur.
@@ -187,7 +190,7 @@ offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
 theme = ExtResource("10_7ykgc")
-text = "Difficulté : ☆☆☆
+text = "Difficulté : Intermédiaire
 Université de Paris
 
 L'exigence monte d'un cran. Les situations d'audit deviennent imprévisibles et demandent une grande capacité d'adaptation.
@@ -202,7 +205,7 @@ offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
 theme = ExtResource("10_7ykgc")
-text = "Difficulté : ☆☆☆☆
+text = "Difficulté : Intermédiaire
 Université de Rennes
 
 Une institution prestigieuse où l'erreur coûte cher. Les standards de notation sont drastiques et la marge de manœuvre est réduite.
@@ -210,14 +213,13 @@ Les inspecteurs ne laissent rien passer : seuls les auditeurs méthodiques et pr
 horizontal_alignment = 1
 
 [node name="DescMarseille" type="Label" parent="."]
-visible = false
 layout_mode = 0
 offset_left = 36.0
 offset_top = 337.0
 offset_right = 1118.0
 offset_bottom = 646.0
 theme = ExtResource("10_7ykgc")
-text = "Difficulté : ☆☆☆☆☆
+text = "Difficulté : Difficile
 Université de Marseille
 
 Le défi ultime. Réputée pour son inflexibilité totale, cette université forme l'élite de l'audit dans la douleur.

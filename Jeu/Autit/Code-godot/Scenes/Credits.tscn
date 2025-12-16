@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://dk4ragvbm7vpq"]
 
-[ext_resource type="Script" uid="uid://bqdekdg7d2g0v" path="res://Scenes/credits.gd" id="1_xbebw"]
+[ext_resource type="Script" path="res://Scenes/credits.gd" id="1_xbebw"]
 [ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="2_xbebw"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="3_7xmno"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="4_uy3b0"]

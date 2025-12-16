@@ -5,45 +5,15 @@ var data = {
 	"difficulte": "facile",
 	"penalite_qcm": 0, 
 	"batiments": {
-		# --- TIER 1 : Démarrage (Requis 10/10) ---
 		
-		"orientation": {
-			"requis": {"competence": 10, "credibilite": 10},
-			"recompense": {"competence": 15, "credibilite": 10},
-			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Audit du Service Orientation. Vérifiez que les étudiants sont bien conseillés pour leur avenir. [Niveau : Débutant]",
-			"questions": [
-				{
-					"question": "Un étudiant part en stage demain mais n'a pas signé sa convention. Que dites-vous ?",
-					"reponses": ["Interdit de partir (Pas d'assurance)", "C'est bon, il la signera après", "Il peut y aller s'il est payé", "Juste un accord oral suffit"],
-					"correcte": "Interdit de partir (Pas d'assurance)",
-					"explication": "Sans convention signée AVANT le début, l'étudiant n'est pas couvert en cas d'accident."
-				},
-				{
-					"question": "Vous vérifiez les dossiers de Césure. À quoi sert ce statut ?",
-					"reponses": ["Faire une pause d'un an utile", "C'est pour redoubler sans payer", "C'est des vacances payées", "Ça sert à arrêter les cours"],
-					"correcte": "Faire une pause d'un an utile",
-					"explication": "La césure permet de suspendre ses études (projet pro ou personnel) tout en restant étudiant."
-				},
-				{
-					"question": "On vous parle des 'Alumni'. Qui devez-vous contacter ?",
-					"reponses": ["Les anciens élèves diplômés", "Les nouveaux inscrits", "Les profs de sport", "Les étudiants étrangers"],
-					"correcte": "Les anciens élèves diplômés",
-					"explication": "Le réseau des anciens (Alumni) est vital pour aider les étudiants à trouver du travail."
-				},
-				{
-					"question": "Le service organise un 'Job Dating'. Quel est le principe ?",
-					"reponses": ["Entretiens d'embauche express", "Rencontres amoureuses", "Cours de cuisine", "Distribution de flyers"],
-					"correcte": "Entretiens d'embauche express",
-					"explication": "Ce sont des sessions rapides pour rencontrer des recruteurs et trouver un stage ou un emploi."
-				}
-			]
-		},
+		# --- TIER 1 : LES MISSIONS DE DÉPART (Accessibles à tous) ---
+		# Requis très bas (Comp <= 10, Cred <= 8) pour que le Génie puisse entrer.
+		
 		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 5},
-			"recompense": {"competence": 10, "credibilite": 15},
+			"requis": {"competence": 8, "credibilite": 5}, # Très facile (Le Génie a 8)
+			"recompense": {"competence": 5, "credibilite": 8}, # Boost la crédibilité pour la suite
 			"penalite": {"competence": -1, "credibilite": -1},
-			"description": "Inspection du Sport. Vérifiez que personne ne se blesse et que le matériel est là. [Niveau : Débutant]",
+			"description": "Inspection du Sport. [Niveau : Débutant] Idéal pour votre première mission. Risque faible.",
 			"questions": [
 				{
 					"question": "Vous contrôlez l'accès à la piscine. Est-ce ouvert aux étudiants ?",
@@ -71,14 +41,47 @@ var data = {
 				}
 			]
 		},
+		"orientation": {
+			"requis": {"competence": 10, "credibilite": 8}, # Accessible de justesse au début
+			"recompense": {"competence": 8, "credibilite": 5},
+			"penalite": {"competence": -1, "credibilite": -1},
+			"description": "Audit du Service Orientation. [Niveau : Facile] Parfait pour gagner de l'expérience rapidement.",
+			"questions": [
+				{
+					"question": "Un étudiant part en stage demain mais n'a pas signé sa convention. Que dites-vous ?",
+					"reponses": ["Interdit de partir (Pas d'assurance)", "C'est bon, il la signera après", "Il peut y aller s'il est payé", "Juste un accord oral suffit"],
+					"correcte": "Interdit de partir (Pas d'assurance)",
+					"explication": "Sans convention signée AVANT le début, l'étudiant n'est pas couvert en cas d'accident."
+				},
+				{
+					"question": "Vous vérifiez les dossiers de Césure. À quoi sert ce statut ?",
+					"reponses": ["Faire une pause d'un an utile", "C'est pour redoubler sans payer", "C'est des vacances payées", "Ça sert à arrêter les cours"],
+					"correcte": "Faire une pause d'un an utile",
+					"explication": "La césure permet de suspendre ses études (projet pro ou personnel) tout en restant étudiant."
+				},
+				{
+					"question": "On vous parle des 'Alumni'. Qui devez-vous contacter ?",
+					"reponses": ["Les anciens élèves diplômés", "Les nouveaux inscrits", "Les profs de sport", "Les étudiants étrangers"],
+					"correcte": "Les anciens élèves diplômés",
+					"explication": "Le réseau des anciens (Alumni) est vital pour aider les étudiants à trouver du travail."
+				},
+				{
+					"question": "Le service organise un 'Job Dating'. Quel est le principe ?",
+					"reponses": ["Entretiens d'embauche express", "Rencontres amoureuses", "Cours de cuisine", "Distribution de flyers"],
+					"correcte": "Entretiens d'embauche express",
+					"explication": "Ce sont des sessions rapides pour rencontrer des recruteurs et trouver un stage ou un emploi."
+				}
+			]
+		},
 
-		# --- TIER 2 : Intermédiaire (Requis 25) ---
+		# --- TIER 2 : MISSIONS INTERMÉDIAIRES (Requis 15-20) ---
+		# Accessibles après avoir réussi le Tier 1
 
 		"resto_u": {
-			"requis": {"competence": 25, "credibilite": 20},
-			"recompense": {"competence": 15, "credibilite": 15},
+			"requis": {"competence": 15, "credibilite": 15},
+			"recompense": {"competence": 10, "credibilite": 10},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Inspection du Resto U. Regardez si les plateaux sont propres et les règles suivies. [Niveau : Intermédiaire]",
+			"description": "Inspection du Resto U. [Niveau : Intermédiaire] Assurez-vous d'avoir fait vos preuves ailleurs avant.",
 			"questions": [
 				{
 					"question": "Vous voyez un étudiant laisser son plateau sur la table. Est-ce conforme ?",
@@ -107,10 +110,10 @@ var data = {
 			]
 		},
 		"bibliotheque": {
-			"requis": {"competence": 20, "credibilite": 25},
-			"recompense": {"competence": 15, "credibilite": 15},
+			"requis": {"competence": 18, "credibilite": 18},
+			"recompense": {"competence": 12, "credibilite": 10},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit de la Bibliothèque. Vérifiez le silence et les emprunts de livres. [Niveau : Intermédiaire]",
+			"description": "Audit de la Bibliothèque. [Niveau : Intermédiaire] Demande de la rigueur et une bonne réputation.",
 			"questions": [
 				{
 					"question": "Un étudiant veut emprunter un livre mais a oublié sa carte. Verdict ?",
@@ -139,10 +142,10 @@ var data = {
 			]
 		},
 		"logement_crous": {
-			"requis": {"competence": 25, "credibilite": 25},
+			"requis": {"competence": 22, "credibilite": 25},
 			"recompense": {"competence": 15, "credibilite": 15},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Visite des Résidences. Vérifiez qu'il n'y a pas d'infraction dans les chambres. [Niveau : Intermédiaire]",
+			"description": "Visite des Résidences. [Niveau : Confirmé] Attention, cette zone demande de l'expérience.",
 			"questions": [
 				{
 					"question": "Vous entendez un chien aboyer dans une chambre. Est-ce autorisé ?",
@@ -171,45 +174,13 @@ var data = {
 			]
 		},
 
-		# --- TIER 3 : Avancé (Requis 40+) ---
-
-		"infirmerie": {
-			"requis": {"competence": 40, "credibilite": 40},
-			"recompense": {"competence": 10, "credibilite": 10},
-			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Audit du Service Santé. Vérifiez que les soins sont accessibles à tous. [Niveau : Avancé]",
-			"questions": [
-				{
-					"question": "Une étudiante demande une contraception. Est-ce payant ?",
-					"reponses": ["Non, c'est gratuit ici", "Oui, comme à la pharmacie", "Seulement si elle est boursière", "On ne fait pas ça"],
-					"correcte": "Non, c'est gratuit ici",
-					"explication": "L'infirmerie distribue gratuitement préservatifs, pilules d'urgence et autres contraceptifs."
-				},
-				{
-					"question": "Peut-on se faire vacciner à l'infirmerie de la fac ?",
-					"reponses": ["Oui, c'est possible", "Non, interdit", "Seulement contre la grippe", "Il faut aller à l'hôpital"],
-					"correcte": "Oui, c'est possible",
-					"explication": "Le service de santé peut effectuer les rappels de vaccins obligatoires."
-				},
-				{
-					"question": "Un étudiant a raté un partiel car il était malade. Qui fait le justificatif ?",
-					"reponses": ["Le médecin (Certificat)", "L'infirmière", "Ses parents", "Lui-même"],
-					"correcte": "Le médecin (Certificat)",
-					"explication": "Seul un médecin peut rédiger un certificat médical valable pour l'administration."
-				},
-				{
-					"question": "Un étudiant a mal aux dents. Y a-t-il un dentiste ici ?",
-					"reponses": ["Rarement, on vous orientera ailleurs", "Oui, toujours", "C'est obligatoire", "Jamais de la vie"],
-					"correcte": "Rarement, on vous orientera ailleurs",
-					"explication": "Les SSU ont rarement des dentistes, mais ils ont des adresses de partenaires."
-				}
-			]
-		},
+		# --- TIER 3 : LES EXPERTS (Fin de partie) ---
+		
 		"batiment_informatique": {
-			"requis": {"competence": 45, "credibilite": 35},
-			"recompense": {"competence": 15, "credibilite": 10},
+			"requis": {"competence": 30, "credibilite": 30},
+			"recompense": {"competence": 15, "credibilite": 15},
 			"penalite": {"competence": -2, "credibilite": -2},
-			"description": "Audit Informatique. Testez si les étudiants protègent bien leurs données. [Niveau : Avancé]",
+			"description": "Audit Informatique. [Niveau : Expert] Testez si les étudiants protègent bien leurs données.",
 			"questions": [
 				{
 					"question": "Vous trouvez une clé USB par terre. Que faites-vous ?",
@@ -238,10 +209,10 @@ var data = {
 			]
 		},
 		"service_admin": {
-			"requis": {"competence": 40, "credibilite": 45},
+			"requis": {"competence": 35, "credibilite": 35},
 			"recompense": {"competence": 20, "credibilite": 20},
 			"penalite": {"competence": -3, "credibilite": -3},
-			"description": "Audit Administratif. Vérifiez que l'argent et les papiers sont bien gérés. [Niveau : Avancé]",
+			"description": "Audit Administratif. [Niveau : Expert] Vérifiez la gestion financière. Ne vous trompez pas.",
 			"questions": [
 				{
 					"question": "Un étudiant a perdu sa carte Izly. Que doit-il faire tout de suite ?",
@@ -266,6 +237,38 @@ var data = {
 					"reponses": ["Le Jury d'examen", "Le prof tout seul", "L'ordinateur", "Le délégué de classe"],
 					"correcte": "Le Jury d'examen",
 					"explication": "Les notes ne sont officielles qu'après la délibération du Jury souverain."
+				}
+			]
+		},
+		"infirmerie": {
+			"requis": {"competence": 40, "credibilite": 40},
+			"recompense": {"competence": 10, "credibilite": 10},
+			"penalite": {"competence": -3, "credibilite": -3},
+			"description": "Audit du Service Santé. [Niveau : Ultime] Le bâtiment le plus sensible du campus.",
+			"questions": [
+				{
+					"question": "Une étudiante demande une contraception. Est-ce payant ?",
+					"reponses": ["Non, c'est gratuit ici", "Oui, comme à la pharmacie", "Seulement si elle est boursière", "On ne fait pas ça"],
+					"correcte": "Non, c'est gratuit ici",
+					"explication": "L'infirmerie distribue gratuitement préservatifs, pilules d'urgence et autres contraceptifs."
+				},
+				{
+					"question": "Peut-on se faire vacciner à l'infirmerie de la fac ?",
+					"reponses": ["Oui, c'est possible", "Non, interdit", "Seulement contre la grippe", "Il faut aller à l'hôpital"],
+					"correcte": "Oui, c'est possible",
+					"explication": "Le service de santé peut effectuer les rappels de vaccins obligatoires."
+				},
+				{
+					"question": "Un étudiant a raté un partiel car il était malade. Qui fait le justificatif ?",
+					"reponses": ["Le médecin (Certificat)", "L'infirmière", "Ses parents", "Lui-même"],
+					"correcte": "Le médecin (Certificat)",
+					"explication": "Seul un médecin peut rédiger un certificat médical valable pour l'administration."
+				},
+				{
+					"question": "Un étudiant a mal aux dents. Y a-t-il un dentiste ici ?",
+					"reponses": ["Rarement, on vous orientera ailleurs", "Oui, toujours", "C'est obligatoire", "Jamais de la vie"],
+					"correcte": "Rarement, on vous orientera ailleurs",
+					"explication": "Les SSU ont rarement des dentistes, mais ils ont des adresses de partenaires."
 				}
 			]
 		}
