@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bpxm8bimmloqo" path="res://Images/fondChoixPersonnage.jpg" id="3_khno0"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="4_1h2l8"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="5_1h2l8"]
+[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="5_rcc3w"]
 [ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="6_harnp"]
-[ext_resource type="Theme" uid="uid://dvrd8noj4hnnu" path="res://Scenes/theme_boutonsV2.tres" id="6_rcc3w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hh4v6"]
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
@@ -111,7 +111,7 @@ offset_top = -53.0
 offset_right = 125.0
 grow_horizontal = 2
 grow_vertical = 0
-theme = ExtResource("6_rcc3w")
+theme = ExtResource("5_rcc3w")
 theme_override_font_sizes/font_size = 32
 text = "Retourner au menu"
 expand_icon = true
