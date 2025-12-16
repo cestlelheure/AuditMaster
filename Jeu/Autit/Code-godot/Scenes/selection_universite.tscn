@@ -133,6 +133,7 @@ text = "Université de
 Marseille"
 
 [node name="BtnRetour" type="Button" parent="."]
+custom_minimum_size = Vector2(80, 40)
 layout_mode = 0
 offset_left = 449.0
 offset_top = 579.0
@@ -142,6 +143,7 @@ theme = ExtResource("8_gj3xv")
 text = "Retour"
 
 [node name="BtnValider" type="Button" parent="."]
+custom_minimum_size = Vector2(80, 40)
 layout_mode = 0
 offset_left = 620.0
 offset_top = 580.0

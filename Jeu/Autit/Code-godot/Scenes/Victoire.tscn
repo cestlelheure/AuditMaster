@@ -1,11 +1,12 @@
-[gd_scene load_steps=8 format=3 uid="uid://b3gb6x5syjy3w"]
+[gd_scene load_steps=9 format=3 uid="uid://b3gb6x5syjy3w"]
 
 [ext_resource type="VideoStream" uid="uid://6bux3cgpddx8" path="res://Assets/Video/Video_Victoire.ogv" id="1_jxr4d"]
 [ext_resource type="Script" uid="uid://bn5sxk31qs6ou" path="res://Scenes/victoire.gd" id="1_ocr03"]
 [ext_resource type="Texture2D" uid="uid://bpxm8bimmloqo" path="res://Images/fondChoixPersonnage.jpg" id="3_khno0"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="4_1h2l8"]
-[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="5_rcc3w"]
+[ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="5_1h2l8"]
 [ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="6_harnp"]
+[ext_resource type="Theme" uid="uid://dvrd8noj4hnnu" path="res://Scenes/theme_boutonsV2.tres" id="6_rcc3w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hh4v6"]
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
@@ -73,6 +74,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 88.0
 grow_horizontal = 2
+theme = ExtResource("4_1h2l8")
 theme_override_font_sizes/font_size = 32
 text = "VICTOIRE !"
 horizontal_alignment = 1
@@ -91,6 +93,7 @@ offset_right = 175.0
 offset_bottom = 45.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("5_1h2l8")
 theme_override_font_sizes/font_size = 19
 text = "Bravo, vous avez réalisé l'audit de l'université
  de strasbourg avec succès !"
@@ -108,7 +111,7 @@ offset_top = -53.0
 offset_right = 125.0
 grow_horizontal = 2
 grow_vertical = 0
-theme = ExtResource("5_rcc3w")
+theme = ExtResource("6_rcc3w")
 theme_override_font_sizes/font_size = 32
 text = "Retourner au menu"
 expand_icon = true
