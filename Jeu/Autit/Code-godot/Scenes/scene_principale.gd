@@ -638,9 +638,8 @@ func demarrer_tutoriel() -> void:
 		btn_tuto.pressed.connect(_on_tuto_suivant_pressed)
 	else:
 		print("ERREUR : Le bouton 'BtnSuivant' du tutoriel est introuvable !")
-	changer_etat_boutons_jeu(false)	
+	changer_etat_boutons_jeu(false)
 	afficher_etape_tuto()
-	reset_affichage()
 
 func afficher_etape_tuto() -> void:
 	if tween_tuto: tween_tuto.kill()
@@ -676,4 +675,5 @@ func fin_tutoriel() -> void:
 	reset_couleurs_tuto()
 	panel_tuto.visible = false
 	PlayerStats.tuto_deja_vu = true
+	reset_affichage()
 #endregion
