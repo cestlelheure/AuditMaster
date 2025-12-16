@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqdekdg7d2g0v" path="res://Scenes/credits.gd" id="1_xbebw"]
 [ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="2_xbebw"]
-[ext_resource type="Theme" path="res://Scenes/PoliceLabels.tres" id="3_7xmno"]
+[ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="3_7xmno"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="4_uy3b0"]
 
 [sub_resource type="Gradient" id="Gradient_msqbs"]
@@ -76,8 +76,8 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -466.5
 offset_top = 276.0
-offset_right = 466.5
-offset_bottom = 2423.0
+offset_right = 613.5
+offset_bottom = 2715.0
 grow_horizontal = 2
 grow_vertical = 2
 
