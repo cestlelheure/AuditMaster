@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=33 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
@@ -21,7 +21,6 @@
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="17_wj60q"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="18_fh0lf"]
 [ext_resource type="Script" uid="uid://cymvrglnk3c4m" path="res://Scenes/echec_popup.gd" id="19_jol01"]
-[ext_resource type="Theme" uid="uid://dvrd8noj4hnnu" path="res://Scenes/theme_boutonsV2.tres" id="22_e418u"]
 [ext_resource type="AudioStream" uid="uid://bdbxv141m4cq3" path="res://Assets/Sounds/SoundPOP.mp3" id="23_rx734"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s5k2"]
@@ -221,6 +220,7 @@ theme_override_font_sizes/font_size = 20
 text = "AIDE"
 
 [node name="PanelAide" type="Panel" parent="FondSceneP/MainBtns/btnHelp"]
+visible = false
 custom_minimum_size = Vector2(600, 350)
 layout_mode = 1
 anchors_preset = 8
@@ -492,6 +492,7 @@ grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_e418u")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="FondSceneP/HUD/ContainerInfos"]
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 theme_override_constants/separation = 30
 alignment = 1
@@ -600,7 +601,6 @@ text = "Faire le QCM"
 expand_icon = true
 
 [node name="QCM" type="TextureRect" parent="."]
-visible = false
 custom_minimum_size = Vector2(600, 420)
 layout_mode = 1
 anchors_preset = 8
@@ -791,7 +791,6 @@ text = "Valider
 expand_icon = true
 
 [node name="EchecPopup" type="TextureRect" parent="."]
-visible = false
 layout_mode = 0
 offset_left = 289.0
 offset_top = 203.0
@@ -820,7 +819,7 @@ offset_left = 214.0
 offset_top = 218.0
 offset_right = 372.0
 offset_bottom = 256.0
-theme = ExtResource("22_e418u")
+theme = ExtResource("12_bv5cm")
 text = "Fermer"
 
 [node name="PanelTuto" type="Panel" parent="."]
