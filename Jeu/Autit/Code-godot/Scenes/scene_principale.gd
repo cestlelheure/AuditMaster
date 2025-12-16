@@ -249,6 +249,8 @@ func reset_affichage() -> void:
 			else:
 				# Cas rare : s'il est déjà presque invisible, on le cache direct
 				item.visible = false
+	changer_etat_boutons_jeu(true)
+
 
 ## Ouvre un panneau cible avec une animation d'apparition.
 ## [param target_panel]: Le Panel à afficher.
@@ -256,7 +258,17 @@ func open_panel(target_panel: Panel) -> void:
 	if target_panel.visible: return
 	reset_affichage()
 	animer_ouverture_popup(target_panel)
-
+	changer_etat_boutons_jeu(false)
+func changer_etat_boutons_jeu(actif: bool) -> void:
+	#C'est pour bloquer tous les bouttons qui sont dans le background
+	for bouton in conteneur_boutons.get_children():
+		if bouton is BaseButton:
+			bouton.disabled = not actif
+	$FondSceneP/MainBtns/btnHelp.disabled = not actif
+	$FondSceneP/MainBtns/btnOptions.disabled = not actif
+	$FondSceneP/MainBtns/btnToMenu.disabled = not actif
+	
+	
 ## Affiche la fiche descriptive d'un bâtiment (pré-QCM).
 func afficher_description(id_batiment: String, data: Dictionary) -> void:
 	reset_affichage()
@@ -269,6 +281,7 @@ func afficher_description(id_batiment: String, data: Dictionary) -> void:
 		
 		lbl_titre.text = "Audit : " + id_batiment.capitalize().replace("_", " ")
 		lbl_desc.text = data.get("description", "Aucune description disponible.")
+	changer_etat_boutons_jeu(false)
 
 ## Prépare et affiche le QCM pour le bâtiment donné.
 func open_qcm(id_batiment: String) -> void:
