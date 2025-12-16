@@ -1,10 +1,10 @@
 [gd_scene load_steps=30 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
-[ext_resource type="Texture2D" uid="uid://dvar38ayei4u0" path="res://Assets/Images/Fonds/FondP.png" id="3_3c2qn"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
-[ext_resource type="Script" path="res://Scenes/audio_control.gd" id="4_rok6q"]
-[ext_resource type="Script" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
+[ext_resource type="Texture2D" uid="uid://c72gyhletvilw" path="res://Assets/Images/Fonds/FondBordeaux.png" id="3_e418u"]
+[ext_resource type="Script" uid="uid://di3hxry2bcwer" path="res://Scenes/audio_control.gd" id="4_rok6q"]
+[ext_resource type="Script" uid="uid://jbyjkjhxtcbp" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
 [ext_resource type="Texture2D" uid="uid://c753bueb82o6t" path="res://Assets/Images/Pôles/RU.png" id="6_3epop"]
 [ext_resource type="Texture2D" uid="uid://bvn4xeia61nfd" path="res://Images/IconeSon.png" id="6_7s5k2"]
 [ext_resource type="Texture2D" uid="uid://h3wk0n37k8ng" path="res://Assets/Images/Pôles/Logements.png" id="7_kglot"]
@@ -77,7 +77,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_3c2qn")
+texture = ExtResource("3_e418u")
 expand_mode = 2
 
 [node name="Control_boutons_audit" type="Control" parent="FondSceneP"]
@@ -86,10 +86,10 @@ anchors_preset = 0
 
 [node name="Audit CROUS" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
-offset_left = 530.0
-offset_top = 445.0
-offset_right = 691.0
-offset_bottom = 593.0
+offset_left = 390.0
+offset_top = 110.0
+offset_right = 551.0
+offset_bottom = 258.0
 texture_normal = ExtResource("7_kglot")
 ignore_texture_size = true
 stretch_mode = 5
@@ -98,70 +98,70 @@ stretch_mode = 5
 light_mask = 2
 visibility_layer = 2
 layout_mode = 0
-offset_left = 387.0
-offset_top = 98.0
-offset_right = 548.0
-offset_bottom = 246.0
+offset_left = 279.0
+offset_top = 195.0
+offset_right = 440.0
+offset_bottom = 343.0
 texture_normal = ExtResource("8_fm3rw")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Audit Materiel informatique" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
-offset_left = 172.0
-offset_top = 316.0
-offset_right = 333.0
-offset_bottom = 464.0
+offset_left = 915.0
+offset_top = 52.0
+offset_right = 1076.0
+offset_bottom = 200.0
 texture_normal = ExtResource("9_bv5cm")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Audit RU" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
-offset_left = 56.0
-offset_top = 145.0
-offset_right = 217.0
-offset_bottom = 293.0
+offset_left = 746.0
+offset_top = 506.0
+offset_right = 907.0
+offset_bottom = 654.0
 texture_normal = ExtResource("6_3epop")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Audit orientation-insertion pro" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
-offset_left = 862.0
-offset_top = 522.0
-offset_right = 1023.0
-offset_bottom = 670.0
+offset_left = 20.0
+offset_top = 527.0
+offset_right = 181.0
+offset_bottom = 675.0
 texture_normal = ExtResource("10_wj60q")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Audit santé" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
-offset_left = 852.0
-offset_top = 153.0
-offset_right = 1013.0
-offset_bottom = 301.0
+offset_left = 755.0
+offset_top = 234.0
+offset_right = 916.0
+offset_bottom = 382.0
 texture_normal = ExtResource("11_fh0lf")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Audit services admins" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
-offset_left = 925.0
-offset_top = 60.0
-offset_right = 1086.0
-offset_bottom = 208.0
+offset_left = 632.0
+offset_top = 340.0
+offset_right = 793.0
+offset_bottom = 488.0
 texture_normal = ExtResource("12_jol01")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Audit SUAPS" type="TextureButton" parent="FondSceneP/Control_boutons_audit"]
 layout_mode = 0
-offset_left = 282.0
-offset_top = 204.0
-offset_right = 443.0
-offset_bottom = 352.0
+offset_left = 44.0
+offset_top = 157.0
+offset_right = 205.0
+offset_bottom = 305.0
 texture_normal = ExtResource("13_qasy3")
 ignore_texture_size = true
 stretch_mode = 5

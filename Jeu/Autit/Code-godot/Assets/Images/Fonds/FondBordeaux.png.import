@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvar38ayei4u0"
-path="res://.godot/imported/FondP.png-d562abdca7b533a0d08285448138f0c0.ctex"
+uid="uid://c72gyhletvilw"
+path="res://.godot/imported/FondBordeaux.png-dd7e7a7bf5fc814bc1d0c986f5aa8030.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Images/Fonds/FondP.png"
-dest_files=["res://.godot/imported/FondP.png-d562abdca7b533a0d08285448138f0c0.ctex"]
+source_file="res://Assets/Images/Fonds/FondBordeaux.png"
+dest_files=["res://.godot/imported/FondBordeaux.png-dd7e7a7bf5fc814bc1d0c986f5aa8030.ctex"]
 
 [params]
 

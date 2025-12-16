@@ -67,7 +67,7 @@ var building_map = {
 
 #region --- 2. INITIALISATION & CONNEXIONS ---
 func _ready() -> void:
-	# On applique les bonus de stats selon le personnage choisi (ex: +5 competence pour l'Expert)
+	# On applique les bonus de stats selon le personnage choisi
 	PlayerStats.appliquer_bonus_demarrage()
 	# Connexion des signaux : permet à l'interface de se mettre à jour toute seule 
 	# dès que les stats changent dans le script global (PlayerStats)
@@ -92,6 +92,31 @@ func _ready() -> void:
 		demarrer_tutoriel()
 	else:
 		panel_tuto.visible = false
+		
+	configurer_ville_actuelle()
+
+func configurer_ville_actuelle() -> void:
+	var ville = QuestionManager.ville_choisie
+	
+	# On accède à la constante CONFIG de notre nouveau fichier CityData
+	if not CityData.CONFIG.has(ville):
+		print("Attention : Aucune configuration (fond/positions) pour ", ville)
+		return
+
+	var config = CityData.CONFIG[ville]
+
+	# 1. Changer le fond
+	if config.has("fond"):
+		$FondSceneP.texture = load(config["fond"])
+
+	# 2. Changer les positions des boutons
+	if config.has("positions"):
+		var positions = config["positions"]
+		for nom_bouton in positions.keys():
+			# On cherche le bouton dans la scène
+			var bouton = conteneur_boutons.get_node_or_null(nom_bouton)
+			if bouton:
+				bouton.position = positions[nom_bouton]
 
 func connecter_boutons_audit() -> void:
 	# On s'assure que le cache est vide avant de commencer pour éviter les doublons
