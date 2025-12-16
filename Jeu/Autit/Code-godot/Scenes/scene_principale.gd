@@ -606,7 +606,6 @@ var steps_tuto: Array = []
 func demarrer_tutoriel() -> void:
 	panel_tuto.visible = true
 	etape_tuto = 0
-	
 	steps_tuto = [
 		{
 			"text": "Bienvenue, nouvelle recrue !\nJe suis votre superviseur. Votre objectif ? Auditer tout le campus sans vous faire virer.",
@@ -633,15 +632,15 @@ func demarrer_tutoriel() -> void:
 			"target": null
 		}
 	]
-
 	if btn_tuto:
 		if btn_tuto.pressed.is_connected(_on_tuto_suivant_pressed):
 			btn_tuto.pressed.disconnect(_on_tuto_suivant_pressed)
 		btn_tuto.pressed.connect(_on_tuto_suivant_pressed)
 	else:
 		print("ERREUR : Le bouton 'BtnSuivant' du tutoriel est introuvable !")
-	
+	changer_etat_boutons_jeu(false)	
 	afficher_etape_tuto()
+	reset_affichage()
 
 func afficher_etape_tuto() -> void:
 	if tween_tuto: tween_tuto.kill()
