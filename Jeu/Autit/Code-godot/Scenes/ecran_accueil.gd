@@ -8,7 +8,7 @@ extends Control
 
 @onready var panel_quitter: Panel = $PanelQuitter
 @onready var main_btns: Control = $btnsAcc # On met Control pour accepter HBox ou VBox
-@onready var fond: TextureRect = $Fond
+#@onready var fond: TextureRect = $Fond
 
 # Nouveaux nœuds à ajouter dans ta scène si ce n'est pas fait :
 @onready var anim_player: AnimationPlayer = $AnimationPlayer

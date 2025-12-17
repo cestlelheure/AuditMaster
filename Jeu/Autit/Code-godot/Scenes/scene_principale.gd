@@ -51,7 +51,7 @@ var active_tweens: Dictionary = {}
 @onready var panel_aide: Panel = $FondSceneP/MainBtns/btnHelp/PanelAide
 @onready var panel_options: Panel = $FondSceneP/MainBtns/btnOptions/PanelOptions
 @onready var panel_quitter: Panel = $FondSceneP/MainBtns/btnToMenu/PanelQuitter
-@onready var pnl_realisation_audit: Panel = $PnlRealisationAudit
+#@onready var pnl_realisation_audit: Panel = $PnlRealisationAudit
 
 # --- Description Audit (Popup) ---
 @onready var desc_audit: TextureRect = $DescAudit
@@ -125,7 +125,7 @@ func _ready() -> void:
 	_update_progress_logic()
 	_update_visuel_boutons(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
 	_update_labels_stats(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
-	
+	lbl_ville.text = QuestionManager.ville_choisie
 	# Gestion du tutoriel (Première fois uniquement)
 	if has_node("PanelTuto/BtnSuivant"):
 		if not btn_tuto.pressed.is_connected(_on_tuto_suivant_pressed):
@@ -237,7 +237,7 @@ func connecter_boutons_menu() -> void:
 ## Ferme toutes les fenêtres superposées (Popups, Menus).
 ## Appelé avant d'ouvrir une nouvelle fenêtre pour éviter les superpositions.
 func reset_affichage() -> void:
-	var overlays: Array[Control] = [panel_aide, panel_options, panel_quitter, pnl_realisation_audit, qcm, desc_audit]
+	var overlays: Array[Control] = [panel_aide, panel_options, panel_quitter, qcm, desc_audit]
 	
 	for item in overlays:
 		# Si l'élément est visible, on l'anime pour le fermer
