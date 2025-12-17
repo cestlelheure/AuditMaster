@@ -55,7 +55,7 @@ var active_tweens: Dictionary = {}
 
 # --- Description Audit (Popup) ---
 @onready var desc_audit: TextureRect = $DescAudit
-@onready var btn_go_qcm: Button = $DescAudit/HBoxBtnsDescriptionAudit/BtnGoQCM
+@onready var btn_go_qcm: Button = $DescAudit/HBoxBtnsDescriptionAudit/btnGoQCM
 @onready var btn_retour_desc: Button = $DescAudit/HBoxBtnsDescriptionAudit/btnRetourEcranP
 @onready var lbl_desc_titre: Label = $DescAudit/lbl_title_audit
 @onready var lbl_desc_texte: Label = $DescAudit/lbl_desc_audit
@@ -198,37 +198,37 @@ func connecter_boutons_reponse() -> void:
 
 ## Connecte les boutons des menus (Aide, Options, Quitter).
 func connecter_boutons_menu() -> void:
+	# Références aux boutons
+	var btn_aide = $FondSceneP/MainBtns/btnHelp
+	var btn_opt = $FondSceneP/MainBtns/btnOptions
+	var btn_quit = $FondSceneP/MainBtns/btnToMenu
+	
+	# --- 1. AJOUT DES ANIMATIONS (NOUVEAU) ---
+	_ajouter_anim_survol(btn_aide)
+	_ajouter_anim_survol(btn_opt)
+	_ajouter_anim_survol(btn_quit)
+	
+	# --- 2. CONNEXIONS CLASSIQUES (EXISTANT) ---
+	
 	# Menu Aide
-	if has_node("FondSceneP/MainBtns/btnHelp"):
-		$FondSceneP/MainBtns/btnHelp.pressed.connect(open_panel.bind(panel_aide))
-		$FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour.pressed.connect(reset_affichage)
+	btn_aide.pressed.connect(open_panel.bind(panel_aide))
+	$FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour.pressed.connect(reset_affichage)
 	
 	# Menu Options
-	if has_node("FondSceneP/MainBtns/btnOptions"):
-		$FondSceneP/MainBtns/btnOptions.pressed.connect(open_panel.bind(panel_options))
-		$FondSceneP/MainBtns/btnOptions/PanelOptions/btnRetour.pressed.connect(reset_affichage)
+	btn_opt.pressed.connect(open_panel.bind(panel_options))
+	$FondSceneP/MainBtns/btnOptions/PanelOptions/btnRetour.pressed.connect(reset_affichage)
 	
 	# Menu Quitter
-	if has_node("FondSceneP/MainBtns/btnToMenu"):
-		$FondSceneP/MainBtns/btnToMenu.pressed.connect(open_panel.bind(panel_quitter))
-		var pnl_quit = $FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer
-		pnl_quit.get_node("btnNon").pressed.connect(reset_affichage)
-		pnl_quit.get_node("btnOui").pressed.connect(_on_quitter_oui_pressed)
+	btn_quit.pressed.connect(open_panel.bind(panel_quitter))
+	var pnl_quit = $FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer
+	pnl_quit.get_node("btnNon").pressed.connect(reset_affichage)
+	pnl_quit.get_node("btnOui").pressed.connect(_on_quitter_oui_pressed)
 	
-	# Navigation QCM (Sécurisé)
-	if has_node("QCM/HBoxBtnsQCM/btnValiderQCM"):
-		$QCM/HBoxBtnsQCM/btnValiderQCM.pressed.connect(_on_btn_valider_final_pressed)
-	if has_node("QCM/HBoxBtnsQCM/btnRetourQCM"):
-		$QCM/HBoxBtnsQCM/btnRetourQCM.pressed.connect(reset_affichage)
-	
-	# Boutons Description (Sécurisé : on vérifie les variables @onready)
-	if btn_go_qcm:
-		if not btn_go_qcm.pressed.is_connected(_on_btn_go_qcm_pressed):
-			btn_go_qcm.pressed.connect(_on_btn_go_qcm_pressed)
-			
-	if btn_retour_desc:
-		if not btn_retour_desc.pressed.is_connected(reset_affichage):
-			btn_retour_desc.pressed.connect(reset_affichage)
+	# QCM & Descriptions
+	$QCM/HBoxBtnsQCM/btnValiderQCM.pressed.connect(_on_btn_valider_final_pressed)
+	$QCM/HBoxBtnsQCM/btnRetourQCM.pressed.connect(reset_affichage)
+	btn_go_qcm.pressed.connect(_on_btn_go_qcm_pressed)
+	btn_retour_desc.pressed.connect(reset_affichage)
 
 #endregion
 
@@ -592,6 +592,34 @@ func _bloquer_bouton_temporaire(id_batiment: String) -> void:
 				await get_tree().create_timer(2.0).timeout
 				btn.disabled = false
 			return
+			
+## Ajoute l'effet élastique au survol d'un bouton
+func _ajouter_anim_survol(btn: BaseButton) -> void:
+	if not btn: return
+	
+	# Important pour que ça grossisse depuis le centre
+	btn.pivot_offset = btn.size / 2
+	
+	# Animation Entrée (Grossit)
+	if not btn.mouse_entered.is_connected(_anim_survol_enter.bind(btn)):
+		btn.mouse_entered.connect(_anim_survol_enter.bind(btn))
+	
+	# Animation Sortie (Revient normal)
+	if not btn.mouse_exited.is_connected(_anim_survol_exit.bind(btn)):
+		btn.mouse_exited.connect(_anim_survol_exit.bind(btn))
+
+func _anim_survol_enter(btn: BaseButton) -> void:
+	if btn.disabled: return
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_ELASTIC)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(btn, "scale", Vector2(1.15, 1.15), 0.3)
+
+func _anim_survol_exit(btn: BaseButton) -> void:
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_ELASTIC)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(btn, "scale", Vector2.ONE, 0.3)
 #endregion
 
 #region --- 9. SYSTÈME DE TUTORIEL ---
