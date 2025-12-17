@@ -46,6 +46,7 @@ var active_tweens: Dictionary = {}
 
 # --- Audio ---
 @onready var sfx_ui: AudioStreamPlayer = $SfxUI
+@onready var sfx_echec = $SfxEchec
 
 # --- Menus & Panneaux ---
 @onready var panel_aide: Panel = $FondSceneP/MainBtns/btnHelp/PanelAide
@@ -340,7 +341,7 @@ func _on_btn_go_qcm_pressed() -> void:
 		PlayerStats.perdre_vie(1)
 		var penalite = data.penalite
 		PlayerStats.modifier_stats(penalite.competence, penalite.credibilite)
-		
+		if sfx_echec: sfx_echec.play()
 		var msg = "Audit refusé !\nVos compétences sont insuffisantes.\n\nRequis : Comp %d | Créd %d" % [data.requis.competence, data.requis.credibilite]
 		if echec_popup: echec_popup.afficher(msg)
 		
@@ -371,8 +372,9 @@ func _on_btn_valider_final_pressed() -> void:
 		PlayerStats.completer_audit(nom_audit)
 		PlayerStats.modifier_stats(recompense.competence, recompense.credibilite)
 	else:
-		# DÉFAITE
+		# Mauvaise Reponse
 		print("Raté !")
+		if sfx_echec: sfx_echec.play()
 		PlayerStats.points_de_vie -= 1
 		var ville_data = QuestionManager.get_city_data()
 		var malus = ville_data.penalite_qcm
