@@ -1,13 +1,16 @@
-[gd_scene load_steps=9 format=3 uid="uid://25lwqnwc0vef"]
+[gd_scene load_steps=11 format=3 uid="uid://25lwqnwc0vef"]
 
 [ext_resource type="Texture2D" uid="uid://b0vjj01qmau0p" path="res://Images/T3_expert_analytique.png" id="1_23r3i"]
 [ext_resource type="Script" uid="uid://bagshw3rad6yl" path="res://Scenes/choix_personnage.gd" id="1_jyvlr"]
-[ext_resource type="Texture2D" uid="uid://bpxm8bimmloqo" path="res://Images/fondChoixPersonnage.jpg" id="2_d3hee"]
+[ext_resource type="Texture2D" uid="uid://dsfajfnfk444o" path="res://Assets/Images/Fonds/FondChoixPersos.jpg" id="2_cna5y"]
 [ext_resource type="Texture2D" uid="uid://c77hjp8yl5lqi" path="res://Images/T3_genie.png" id="2_jyvlr"]
 [ext_resource type="Texture2D" uid="uid://dg7bfv0fhm5a1" path="res://Images/T3_veteran.png" id="3_d3hee"]
+[ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="3_jrjpo"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="3_ngw2v"]
 [ext_resource type="Texture2D" uid="uid://dljl3phgp0jju" path="res://Images/T3_sociable.png" id="5_d3hee"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="7_cna5y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cna5y"]
 
 [node name="ChoixPersonnageVERSION" type="Control"]
 layout_mode = 3
@@ -25,194 +28,155 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_d3hee")
+texture = ExtResource("2_cna5y")
+expand_mode = 3
 
-[node name="lblExpert" type="Label" parent="."]
-layout_mode = 0
-offset_left = 36.0
-offset_top = 337.0
-offset_right = 1118.0
-offset_bottom = 646.0
-theme = ExtResource("3_ngw2v")
-text = "Henry, jeune expert analytique fraîchement diplômé de Harvard,
-rejoint un nouvel environnement professionnel pour mettre en pratique ses
-compétences en audit. Rigoureux, méthodique et animé par
-le goût de la précision, il intervient pour analyser les processus,
-comprendre les données clés et accompagner l’entreprise dans
-l’amélioration de ses performances et de sa transparence.
-BONUS : +2 points de compétence de départ"
-horizontal_alignment = 1
-
-[node name="lblGenie" type="Label" parent="."]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 340.0
-offset_right = 1114.0
-offset_bottom = 675.0
-theme = ExtResource("3_ngw2v")
-text = "Marc, prodige de l’audit doté d’un QI de 160,
-s’est rapidement imposé comme une référence dans son domaine.
-Analyste brillant, doté d’une capacité rare à repérer les
-schémas complexes et les incohérences invisibles au premier regard,
-il aborde chaque mission avec une précision presque intuitive.
-Son expertise exceptionnelle fait de lui un atout majeur
-pour toute organisation cherchant à optimiser ses processus et
-à atteindre un niveau d’excellence rarement égalé.
-BONUS : Pôles faisables en surbrillance"
-horizontal_alignment = 1
-
-[node name="lblVeteran" type="Label" parent="."]
-layout_mode = 0
-offset_left = 36.0
-offset_top = 340.0
-offset_right = 1118.0
-offset_bottom = 571.0
-theme = ExtResource("3_ngw2v")
-text = "Victor, vétéran reconnu dans le domaine de l’audit,
-possède des années d’expérience qui lui
-ont valu la confiance de nombreuses organisations.
-Sa réputation s’est construite sur sa fiabilité,
-son sens du détail et sa capacité à clarifier les
-situations les plus complexes. Solide, posé et respecté,
-il apporte à chaque mission une expertise mature
-et une vision éprouvée, rassurant immédiatement
-ceux qui font appel à lui.
-BONUS : Points de vie ++"
-horizontal_alignment = 1
-
-[node name="lblSocial" type="Label" parent="."]
-layout_mode = 0
-offset_left = 34.0
-offset_top = 340.0
-offset_right = 1116.0
-offset_bottom = 571.0
-theme = ExtResource("3_ngw2v")
-text = "Adrien, homme au charisme naturel et doté d’un
-talent inné pour le dialogue, s’est fait une place dans
-le monde des audits sans formation spécialisée.
-Sa force ne réside pas dans les diplômes, mais dans sa
-capacité exceptionnelle à créer du lien, comprendre les
-besoins de chacun et faciliter la communication entre
-équipes. Grâce à son aisance sociale et sa capacité à
-désamorcer les tensions, il apporte une valeur
-humaine essentielle à chaque mission d’audit.
-BONUS : Barre de progression ++"
-horizontal_alignment = 1
-
-[node name="btnAnnuler" type="Button" parent="."]
-custom_minimum_size = Vector2(80, 35)
-layout_mode = 0
-offset_left = 462.0
-offset_top = 602.0
-offset_right = 532.0
-offset_bottom = 633.0
-theme = ExtResource("7_cna5y")
-text = "Retour"
-
-[node name="btnValider" type="Button" parent="."]
-custom_minimum_size = Vector2(80, 35)
-layout_mode = 0
-offset_left = 645.0
-offset_top = 602.0
-offset_right = 715.0
-offset_bottom = 633.0
-theme = ExtResource("7_cna5y")
-text = "Valider"
-
-[node name="VboxDesHbox" type="VBoxContainer" parent="."]
+[node name="PanelDescription" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -541.0
-offset_top = -282.0
-offset_right = 541.0
-offset_bottom = 282.0
+offset_left = -403.0
+offset_top = 14.0
+offset_right = 403.0
+offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 50
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cna5y")
+
+[node name="LblTitre" type="Label" parent="PanelDescription"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme = ExtResource("3_jrjpo")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LblDescription" type="Label" parent="PanelDescription"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -44.0
+offset_bottom = 121.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_ngw2v")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VBoxExpert" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 11.0
+offset_right = 306.0
+offset_bottom = 282.0
+theme_override_constants/separation = 30
 alignment = 1
 
-[node name="HboxImagesPerso" type="HBoxContainer" parent="VboxDesHbox"]
-layout_mode = 2
-theme_override_constants/separation = 100
-alignment = 1
-
-[node name="ImgExpert" type="TextureRect" parent="VboxDesHbox/HboxImagesPerso"]
+[node name="ImgExpert" type="TextureRect" parent="VBoxExpert"]
 custom_minimum_size = Vector2(180, 180)
 layout_mode = 2
 texture = ExtResource("1_23r3i")
-expand_mode = 2
+expand_mode = 5
 
-[node name="ImgGenie" type="TextureRect" parent="VboxDesHbox/HboxImagesPerso"]
-layout_mode = 2
-texture = ExtResource("2_jyvlr")
-expand_mode = 2
-
-[node name="ImgVeteran" type="TextureRect" parent="VboxDesHbox/HboxImagesPerso"]
-layout_mode = 2
-texture = ExtResource("3_d3hee")
-expand_mode = 2
-
-[node name="ImgSocial" type="TextureRect" parent="VboxDesHbox/HboxImagesPerso"]
-layout_mode = 2
-texture = ExtResource("5_d3hee")
-expand_mode = 2
-
-[node name="HboxBoutons" type="HBoxContainer" parent="VboxDesHbox"]
-layout_mode = 2
-theme_override_constants/separation = 100
-alignment = 1
-
-[node name="BtnExpert" type="Button" parent="VboxDesHbox/HboxBoutons"]
+[node name="BtnExpert" type="Button" parent="VBoxExpert"]
 custom_minimum_size = Vector2(180, 35)
 layout_mode = 2
 theme = ExtResource("7_cna5y")
 text = "Expert analytique"
 
-[node name="BtnGenie" type="Button" parent="VboxDesHbox/HboxBoutons"]
+[node name="VBoxGenie" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 13.0
+offset_right = 1010.0
+offset_bottom = 281.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ImgGenie" type="TextureRect" parent="VBoxGenie"]
+layout_mode = 2
+texture = ExtResource("2_jyvlr")
+expand_mode = 5
+
+[node name="BtnGenie" type="Button" parent="VBoxGenie"]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 theme = ExtResource("7_cna5y")
 text = "Génie"
 
-[node name="BtnVeteran" type="Button" parent="VboxDesHbox/HboxBoutons"]
+[node name="VBoxVeteran" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 365.0
+offset_top = 13.0
+offset_right = 545.0
+offset_bottom = 281.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ImgVeteran" type="TextureRect" parent="VBoxVeteran"]
+layout_mode = 2
+texture = ExtResource("3_d3hee")
+expand_mode = 5
+
+[node name="BtnVeteran" type="Button" parent="VBoxVeteran"]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 theme = ExtResource("7_cna5y")
 text = "Vétéran"
 
-[node name="BtnSocial" type="Button" parent="VboxDesHbox/HboxBoutons"]
+[node name="VBoxSociable" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 595.0
+offset_top = 12.0
+offset_right = 777.0
+offset_bottom = 282.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ImgSociable" type="TextureRect" parent="VBoxSociable"]
+layout_mode = 2
+texture = ExtResource("5_d3hee")
+expand_mode = 5
+
+[node name="BtnSociable" type="Button" parent="VBoxSociable"]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 theme = ExtResource("7_cna5y")
 text = "Social et aimable"
 
-[node name="Label4" type="Label" parent="VboxDesHbox"]
+[node name="HBoxBoutonsValidations" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -52.0
+offset_right = 130.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="btnRetour" type="Button" parent="HBoxBoutonsValidations"]
+custom_minimum_size = Vector2(80, 35)
 layout_mode = 2
+theme = ExtResource("7_cna5y")
+text = "Retour"
 
-[node name="Label5" type="Label" parent="VboxDesHbox"]
+[node name="btnValider" type="Button" parent="HBoxBoutonsValidations"]
+custom_minimum_size = Vector2(80, 35)
 layout_mode = 2
-
-[node name="Label6" type="Label" parent="VboxDesHbox"]
-layout_mode = 2
-
-[node name="Label7" type="Label" parent="VboxDesHbox"]
-layout_mode = 2
-
-[node name="lblSocial2" type="Label" parent="."]
-layout_mode = 0
-offset_left = 34.0
-offset_top = 340.0
-offset_right = 1116.0
-offset_bottom = 597.0
-horizontal_alignment = 1
-
-[connection signal="pressed" from="btnAnnuler" to="." method="_on_btn_annuler_pressed"]
-[connection signal="pressed" from="btnValider" to="." method="_on_btn_valider_pressed"]
-[connection signal="pressed" from="VboxDesHbox/HboxBoutons/BtnExpert" to="." method="_on_btn_expert_pressed"]
-[connection signal="pressed" from="VboxDesHbox/HboxBoutons/BtnGenie" to="." method="_on_btn_genie_pressed"]
-[connection signal="pressed" from="VboxDesHbox/HboxBoutons/BtnVeteran" to="." method="_on_btn_veteran_pressed"]
-[connection signal="pressed" from="VboxDesHbox/HboxBoutons/BtnSocial" to="." method="_on_btn_social_pressed"]
+theme = ExtResource("7_cna5y")
+text = "Valider"
