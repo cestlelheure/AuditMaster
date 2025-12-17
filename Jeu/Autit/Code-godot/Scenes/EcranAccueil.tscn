@@ -1,13 +1,14 @@
-[gd_scene load_steps=14 format=3 uid="uid://bdiy4favdy40o"]
+[gd_scene load_steps=18 format=3 uid="uid://bdiy4favdy40o"]
 
 [ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_accueil.gd" id="1_my308"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="1_ne1ap"]
-[ext_resource type="Texture2D" uid="uid://bpxm8bimmloqo" path="res://Images/fondChoixPersonnage.jpg" id="3_ioaus"]
+[ext_resource type="Texture2D" uid="uid://dy26ptp8gufro" path="res://Assets/Images/Fonds/FondAcceuil.png" id="3_ioaus"]
 [ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="3_ta1iy"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="5_66mp0"]
 [ext_resource type="StyleBox" uid="uid://bl4ivc56stc5l" path="res://Scenes/theme_boutons_SPpressed.tres" id="5_ioaus"]
 [ext_resource type="StyleBox" uid="uid://cwijbpwsc0oub" path="res://Scenes/theme_boutons_SP.tres" id="5_jyojg"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="6_jyojg"]
+[ext_resource type="AudioStream" uid="uid://bdbxv141m4cq3" path="res://Assets/Sounds/SoundPOP.mp3" id="9_1aeqa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1iy"]
 bg_color = Color(0.033853274, 0.03385329, 0.033853233, 1)
@@ -48,6 +49,67 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="Animation" id="Animation_ioaus"]
+resource_name = "apparition_interface"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("btnsAcc:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Logo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(271, -306), Vector2(271, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1aeqa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("btnsAcc:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Logo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(271, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1aeqa"]
+_data = {
+&"RESET": SubResource("Animation_1aeqa"),
+&"apparition_interface": SubResource("Animation_ioaus")
+}
+
 [node name="EcranAcceuil" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -63,13 +125,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -924.0
-offset_top = -676.0
-offset_right = 924.0
-offset_bottom = 676.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_ioaus")
+expand_mode = 5
 
 [node name="Logo" type="TextureRect" parent="."]
 layout_mode = 1
@@ -84,22 +143,26 @@ texture = ExtResource("3_ta1iy")
 expand_mode = 2
 stretch_mode = 6
 
-[node name="btnsAcc" type="VBoxContainer" parent="."]
+[node name="btnsAcc" type="HBoxContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(700, 0)
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -181.0
-offset_top = 53.0
-offset_right = 181.0
-offset_bottom = 191.0
+anchor_bottom = 1.0
+offset_left = -341.0
+offset_top = -99.0
+offset_right = 342.0
+offset_bottom = -55.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 32
+grow_vertical = 0
+theme_override_constants/separation = 40
+alignment = 1
 
 [node name="btnStart" type="Button" parent="btnsAcc"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ta1iy")
@@ -108,6 +171,7 @@ theme_override_styles/hover = ExtResource("5_jyojg")
 text = "Commencer"
 
 [node name="btnCredits" type="Button" parent="btnsAcc"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ta1iy")
@@ -116,6 +180,7 @@ theme_override_styles/hover = ExtResource("5_jyojg")
 text = "Crédits"
 
 [node name="btnQuitter" type="Button" parent="btnsAcc"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ne1ap")
@@ -205,6 +270,14 @@ theme_override_styles/pressed = ExtResource("5_ioaus")
 theme_override_styles/hover = ExtResource("5_jyojg")
 text = "Oui"
 expand_icon = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1aeqa")
+}
+
+[node name="SfxUI" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_1aeqa")
 
 [connection signal="button_down" from="btnsAcc/btnStart" to="." method="_on_btn_start_button_down"]
 [connection signal="pressed" from="btnsAcc/btnCredits" to="." method="_on_btn_credits_pressed"]
