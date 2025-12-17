@@ -452,13 +452,11 @@ func _update_visuel_boutons(comp: int, cred: int, vie: int) -> void:
 		
 		if not is_instance_valid(btn_node): continue
 
-		# Cas 1 : Bâtiment déjà réussi -> Grisé et désactivé
+		#Bâtiment déjà réussi -> Grisé et désactivé
 		if PlayerStats.a_deja_reussi(id_batiment):
 			_stop_clignotement(nom_btn)
 			btn_node.modulate = Color(0.5, 0.5, 0.5, 1.0)
 			btn_node.disabled = true
-			
-		# Cas 2 : À faire
 		else:
 			tout_est_fini = false
 			var data = QuestionManager.get_building_data(id_batiment)
@@ -481,7 +479,7 @@ func _update_visuel_boutons(comp: int, cred: int, vie: int) -> void:
 				btn_node.disabled = false
 				btn_node.modulate = Color.WHITE
 
-	# Détection Soft-Lock : Vivant mais bloqué
+	# Détection Soft-Lock : (Vivant mais bloqué)
 	if not tout_est_fini and vie > 0 and nombre_options_jouables == 0:
 		print("SOFT LOCK DÉTECTÉ")
 		if echec_popup:
@@ -540,7 +538,6 @@ func animer_fermeture_popup(element: Control) -> void:
 	# Une fois l'animation finie, on cache réellement l'élément
 	tween.tween_callback(element.hide)
 	# IMPORTANT : On remet l'échelle à 1 pour la prochaine ouverture
-	# (Sinon il restera tout petit la prochaine fois qu'on voudra l'ouvrir sans animation)
 	tween.tween_callback(func(): element.scale = Vector2.ONE)
 
 ## Animation lente et lisible lors d'un gain ou d'une perte de stats.
