@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=34 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
@@ -21,6 +21,7 @@
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="17_wj60q"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="18_fh0lf"]
 [ext_resource type="Script" uid="uid://cymvrglnk3c4m" path="res://Scenes/echec_popup.gd" id="19_jol01"]
+[ext_resource type="Material" uid="uid://j7pgn62w107s" path="res://Scenes/style_coins_ronds.tres" id="21_rx734"]
 [ext_resource type="AudioStream" uid="uid://bdbxv141m4cq3" path="res://Assets/Sounds/SoundPOP.mp3" id="23_rx734"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s5k2"]
@@ -514,8 +515,19 @@ layout_mode = 2
 [node name="HBCVies" type="HBoxContainer" parent="FondSceneP/HUD/ContainerInfos/HBoxContainer"]
 layout_mode = 2
 
+[node name="LblVille" type="Label" parent="FondSceneP"]
+layout_mode = 0
+offset_left = 1004.0
+offset_top = 608.0
+offset_right = 1134.0
+offset_bottom = 643.0
+text = "Ville"
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [node name="DescAudit" type="TextureRect" parent="."]
 visible = false
+material = ExtResource("21_rx734")
 custom_minimum_size = Vector2(600, 420)
 layout_mode = 1
 anchors_preset = 8
@@ -602,6 +614,7 @@ expand_icon = true
 
 [node name="QCM" type="TextureRect" parent="."]
 visible = false
+material = ExtResource("21_rx734")
 custom_minimum_size = Vector2(600, 420)
 layout_mode = 1
 anchors_preset = 8
@@ -793,6 +806,7 @@ expand_icon = true
 
 [node name="EchecPopup" type="TextureRect" parent="."]
 visible = false
+material = ExtResource("21_rx734")
 layout_mode = 0
 offset_left = 289.0
 offset_top = 203.0
@@ -826,6 +840,7 @@ text = "Fermer"
 
 [node name="PanelTuto" type="Panel" parent="."]
 visible = false
+material = ExtResource("21_rx734")
 layout_mode = 0
 offset_left = 278.0
 offset_top = 186.0
@@ -865,8 +880,8 @@ text = "Suivant"
 [connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit SUAPS" to="." method="_on_btn_audit_pressed"]
 [connection signal="value_changed" from="FondSceneP/ProgressBar" to="." method="_on_progress_bar_value_changed"]
 [connection signal="pressed" from="FondSceneP/MainBtns/btnHelp" to="." method="_on_btn_help_pressed"]
-[connection signal="pressed" from="FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
 [connection signal="pressed" from="FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="open_panel"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
 [connection signal="pressed" from="FondSceneP/MainBtns/btnOptions" to="." method="_on_btn_options_pressed"]
 [connection signal="pressed" from="FondSceneP/MainBtns/btnOptions/PanelOptions/btnRetour" to="." method="_on_btn_retour_options_pressed"]
 [connection signal="value_changed" from="FondSceneP/MainBtns/btnOptions/PanelOptions/AudioControl" to="FondSceneP/MainBtns/btnOptions/PanelOptions/AudioControl" method="_on_value_changed"]

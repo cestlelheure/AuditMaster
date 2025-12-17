@@ -39,7 +39,7 @@ var active_tweens: Dictionary = {}
 @onready var echec_popup: Control = $EchecPopup
 
 # --- HUD (Stats & Vies) ---
-@onready var lbl_vie: Label = $FondSceneP/LblPointDeVie
+#@onready var lbl_vie: Label = $FondSceneP/LblPointDeVie
 @onready var lbl_stat_cred: Label = $FondSceneP/HUD/ContainerInfos/HBoxContainer/ContainerCred/LblCred
 @onready var lbl_stat_comp: Label = $FondSceneP/HUD/ContainerInfos/HBoxContainer/ContainerComp/LblComp
 @onready var container_vies: HBoxContainer = $FondSceneP/HUD/ContainerInfos/HBoxContainer/HBCVies
@@ -51,7 +51,7 @@ var active_tweens: Dictionary = {}
 @onready var panel_aide: Panel = $FondSceneP/MainBtns/btnHelp/PanelAide
 @onready var panel_options: Panel = $FondSceneP/MainBtns/btnOptions/PanelOptions
 @onready var panel_quitter: Panel = $FondSceneP/MainBtns/btnToMenu/PanelQuitter
-@onready var pnl_realisation_audit: Panel = $PnlRealisationAudit
+#@onready var pnl_realisation_audit: Panel = $PnlRealisationAudit
 
 # --- Description Audit (Popup) ---
 @onready var desc_audit: TextureRect = $DescAudit
@@ -125,7 +125,7 @@ func _ready() -> void:
 	_update_progress_logic()
 	_update_visuel_boutons(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
 	_update_labels_stats(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
-	
+	lbl_ville.text = QuestionManager.ville_choisie
 	# Gestion du tutoriel (Première fois uniquement)
 	if has_node("PanelTuto/BtnSuivant"):
 		if not btn_tuto.pressed.is_connected(_on_tuto_suivant_pressed):
@@ -227,8 +227,9 @@ func connecter_boutons_menu() -> void:
 	# QCM & Descriptions
 	$QCM/HBoxBtnsQCM/btnValiderQCM.pressed.connect(_on_btn_valider_final_pressed)
 	$QCM/HBoxBtnsQCM/btnRetourQCM.pressed.connect(reset_affichage)
-	btn_go_qcm.pressed.connect(_on_btn_go_qcm_pressed)
-	btn_retour_desc.pressed.connect(reset_affichage)
+	#si ca ne marche pas on l enleve
+	#btn_go_qcm.pressed.connect(_on_btn_go_qcm_pressed)
+	#btn_retour_desc.pressed.connect(reset_affichage)
 
 #endregion
 
@@ -237,7 +238,7 @@ func connecter_boutons_menu() -> void:
 ## Ferme toutes les fenêtres superposées (Popups, Menus).
 ## Appelé avant d'ouvrir une nouvelle fenêtre pour éviter les superpositions.
 func reset_affichage() -> void:
-	var overlays: Array[Control] = [panel_aide, panel_options, panel_quitter, pnl_realisation_audit, qcm, desc_audit]
+	var overlays: Array[Control] = [panel_aide, panel_options, panel_quitter, qcm, desc_audit]
 	
 	for item in overlays:
 		# Si l'élément est visible, on l'anime pour le fermer
@@ -452,13 +453,11 @@ func _update_visuel_boutons(comp: int, cred: int, vie: int) -> void:
 		
 		if not is_instance_valid(btn_node): continue
 
-		# Cas 1 : Bâtiment déjà réussi -> Grisé et désactivé
+		#Bâtiment déjà réussi -> Grisé et désactivé
 		if PlayerStats.a_deja_reussi(id_batiment):
 			_stop_clignotement(nom_btn)
 			btn_node.modulate = Color(0.5, 0.5, 0.5, 1.0)
 			btn_node.disabled = true
-			
-		# Cas 2 : À faire
 		else:
 			tout_est_fini = false
 			var data = QuestionManager.get_building_data(id_batiment)
@@ -481,7 +480,7 @@ func _update_visuel_boutons(comp: int, cred: int, vie: int) -> void:
 				btn_node.disabled = false
 				btn_node.modulate = Color.WHITE
 
-	# Détection Soft-Lock : Vivant mais bloqué
+	# Détection Soft-Lock : (Vivant mais bloqué)
 	if not tout_est_fini and vie > 0 and nombre_options_jouables == 0:
 		print("SOFT LOCK DÉTECTÉ")
 		if echec_popup:
@@ -540,7 +539,6 @@ func animer_fermeture_popup(element: Control) -> void:
 	# Une fois l'animation finie, on cache réellement l'élément
 	tween.tween_callback(element.hide)
 	# IMPORTANT : On remet l'échelle à 1 pour la prochaine ouverture
-	# (Sinon il restera tout petit la prochaine fois qu'on voudra l'ouvrir sans animation)
 	tween.tween_callback(func(): element.scale = Vector2.ONE)
 
 ## Animation lente et lisible lors d'un gain ou d'une perte de stats.

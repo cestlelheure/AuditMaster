@@ -2,7 +2,14 @@
 
 <div align="center">
 
-![Audit Master](Jeu/Autit/Code-godot/Assets/Images/Logo/Logo.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)"
+          srcset="Jeu/Autit/Code-godot/Assets/Images/Logo/Logo-blanc.png">
+  <source media="(prefers-color-scheme: light)"
+          srcset="Jeu/Autit/Code-godot/Assets/Images/Logo/Logo-noir.png">
+  <img alt="Audit Master"
+       src="Jeu/Autit/Code-godot/Assets/Images/Logo/Logo-noir.png">
+</picture>
 
 **Un simulateur d'audit pédagogique développé par Fork Games**
 

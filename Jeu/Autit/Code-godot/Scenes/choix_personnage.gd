@@ -16,7 +16,8 @@ func _ready() -> void:
 	# UX : On cache le bouton Valider tant que le joueur n'a pas sélectionné un profil
 	$btnValider.visible = false 
 	var tous_les_boutons = [
-		$btnExpert, $btnGenie, $btnVeteran, $btnSocial,
+		$VboxDesHbox/HboxBoutons/BtnExpert, $VboxDesHbox/HboxBoutons/BtnGenie, $VboxDesHbox/HboxBoutons/BtnVeteran, 
+		$VboxDesHbox/HboxBoutons/BtnSocial,
 		$btnAnnuler, $btnValider
 	]
 	# Boucle UX : On met le curseur "Main" sur tous les boutons interactifs pour que ce soit clair
