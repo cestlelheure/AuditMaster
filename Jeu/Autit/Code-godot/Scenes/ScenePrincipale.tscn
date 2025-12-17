@@ -1,10 +1,11 @@
-[gd_scene load_steps=34 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=35 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
 [ext_resource type="Texture2D" uid="uid://c72gyhletvilw" path="res://Assets/Images/Fonds/FondBordeaux.png" id="3_e418u"]
-[ext_resource type="Script" path="res://Scenes/audio_control.gd" id="4_rok6q"]
-[ext_resource type="Script" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
+[ext_resource type="AudioStream" uid="uid://cjor4qs1qimei" path="res://Assets/Sounds/SongError.mp3" id="3_q6kwf"]
+[ext_resource type="Script" uid="uid://di3hxry2bcwer" path="res://Scenes/audio_control.gd" id="4_rok6q"]
+[ext_resource type="Script" uid="uid://jbyjkjhxtcbp" path="res://Scenes/cbtn_petit_ecran.gd" id="5_6f48g"]
 [ext_resource type="Texture2D" uid="uid://c753bueb82o6t" path="res://Assets/Images/Pôles/RU.png" id="6_3epop"]
 [ext_resource type="Texture2D" uid="uid://bvn4xeia61nfd" path="res://Images/IconeSon.png" id="6_7s5k2"]
 [ext_resource type="Texture2D" uid="uid://h3wk0n37k8ng" path="res://Assets/Images/Pôles/Logements.png" id="7_kglot"]
@@ -92,6 +93,10 @@ script = ExtResource("1_t2pxv")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_acu7q")
 bus = &"AmbiantMusic"
+
+[node name="SfxEchec" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_q6kwf")
+volume_db = 16.571
 
 [node name="SfxUI" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("23_rx734")
