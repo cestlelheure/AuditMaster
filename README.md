@@ -191,26 +191,42 @@ Pour créer un exécutable :
 AuditMaster/
 ├── 📄 README.md
 ├── 📄 LICENSE.txt
-├── 🖼️ prinscipale_picture. jpeg
-├── 🖼️ map france.jpg
-├── 🖼️ schema. jpg
+├── 📄 e19_License.pdf
+├── 🖼️ schema.jpg
 │
 └── 📁 Jeu/
     └── 📁 Autit/
         └── 📁 Code-godot/
-            ├── 📄 project.godot
-            └── 📁 Scenes/
-                ├── 🎬 EcranAccueil.tscn      # Menu principal
-                ├── 🎬 selection_universite.tscn
-                ├── 🎬 scene_principale.tscn   # Jeu principal
-                ├── 🎬 Credits.tscn
-                ├── 🎬 Victoire.tscn
+            ├── 📄 project.godot            # Configuration principale du projet
+            ├── 📜 Global.gd                # Singleton : variables globales
+            ├── 📜 CityData.gd              # Classe : définition des données d'une ville
+            │
+            ├── 📁 Assets/                  # Ressources artistiques
+            │   ├── 📁 Images/              # Fonds (Villes, Pôles), Logos, UI
+            │   ├── 📁 Police/              # Polices de caractères (Exo, Ubuntu)
+            │   ├── 📁 Sounds/              # Effets sonores (Pop, Ambiance)
+            │   └── 📁 Video/               # Cinématiques de victoire/accueil
+            │
+            └── 📁 Scenes/                  # Scènes (.tscn) et scripts (.gd)
+                ├── 📁 Questions_Villes/    # Données spécifiques par université
+                │   ├── 📜 DataBordeaux.gd
+                │   ├── 📜 DataMarseille.gd
+                │   ├── 📜 DataParis.gd
+                │   ├── 📜 DataRennes.gd
+                │   └── 📜 DataStrasbourg.gd
                 │
-                ├── 📜 ecran_accueil.gd
-                ├── 📜 scene_principale.gd     # Contrôleur principal
-                ├── 📜 PlayerStats.gd          # Singleton stats
-                ├── 📜 audio_control.gd
-                └── 📜 btn_quitter.gd
+                ├── 🎬 EcranAccueil.tscn    # Menu principal
+                ├── 🎬 ScenePrincipale.tscn # Cœur du jeu (Main Loop)
+                ├── 🎬 ChoixPersonnage.tscn # Sélection de l'avatar
+                ├── 🎬 selection_universite.tscn # Choix du niveau
+                ├── 🎬 Victoire.tscn        # Écran de fin
+                ├── 🎬 Defaite.tscn         # Game Over
+                │
+                ├── 📜 QuestionManager.gd   # Singleton : gestionnaire de QCM
+                ├── 📜 PlayerStats.gd       # Singleton : statistiques du joueur
+                ├── 📜 GameManager.gd       # Logique de déroulement de partie
+                ├── 📜 audio_control.gd     # Gestionnaire audio
+                └── 📜 credits.gd           # Logique de l'écran de crédits
 ```
 
 ### Technologies utilisées

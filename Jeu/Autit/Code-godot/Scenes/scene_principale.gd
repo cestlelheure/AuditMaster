@@ -109,10 +109,7 @@ var old_cred: int = 0
 
 ## Initialisation de la scène.
 ## Applique les bonus, connecte les signaux et lance le tutoriel si nécessaire.
-func _ready() -> void:
-	# Initialisation des bonus liés au personnage choisi
-	PlayerStats.appliquer_bonus_demarrage()
-	
+func _ready() -> void:	
 	# Connexion des signaux du Singleton PlayerStats
 	PlayerStats.audit_reussi.connect(_update_progress_logic)
 	PlayerStats.stats_updated.connect(_update_visuel_boutons)
