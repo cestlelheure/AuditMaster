@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://dk4ragvbm7vpq"]
 
-[ext_resource type="Script" uid="uid://bqdekdg7d2g0v" path="res://Scenes/credits.gd" id="1_xbebw"]
-[ext_resource type="Texture2D" uid="uid://bgtkn0uhx4n0t" path="res://Assets/Images/Logo/Logo-blanc.png" id="2_iynit"]
+[ext_resource type="Script" path="res://Scenes/credits.gd" id="1_xbebw"]
+[ext_resource type="Texture2D" uid="uid://b72fuhpdc4pjp" path="res://Assets/Images/Logo/Logo-blanc-credits.png" id="2_iynit"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="3_7xmno"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="4_uy3b0"]
 
@@ -40,7 +40,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 20),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(109.5, 600), Vector2(109.5, -1530)]
+"values": [Vector2(109.5, 600), Vector2(110, -1660)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uy3b0"]
@@ -76,17 +76,21 @@ anchor_bottom = 1.0
 offset_left = -570.0
 offset_top = 627.0
 offset_right = 510.0
-offset_bottom = 2418.0
+offset_bottom = 2508.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="Fond/VBoxCredits"]
+custom_minimum_size = Vector2(800, 650)
 layout_mode = 2
 texture = ExtResource("2_iynit")
+expand_mode = 1
+stretch_mode = 2
 
 [node name="lblCredits" type="Label" parent="Fond/VBoxCredits"]
+custom_minimum_size = Vector2(950, 0)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 theme = ExtResource("3_7xmno")
 theme_override_font_sizes/font_size = 35
 text = "Développé par  l'équipe Fork Games
@@ -107,12 +111,7 @@ Audit Master © Fork Games – Licence MIT
 
 Remerciements :
 Merci à la communauté Godot
-et à toute les vidéos sur youtube
-
-
-
-
-"
+et à toute les vidéos sur youtube"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
@@ -125,8 +124,11 @@ libraries = {
 autoplay = "descente"
 
 [node name="TextureRect2" type="TextureRect" parent="Fond/VBoxCredits"]
+custom_minimum_size = Vector2(800, 650)
 layout_mode = 2
 texture = ExtResource("2_iynit")
+expand_mode = 1
+stretch_mode = 2
 
 [node name="btnRetourMenu" type="Button" parent="Fond"]
 layout_mode = 1
