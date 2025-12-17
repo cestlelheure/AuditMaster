@@ -39,7 +39,7 @@ var active_tweens: Dictionary = {}
 @onready var echec_popup: Control = $EchecPopup
 
 # --- HUD (Stats & Vies) ---
-@onready var lbl_vie: Label = $FondSceneP/LblPointDeVie
+#@onready var lbl_vie: Label = $FondSceneP/LblPointDeVie
 @onready var lbl_stat_cred: Label = $FondSceneP/HUD/ContainerInfos/HBoxContainer/ContainerCred/LblCred
 @onready var lbl_stat_comp: Label = $FondSceneP/HUD/ContainerInfos/HBoxContainer/ContainerComp/LblComp
 @onready var container_vies: HBoxContainer = $FondSceneP/HUD/ContainerInfos/HBoxContainer/HBCVies
@@ -227,8 +227,9 @@ func connecter_boutons_menu() -> void:
 	# QCM & Descriptions
 	$QCM/HBoxBtnsQCM/btnValiderQCM.pressed.connect(_on_btn_valider_final_pressed)
 	$QCM/HBoxBtnsQCM/btnRetourQCM.pressed.connect(reset_affichage)
-	btn_go_qcm.pressed.connect(_on_btn_go_qcm_pressed)
-	btn_retour_desc.pressed.connect(reset_affichage)
+	#si ca ne marche pas on l enleve
+	#btn_go_qcm.pressed.connect(_on_btn_go_qcm_pressed)
+	#btn_retour_desc.pressed.connect(reset_affichage)
 
 #endregion
 
