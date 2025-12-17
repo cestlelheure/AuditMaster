@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_accueil.gd" id="1_my308"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="1_ne1ap"]
 [ext_resource type="Texture2D" uid="uid://dy26ptp8gufro" path="res://Assets/Images/Fonds/FondAcceuil.png" id="3_ioaus"]
-[ext_resource type="Texture2D" uid="uid://c0oab6rjisewf" path="res://Assets/Images/Logo/Logo.png" id="3_ta1iy"]
+[ext_resource type="Texture2D" uid="uid://bgtkn0uhx4n0t" path="res://Assets/Images/Logo/Logo-blanc.png" id="4_jt8oc"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="5_66mp0"]
 [ext_resource type="StyleBox" uid="uid://bl4ivc56stc5l" path="res://Scenes/theme_boutons_SPpressed.tres" id="5_ioaus"]
 [ext_resource type="StyleBox" uid="uid://cwijbpwsc0oub" path="res://Scenes/theme_boutons_SP.tres" id="5_jyojg"]
@@ -140,7 +140,7 @@ offset_left = -305.0
 offset_right = 251.0
 offset_bottom = 330.0
 grow_horizontal = 2
-texture = ExtResource("3_ta1iy")
+texture = ExtResource("4_jt8oc")
 expand_mode = 2
 stretch_mode = 6
 
