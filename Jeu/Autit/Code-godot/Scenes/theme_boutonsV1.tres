@@ -5,25 +5,25 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d3hee"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fw7ge"]
-bg_color = Color(0.14117648, 0.23921569, 0.44705883, 1)
+bg_color = Color(0.15847242, 0.15847227, 0.15847233, 1)
 border_width_bottom = 6
-border_color = Color(0.099903904, 0.17934346, 0.34549847, 1)
+border_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d3hee"]
-bg_color = Color(0.18274683, 0.29917714, 0.5454266, 1)
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
 border_width_bottom = 6
-border_color = Color(0.099903904, 0.17934346, 0.34549847, 1)
+border_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cna5y"]
-bg_color = Color(0.14141405, 0.23804939, 0.44675636, 1)
+bg_color = Color(0.15847242, 0.15847227, 0.15847233, 1)
 border_width_top = 3
 border_color = Color(0.8, 0.8, 0.8, 0)
 corner_radius_top_left = 13
