@@ -159,37 +159,41 @@ Choisissez votre style de jeu parmi 4 profils uniques :
 
 ---
 
-## 🔧 Installation et exécution
+## 📥 Installation & Téléchargement
 
-### Prérequis
+Ce projet est **Open Source**. Vous avez deux façons d'y accéder selon votre profil :
 
-- [Godot Engine 4.x](https://godotengine.org/download/) installé sur votre machine
+### 🎮 Pour les Joueurs (Juste envie de jouer ?)
+Pas besoin d'installer Godot ou de compiler quoi que ce soit. Nous avons généré des exécutables "prêts à jouer" (portables).
 
-### Installation
+1. **Téléchargez** la version correspondant à votre système :
+   - 🪟 **Windows (.exe) :** [Cliquez ici pour télécharger l'exécutable Windows](AuditMaster.exe)
+   - 🐧 **Linux :** [Cliquez ici pour télécharger la version Linux](AuditMaster-Linux.exe)
+2. **Lancez** simplement le fichier téléchargé.
+3. **Amusez-vous !**
 
-1. **Clonez le repository**
+---
 
-   ```bash
-   git clone https://github. com/cestlelheure/AuditMaster.git
-   cd AuditMaster
-   ```
-2. **Ouvrez le projet dans Godot**
+### 👨‍💻 Pour les Développeurs (Code Source)
+Vous souhaitez voir comment le jeu est codé, modifier les scripts ou contribuer au projet ? Le code source est entièrement disponible.
 
-   ```bash
-   # Lancez Godot Engine et importez le projet
-   # Naviguez vers : Jeu/Autit/Code-godot/
-   ```
+**Pré-requis :**
+* [Godot Engine 4.x](https://godotengine.org/download) (Version standard).
 
-3. **Lancez le jeu**
-   - Appuyez sur `F5` ou cliquez sur le bouton ▶️ Play
+**Installation :**
 
-### Build (Export)
+1.  **Cloner le dépôt :**
+    ```bash
+    git clone git@git.unistra.fr:met25b-d/t3.git
+    ```
+2.  **Importer dans Godot :**
+    * Lancez Godot Engine.
+    * Cliquez sur **"Importer"**.
+    * Naviguez vers le dossier cloné et sélectionnez le fichier `project.godot`.
+3.  **Lancer l'éditeur :**
+    * Faites `F5` pour lancer le jeu en mode débug.
 
-Pour créer un exécutable :
-
-1. Allez dans `Projet > Exporter... `
-2.  Sélectionnez votre plateforme cible (Windows, Linux, macOS, Web)
-3.  Cliquez sur `Exporter le projet`
+*N'hésitez pas à explorer les scripts dans le dossier `Scripts/`, ils sont documentés pour faciliter la compréhension de l'architecture (MVC, Pattern Observer, Singleton).*
 
 ---
 
