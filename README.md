@@ -167,8 +167,8 @@ Ce projet est **Open Source**. Vous avez deux façons d'y accéder selon votre p
 Pas besoin d'installer Godot ou de compiler quoi que ce soit. Nous avons généré des exécutables "prêts à jouer" (portables).
 
 1. **Téléchargez** la version correspondant à votre système :
-   - 🪟 **Windows (.exe) :** [Cliquez ici pour télécharger l'exécutable Windows](/Builds/Windows/AuditMaster.exe)
-   - 🐧 **Linux :** [Cliquez ici pour télécharger la version Linux](/Builds/Linux/AuditMaster.x86_64)
+   - 🪟 **Windows (.exe) :** [Cliquez ici pour télécharger l'exécutable Windows](AuditMaster/Builds/Windows/AuditMaster.exe)
+   - 🐧 **Linux :** [Cliquez ici pour télécharger la version Linux](AuditMaster/Builds/Linux/AuditMaster.x86_64)
 2. **Lancez** simplement le fichier téléchargé.
 3. **Amusez-vous !**
 
