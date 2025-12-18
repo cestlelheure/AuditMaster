@@ -1,0 +1,186 @@
+[gd_scene load_steps=12 format=3 uid="uid://25lwqnwc0vef"]
+
+[ext_resource type="Script" uid="uid://bagshw3rad6yl" path="res://Scripts/Menus/SelectionPersonnage.gd" id="1_dnfok"]
+[ext_resource type="Texture2D" uid="uid://dsfajfnfk444o" path="res://Assets/Images/Fonds/FondChoixPersonnages.jpg" id="2_5yw4t"]
+[ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Assets/Styles/PoliceTitres.tres" id="3_lvp2s"]
+[ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Assets/Styles/PoliceLabels.tres" id="4_61xlw"]
+[ext_resource type="Texture2D" uid="uid://c3wir6r5yeq6h" path="res://Assets/Images/Icones/ExpertAnalytique.png" id="5_gnnoj"]
+[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Assets/Styles/theme_boutonsV1.tres" id="6_rav3d"]
+[ext_resource type="Texture2D" uid="uid://b8tbfgcbbjl02" path="res://Assets/Images/Icones/Genie.png" id="7_7hdvl"]
+[ext_resource type="Texture2D" uid="uid://d4na605kih3e8" path="res://Assets/Images/Icones/Veteran.png" id="8_8qmka"]
+[ext_resource type="Texture2D" uid="uid://bgu6pn0glurc1" path="res://Assets/Images/Icones/Sociable.png" id="9_y5lw1"]
+[ext_resource type="AudioStream" uid="uid://cavyripl2suaf" path="res://Assets/Sons/Bruitages/Clic.mp3" id="10_tytv3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cna5y"]
+
+[node name="ChoixPersonnageVERSION" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dnfok")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_5yw4t")
+expand_mode = 3
+
+[node name="PanelDescription" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -403.0
+offset_top = 14.0
+offset_right = 403.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_cna5y")
+
+[node name="LblTitre" type="Label" parent="PanelDescription"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme = ExtResource("3_lvp2s")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LblDescription" type="Label" parent="PanelDescription"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -44.0
+offset_bottom = 121.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_61xlw")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="VBoxExpert" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 11.0
+offset_right = 306.0
+offset_bottom = 282.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ImgExpert" type="TextureRect" parent="VBoxExpert"]
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+texture = ExtResource("5_gnnoj")
+expand_mode = 5
+
+[node name="BtnExpert" type="Button" parent="VBoxExpert"]
+custom_minimum_size = Vector2(180, 35)
+layout_mode = 2
+theme = ExtResource("6_rav3d")
+text = "Expert analytique"
+
+[node name="VBoxGenie" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 830.0
+offset_top = 13.0
+offset_right = 1010.0
+offset_bottom = 281.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ImgGenie" type="TextureRect" parent="VBoxGenie"]
+layout_mode = 2
+texture = ExtResource("7_7hdvl")
+expand_mode = 5
+
+[node name="BtnGenie" type="Button" parent="VBoxGenie"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme = ExtResource("6_rav3d")
+text = "Génie"
+
+[node name="VBoxVeteran" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 365.0
+offset_top = 13.0
+offset_right = 545.0
+offset_bottom = 281.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ImgVeteran" type="TextureRect" parent="VBoxVeteran"]
+layout_mode = 2
+texture = ExtResource("8_8qmka")
+expand_mode = 5
+
+[node name="BtnVeteran" type="Button" parent="VBoxVeteran"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme = ExtResource("6_rav3d")
+text = "Vétéran"
+
+[node name="VBoxSociable" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 595.0
+offset_top = 12.0
+offset_right = 777.0
+offset_bottom = 282.0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ImgSociable" type="TextureRect" parent="VBoxSociable"]
+layout_mode = 2
+texture = ExtResource("9_y5lw1")
+expand_mode = 5
+
+[node name="BtnSociable" type="Button" parent="VBoxSociable"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme = ExtResource("6_rav3d")
+text = "Social et aimable"
+
+[node name="HBoxBoutonsValidations" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -52.0
+offset_right = 130.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="btnRetour" type="Button" parent="HBoxBoutonsValidations"]
+custom_minimum_size = Vector2(80, 35)
+layout_mode = 2
+theme = ExtResource("6_rav3d")
+text = "Retour"
+
+[node name="btnValider" type="Button" parent="HBoxBoutonsValidations"]
+custom_minimum_size = Vector2(80, 35)
+layout_mode = 2
+theme = ExtResource("6_rav3d")
+text = "Valider"
+
+[node name="SongClick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_tytv3")

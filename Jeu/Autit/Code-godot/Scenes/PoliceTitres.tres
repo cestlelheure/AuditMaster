@@ -1,6 +1,0 @@
-[gd_resource type="Theme" load_steps=2 format=3 uid="uid://c3jaccc01cp3f"]
-
-[ext_resource type="FontFile" uid="uid://do83k2nivj05" path="res://Assets/Police/Exo/Exo-Bold.ttf" id="1_cqab7"]
-
-[resource]
-default_font = ExtResource("1_cqab7")

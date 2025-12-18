@@ -1,0 +1,198 @@
+[gd_scene load_steps=13 format=3 uid="uid://cx8ifjfhyoe5f"]
+
+[ext_resource type="AudioStream" uid="uid://cavyripl2suaf" path="res://Assets/Sons/Bruitages/Clic.mp3" id="1_h3r4l"]
+[ext_resource type="Script" uid="uid://d3o2cg74sdop" path="res://Scripts/Menus/SelectionUniversite.gd" id="1_x8v2a"]
+[ext_resource type="Texture2D" uid="uid://c445k50ljxomi" path="res://Assets/Images/Fonds/FondUniversite.png" id="2_x8v2a"]
+[ext_resource type="Texture2D" uid="uid://fg5aox7k6k6" path="res://Assets/Images/Villes/Strasbourg.jpg" id="3_n0p6x"]
+[ext_resource type="Texture2D" uid="uid://b4no6qinnmxle" path="res://Assets/Images/Villes/Bordeaux.jpg" id="4_neuxq"]
+[ext_resource type="Texture2D" uid="uid://nnkbjt0x3mk7" path="res://Assets/Images/Villes/Paris.jpg" id="5_frr2v"]
+[ext_resource type="Texture2D" uid="uid://bc8j4gh4cf5tf" path="res://Assets/Images/Villes/Rennes.jpeg" id="6_a2bbx"]
+[ext_resource type="Texture2D" uid="uid://dlamkfqf5b46i" path="res://Assets/Images/Villes/Marseille.jpg" id="7_cm7ue"]
+[ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Assets/Styles/theme_boutonsV1.tres" id="8_1hss6"]
+[ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Assets/Styles/PoliceTitres.tres" id="9_p80bw"]
+[ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Assets/Styles/PoliceLabels.tres" id="10_p3hlo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gj3xv"]
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="SelectionUniversite" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x8v2a")
+
+[node name="SongClick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_h3r4l")
+
+[node name="FondUniversite" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_x8v2a")
+expand_mode = 3
+
+[node name="ContainerPrincipale" type="VBoxContainer" parent="."]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -571.0
+offset_top = -259.0
+offset_right = 571.0
+offset_bottom = 299.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="HBoxImages" type="HBoxContainer" parent="ContainerPrincipale"]
+layout_mode = 2
+theme_override_constants/separation = 97
+alignment = 1
+
+[node name="Strasbourg" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+custom_minimum_size = Vector2(100, 130)
+layout_mode = 2
+texture = ExtResource("3_n0p6x")
+expand_mode = 3
+
+[node name="Bordeaux" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+layout_mode = 2
+texture = ExtResource("4_neuxq")
+expand_mode = 3
+
+[node name="Paris" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("5_frr2v")
+expand_mode = 3
+
+[node name="Rennes" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+layout_mode = 2
+texture = ExtResource("6_a2bbx")
+expand_mode = 3
+
+[node name="Marseille" type="TextureRect" parent="ContainerPrincipale/HBoxImages"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("7_cm7ue")
+expand_mode = 3
+
+[node name="HBoxBouton" type="HBoxContainer" parent="ContainerPrincipale"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_constants/separation = 78
+alignment = 1
+
+[node name="BtnStrasbourg" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = ExtResource("8_1hss6")
+text = "Université de 
+Strasbourg"
+
+[node name="BtnBordeaux" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = ExtResource("8_1hss6")
+text = "Université de 
+Bordeaux"
+
+[node name="BtnParis" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = ExtResource("8_1hss6")
+text = "Université de 
+Paris"
+
+[node name="BtnRennes" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = ExtResource("8_1hss6")
+text = "Université de 
+Rennes"
+
+[node name="BtnMarseille" type="Button" parent="ContainerPrincipale/HBoxBouton"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = ExtResource("8_1hss6")
+text = "Université de 
+Marseille"
+
+[node name="HBoxBtnsValidations" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -48.0
+offset_right = 130.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="BtnRetour" type="Button" parent="HBoxBtnsValidations"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+theme = ExtResource("8_1hss6")
+text = "Retour"
+
+[node name="BtnValider" type="Button" parent="HBoxBtnsValidations"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+theme = ExtResource("8_1hss6")
+text = "Valider"
+
+[node name="PanelDescription" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -412.0
+offset_top = 11.0
+offset_right = 412.0
+offset_bottom = 249.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gj3xv")
+
+[node name="LblTitre" type="Label" parent="PanelDescription"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 34.0
+grow_horizontal = 2
+theme = ExtResource("9_p80bw")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+
+[node name="LblDescription" type="Label" parent="PanelDescription"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 71.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("10_p3hlo")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+autowrap_mode = 3

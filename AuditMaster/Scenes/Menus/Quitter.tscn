@@ -1,0 +1,110 @@
+[gd_scene load_steps=8 format=3 uid="uid://bln53dhcid4x4"]
+
+[ext_resource type="Script" uid="uid://gxi4gegpmx0b" path="res://Scripts/Menus/Quitter.gd" id="1_xah16"]
+[ext_resource type="Texture2D" uid="uid://b8uukg53707xi" path="res://Assets/Images/Logos/LogoBlanc.png" id="2_g2ue7"]
+
+[sub_resource type="Gradient" id="Gradient_twca3"]
+offsets = PackedFloat32Array(0.5595238, 0.86904764)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_shqa6"]
+gradient = SubResource("Gradient_twca3")
+
+[sub_resource type="Animation" id="Animation_nrs4f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(832, 504.72882)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Logo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(518.00006, 287.9459)]
+}
+
+[sub_resource type="Animation" id="Animation_shqa6"]
+resource_name = "logo_disparition"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(978, 593.299), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Logo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(87, 27.350464), Vector2(576, 324)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nrs4f"]
+_data = {
+&"RESET": SubResource("Animation_nrs4f"),
+&"logo_disparition": SubResource("Animation_shqa6")
+}
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xah16")
+
+[node name="FondNoir" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_shqa6")
+
+[node name="Logo" type="TextureRect" parent="FondNoir"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 518.00006
+offset_top = 287.9459
+offset_right = 198.0
+offset_bottom = 152.01099
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_g2ue7")
+expand_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FondNoir"]
+libraries = {
+&"": SubResource("AnimationLibrary_nrs4f")
+}
+autoplay = "logo_disparition"

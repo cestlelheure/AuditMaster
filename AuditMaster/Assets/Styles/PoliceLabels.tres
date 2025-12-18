@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://dhniia3rjjbwk"]
+
+[ext_resource type="FontFile" uid="uid://cpu4h2e00pv85" path="res://Assets/Polices/Exo/Exo-Regular.ttf" id="1_5yh7d"]
+
+[resource]
+default_font = ExtResource("1_5yh7d")

@@ -1,7 +1,0 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://j7pgn62w107s"]
-
-[ext_resource type="Shader" uid="uid://cqqjq1tonicac" path="res://Scenes/ScenePrincipale.gdshader" id="1_jbk0b"]
-
-[resource]
-shader = ExtResource("1_jbk0b")
-shader_parameter/radius_scale = 0.0400000019
