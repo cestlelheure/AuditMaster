@@ -1,4 +1,5 @@
 extends Control
+class_name ScenePrincipale
 
 ## Scène Principale (Main Scene)
 ##
@@ -27,7 +28,7 @@ var boutons_cache: Dictionary = {}
 
 ## Stockage des Tweens actifs pour pouvoir les annuler proprement.
 ## Structure : { "nom_batiment_cle": Tween }
-var active_tweens: Dictionary = {} 
+var active_tweens: Dictionary = {}
 #endregion
 
 #region --- 2. RÉFÉRENCES (NODES) ---
@@ -106,10 +107,9 @@ var old_cred: int = 0
 
 #region --- 4. INITIALISATION (LIFECYCLE) ---
 
-func _ready() -> void:
-	# Initialisation des bonus liés au personnage choisi
-	PlayerStats.appliquer_bonus_demarrage()
-	
+## Initialisation de la scène.
+## Applique les bonus, connecte les signaux et lance le tutoriel si nécessaire.
+func _ready() -> void:	
 	# Connexion des signaux du Singleton PlayerStats
 	PlayerStats.audit_reussi.connect(_update_progress_logic)
 	PlayerStats.stats_updated.connect(_update_visuel_boutons)
@@ -188,7 +188,7 @@ func connecter_boutons_audit() -> void:
 					# Connexion optimisée avec bind(id_logique)
 					if not enfant.pressed.is_connected(_on_batiment_click):
 						enfant.pressed.connect(_on_batiment_click.bind(id_logique))
-					break 
+					break
 
 ## Connecte les 4 boutons de réponse du QCM.
 func connecter_boutons_reponse() -> void:
@@ -197,7 +197,7 @@ func connecter_boutons_reponse() -> void:
 			btn.pressed.connect(_on_reponse_click.bind(btn))
 			btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
-## Connecte les boutons des menus (Aide, Options, Quitter).
+## Connecte les boutons des menus (Aide, Options, Quitter) et ajoute les animations.
 func connecter_boutons_menu() -> void:
 	# Références aux boutons
 	var btn_aide = $FondSceneP/MainBtns/btnHelp
@@ -246,7 +246,7 @@ func reset_affichage() -> void:
 		if item and item.visible:
 			# Petite sécurité : on vérifie qu'il n'est pas déjà en train de se fermer (scale < 1)
 			# pour éviter de relancer l'anim en boucle si on clique vite
-			if item.scale.x > 0.1: 
+			if item.scale.x > 0.1:
 				animer_fermeture_popup(item)
 			else:
 				# Cas rare : s'il est déjà presque invisible, on le cache direct
@@ -261,8 +261,12 @@ func open_panel(target_panel: Panel) -> void:
 	reset_affichage()
 	animer_ouverture_popup(target_panel)
 	changer_etat_boutons_jeu(false)
+
+## Active ou désactive tous les boutons interactifs du jeu.
+## Utilisé pour bloquer les clics en arrière-plan quand un popup est ouvert.
+## [param actif]: [code]true[/code] pour débloquer, [code]false[/code] pour bloquer.
 func changer_etat_boutons_jeu(actif: bool) -> void:
-	#C'est pour bloquer tous les bouttons qui sont dans le background
+	# C'est pour bloquer tous les bouttons qui sont dans le background
 	for bouton in conteneur_boutons.get_children():
 		if bouton is BaseButton:
 			bouton.disabled = not actif
@@ -272,6 +276,8 @@ func changer_etat_boutons_jeu(actif: bool) -> void:
 	
 	
 ## Affiche la fiche descriptive d'un bâtiment (pré-QCM).
+## [param id_batiment]: L'ID unique (ex: "resto_u").
+## [param data]: Le dictionnaire de données associé.
 func afficher_description(id_batiment: String, data: Dictionary) -> void:
 	reset_affichage()
 	var popup_desc = $DescAudit
@@ -286,6 +292,7 @@ func afficher_description(id_batiment: String, data: Dictionary) -> void:
 	changer_etat_boutons_jeu(false)
 
 ## Prépare et affiche le QCM pour le bâtiment donné.
+## Pioche une question au hasard via le QuestionManager.
 func open_qcm(id_batiment: String) -> void:
 	reset_affichage()
 	animer_ouverture_popup(qcm)
@@ -380,7 +387,7 @@ func _on_btn_valider_final_pressed() -> void:
 		var malus = ville_data.penalite_qcm
 		PlayerStats.modifier_stats(malus, malus)
 		
-		if echec_popup: 
+		if echec_popup:
 			echec_popup.afficher("Faux !\n\n" + current_qcm_data.explication)
 	
 	_verifier_etat_partie()
@@ -402,9 +409,11 @@ func _verifier_etat_partie() -> void:
 		print("BRAVO : Victoire !")
 		# La transition est gérée par le signal audit_reussi -> _update_progress_logic
 
+## Lance la séquence de Game Over.
 func _declencher_game_over() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Defaite.tscn")
 
+## Quitte la partie et retourne au menu.
 func _on_quitter_oui_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
 	PlayerStats.reset_stats()
@@ -455,7 +464,7 @@ func _update_visuel_boutons(comp: int, cred: int, vie: int) -> void:
 		
 		if not is_instance_valid(btn_node): continue
 
-		#Bâtiment déjà réussi -> Grisé et désactivé
+		# Bâtiment déjà réussi -> Grisé et désactivé
 		if PlayerStats.a_deja_reussi(id_batiment):
 			_stop_clignotement(nom_btn)
 			btn_node.modulate = Color(0.5, 0.5, 0.5, 1.0)
@@ -596,7 +605,8 @@ func _bloquer_bouton_temporaire(id_batiment: String) -> void:
 				btn.disabled = false
 			return
 			
-## Ajoute l'effet élastique au survol d'un bouton
+## Ajoute l'effet élastique au survol d'un bouton.
+## Utilise des Tweens pour une animation fluide.
 func _ajouter_anim_survol(btn: BaseButton) -> void:
 	if not btn: return
 	
@@ -631,13 +641,14 @@ var tween_tuto: Tween
 var steps_tuto: Array = []
 
 ## Lance la séquence de tutoriel si le joueur ne l'a pas encore vue.
+## Configure les étapes (textes et éléments à mettre en surbrillance).
 func demarrer_tutoriel() -> void:
 	panel_tuto.visible = true
 	etape_tuto = 0
 	steps_tuto = [
 		{
 			"text": "Bienvenue, nouvelle recrue !\nJe suis votre superviseur. Votre objectif ? Auditer tout le campus sans vous faire virer.",
-			"target": null 
+			"target": null
 		},
 		{
 			"text": "Voici vos RESSOURCES VITALES.\nCompétence (Bleu) et Crédibilité (Orange). C'est votre monnaie d'échange.",
@@ -669,6 +680,7 @@ func demarrer_tutoriel() -> void:
 	changer_etat_boutons_jeu(false)
 	afficher_etape_tuto()
 
+## Affiche l'étape actuelle du tuto et fait clignoter l'élément concerné.
 func afficher_etape_tuto() -> void:
 	if tween_tuto: tween_tuto.kill()
 	reset_couleurs_tuto()
@@ -685,6 +697,7 @@ func _on_tuto_suivant_pressed() -> void:
 	etape_tuto += 1
 	afficher_etape_tuto()
 
+## Fait clignoter un élément d'interface en jaune pour guider l'œil du joueur.
 func clignoter_element(node: Control) -> void:
 	if not is_instance_valid(node): return
 	tween_tuto = create_tween().set_loops()
@@ -692,12 +705,14 @@ func clignoter_element(node: Control) -> void:
 	tween_tuto.tween_property(node, "modulate", Color(2, 2, 0), 0.5)
 	tween_tuto.tween_property(node, "modulate", Color.WHITE, 0.5)
 
+## Remet les couleurs normales sur tous les éléments après le tuto.
 func reset_couleurs_tuto() -> void:
 	var elements_a_reset = [lbl_stat_comp, lbl_stat_cred, container_vies, conteneur_boutons]
 	for item in elements_a_reset:
 		if is_instance_valid(item):
 			item.modulate = Color.WHITE
 
+## Termine le tutoriel et rend le contrôle au joueur.
 func fin_tutoriel() -> void:
 	if tween_tuto: tween_tuto.kill()
 	reset_couleurs_tuto()

@@ -1,13 +1,19 @@
 extends Control
+class_name EcranChoixPersonnage
 
 ## SÉLECTION DU PERSONNAGE
+##
 ## Version Finale : IDs avec Majuscules, compatible PlayerStats, Références individuelles.
+## Ce script gère le choix de la classe du joueur. Il affiche les descriptions
+## et envoie le choix final au Singleton [PlayerStats].
 
-# --- RÉFÉRENCES NAVIGATION ---
+#region --- 1. RÉFÉRENCES UI ---
+
+# --- NAVIGATION ---
 @onready var btn_retour: Button = $HBoxBoutonsValidations/btnRetour
 @onready var btn_valider: Button = $HBoxBoutonsValidations/btnValider
 
-# --- RÉFÉRENCES PERSONNAGES (Boutons individuels) ---
+# --- PERSONNAGES (Boutons individuels) ---
 @onready var btn_expert: Button = $VBoxExpert/BtnExpert
 @onready var btn_genie: Button = $VBoxGenie/BtnGenie
 @onready var btn_veteran: Button = $VBoxVeteran/BtnVeteran
@@ -17,10 +23,12 @@ extends Control
 @onready var panel_desc: Panel = $PanelDescription
 @onready var lbl_titre: Label = $PanelDescription/LblTitre
 @onready var lbl_texte: Label = $PanelDescription/LblDescription
+#endregion
 
+#region --- 2. DONNÉES & ÉTAT ---
 
-# --- DONNÉES ---
-# Les clés correspondent aux IDs attendus par PlayerStats
+## Base de données des profils.
+## Les clés (Expert, Genie...) doivent correspondre aux IDs attendus par [PlayerStats].
 var profils_persos = {
 	"Expert": {
 		"titre": "L'EXPERT ANALYTIQUE",
@@ -40,17 +48,23 @@ var profils_persos = {
 	}
 }
 
+## Mémoire tampon du choix en cours (avant validation).
 var choix_temporaire: String = ""
+
+## Tween pour l'animation du panneau de description.
 var tween_desc: Tween
+#endregion
+
+#region --- 3. INITIALISATION ---
 
 func _ready() -> void:
-	# Etat initial
+	# Etat initial : On cache les éléments de validation
 	btn_valider.visible = false
 	btn_valider.modulate.a = 0
 	panel_desc.visible = false
-	panel_desc.scale = Vector2.ZERO 
+	panel_desc.scale = Vector2.ZERO
 	
-	# Liste manuelle des boutons pour appliquer la logique
+	# Liste manuelle des boutons pour appliquer la logique de connexion en boucle
 	var liste_boutons = [btn_expert, btn_genie, btn_sociable, btn_veteran]
 	
 	for btn in liste_boutons:
@@ -60,42 +74,51 @@ func _ready() -> void:
 	btn_valider.pressed.connect(_on_btn_valider_pressed)
 	btn_retour.pressed.connect(_on_btn_retour_pressed)
 
+## Configure un bouton de personnage (Parsing d'ID et Animation).
 func _setup_bouton(bouton: Button) -> void:
 	if not bouton: return
 	
 	bouton.pivot_offset = bouton.size / 2
 	bouton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	
-	# On enlève "Btn" pour récupérer le nom (Ex: "BtnExpert" -> "Expert")
+	# Parsing : On enlève "Btn" pour récupérer le nom (Ex: "BtnExpert" -> "Expert")
 	var id_perso = bouton.name.replace("Btn", "")
 	
 	# Mapping spécial : Si le bouton s'appelle "BtnSociable", on force l'ID "Social"
+	# pour correspondre à la clé du dictionnaire et au Singleton.
 	if id_perso == "Sociable":
 		id_perso = "Social"
 	
-	# Connexions
+	# Connexions du signal de sélection
 	if not bouton.pressed.is_connected(_on_perso_click):
 		bouton.pressed.connect(_on_perso_click.bind(id_perso))
 	
+	# Connexions des animations de survol
 	bouton.mouse_entered.connect(_animer_bouton.bind(bouton, 1.15))
 	bouton.mouse_exited.connect(_animer_bouton.bind(bouton, 1.0))
+#endregion
 
+#region --- 4. LOGIQUE DE SÉLECTION ---
+
+## Action lors du clic sur un avatar.
+## Met à jour le texte descriptif et affiche le bouton de validation.
 func _on_perso_click(perso_id: String) -> void:
 	choix_temporaire = perso_id
 	
-	# Mise à jour du texte
+	# Mise à jour du texte depuis le dictionnaire
 	if profils_persos.has(perso_id):
 		lbl_titre.text = profils_persos[perso_id]["titre"]
 		lbl_texte.text = profils_persos[perso_id]["desc"]
 	
 	_afficher_description()
 	
-	# Apparition bouton valider
+	# Apparition fluide du bouton valider si ce n'est pas déjà fait
 	if not btn_valider.visible:
 		btn_valider.visible = true
 		var t = create_tween()
 		t.tween_property(btn_valider, "modulate:a", 1.0, 0.3)
 
+## Affiche le panneau de description avec un effet "Pop".
 func _afficher_description() -> void:
 	if tween_desc: tween_desc.kill()
 	panel_desc.visible = true
@@ -105,20 +128,26 @@ func _afficher_description() -> void:
 	panel_desc.scale = Vector2(0.8, 0.8)
 	tween_desc.tween_property(panel_desc, "scale", Vector2.ONE, 0.4)
 
+## Animation générique de survol.
 func _animer_bouton(btn: Control, echelle: float) -> void:
 	var t = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	t.tween_property(btn, "scale", Vector2(echelle, echelle), 0.4)
+#endregion
 
+#region --- 5. VALIDATION & NAVIGATION ---
+
+## Valide le choix définitif du personnage.
+## Enregistre les stats dans [PlayerStats] et lance la scène principale.
 func _on_btn_valider_pressed() -> void:
 	if choix_temporaire != "":
 		if PlayerStats:
-			# 1. Enregistrement
+			# 1. Enregistrement de l'ID (ex: "Expert")
 			PlayerStats.personnage_choisi = choix_temporaire
-			# 2. Application des bonus IMMÉDIATE
+			# 2. Application des bonus IMMÉDIATE (PV, Compétence, Crédibilité)
 			PlayerStats.appliquer_bonus_demarrage()
 			print("Personnage validé : ", PlayerStats.personnage_choisi)
 		
-		# Anim Sortie
+		# Anim Sortie : On fait disparaître les avatars proprement
 		var t = create_tween()
 		t.set_parallel(true)
 		if btn_expert: t.tween_property(btn_expert, "modulate:a", 0.0, 0.2)
@@ -131,3 +160,4 @@ func _on_btn_valider_pressed() -> void:
 
 func _on_btn_retour_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/selection_universite.tscn")
+#endregion
