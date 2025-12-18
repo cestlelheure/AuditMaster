@@ -229,6 +229,7 @@ AuditMaster/
     │   └── 📜 ControleAudio.gd         # Gestion du son
     │
     ├── 📁 Interfaces/          # Scripts UI (Popups, Boutons)
+    │   └── ...
     │
     ├── 📁 Jeu/                 # Logique de la boucle de jeu
     │   ├── 📜 ScenePrincipale.gd
