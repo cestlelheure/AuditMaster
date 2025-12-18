@@ -81,7 +81,7 @@ Ce simulateur a été conçu pour enseigner :
 
 | Écran principal | Système de QCM | 
 | :---------------:| :---------------:|
-| ![Ecran principal](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranPricipal.png) | ![Interface QCM](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranQCM.png) |
+| ![Ecran principal](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranPrincipal.png) | ![Interface QCM](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranQCM.png) |
 | *Exploration de la carte* | *Prise de décision durant l'audit* |
 
 
