@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bdiy4favdy40o"]
+[gd_scene load_steps=20 format=3 uid="uid://bdiy4favdy40o"]
 
 [ext_resource type="Script" uid="uid://cqu38nhco25no" path="res://Scenes/ecran_accueil.gd" id="1_my308"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="1_ne1ap"]
@@ -10,6 +10,7 @@
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="6_jyojg"]
 [ext_resource type="Theme" uid="uid://dvrd8noj4hnnu" path="res://Scenes/theme_boutonsV2.tres" id="7_jt8oc"]
 [ext_resource type="AudioStream" uid="uid://bdbxv141m4cq3" path="res://Assets/Sounds/SoundPOP.mp3" id="9_1aeqa"]
+[ext_resource type="AudioStream" uid="uid://cavyripl2suaf" path="res://Assets/Sounds/Song-Click.mp3" id="11_47kss"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta1iy"]
 bg_color = Color(0.033853274, 0.03385329, 0.033853233, 1)
@@ -120,6 +121,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_ne1ap")
 script = ExtResource("1_my308")
+
+[node name="SongClick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_47kss")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1

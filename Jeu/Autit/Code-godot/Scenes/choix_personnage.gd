@@ -103,6 +103,7 @@ func _setup_bouton(bouton: Button) -> void:
 ## Action lors du clic sur un avatar.
 ## Met à jour le texte descriptif et affiche le bouton de validation.
 func _on_perso_click(perso_id: String) -> void:
+	$SongClick.play()
 	choix_temporaire = perso_id
 	
 	# Mise à jour du texte depuis le dictionnaire
@@ -139,6 +140,8 @@ func _animer_bouton(btn: Control, echelle: float) -> void:
 ## Valide le choix définitif du personnage.
 ## Enregistre les stats dans [PlayerStats] et lance la scène principale.
 func _on_btn_valider_pressed() -> void:
+	$SongClick.play()
+	await get_tree().create_timer(0.1).timeout
 	if choix_temporaire != "":
 		if PlayerStats:
 			# 1. Enregistrement de l'ID (ex: "Expert")
@@ -159,5 +162,7 @@ func _on_btn_valider_pressed() -> void:
 		get_tree().change_scene_to_file("res://Scenes/ScenePrincipale.tscn")
 
 func _on_btn_retour_pressed() -> void:
+	$SongClick.play()
+	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_file("res://Scenes/selection_universite.tscn")
 #endregion
