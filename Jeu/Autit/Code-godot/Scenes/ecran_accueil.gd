@@ -143,7 +143,7 @@ func _on_btn_quitter_pressed() -> void:
 
 ## Confirme la fermeture du jeu.
 func _on_btn_quitter_oui_pressed() -> void:
-	get_tree().quit()
+	get_tree().change_scene_to_file("res://Scenes/Quitter.tscn")
 
 ## Annule la fermeture et revient au menu.
 func _on_btn_quitter_non_pressed() -> void:

@@ -1,75 +1,157 @@
 extends Control
-class_name EcranVictoire
 
-## Écran de Victoire (Cinématique & Menu).
-##
-## Ce script gère la séquence de fin de jeu :
-## 1. Joue une vidéo de victoire (Intro).
-## 2. Une fois la vidéo finie, affiche le panneau de félicitations et le bouton retour.
-##
-## Note technique : Utilise une approche défensive ([method get_node_or_null]) 
-## pour éviter les crashs si l'architecture de la scène est modifiée.
+## ÉCRAN DE VICTOIRE
+## Affiche le score, le rang, et gère la navigation avec confirmation de sortie.
 
-#region --- 1. RÉFÉRENCES SÉCURISÉES ---
+#region --- 1. RÉFÉRENCES ---
+# Le panneau principal avec les scores
+@onready var panel_score: Panel = $Fond/PanelVictoire
+@onready var lbl_score: Label = $Fond/PanelVictoire/LblScore
+@onready var lbl_rang: Label = $Fond/PanelVictoire/LblRang
 
-# On utilise get_node_or_null pour ne pas planter si le chemin est faux.
-# C'est utile si tu décides de changer le nom des nœuds plus tard.
+# Les boutons principaux (Menu, Quitter)
+@onready var main_btns: HBoxContainer = $Fond/PanelVictoire/HBoxBoutons
 
-## Le panneau contenant le texte de félicitations.
-@onready var panel_victoire := get_node_or_null("TextureRect/PanelVictoire")
+# Le panneau de confirmation "Quitter"
+@onready var panel_quitter: Panel = $Fond/PanelQuitter
 
-## Le lecteur vidéo (VideoStreamPlayer).
-@onready var video_victoire := get_node_or_null("VideoVictoire")
+# Audio (Optionnel)
+@onready var sfx_ui: AudioStreamPlayer = $SfxUI 
 
-## L'image de fond statique (affichée après la vidéo).
-@onready var fond := get_node_or_null("Fond")
-
-## Le logo du jeu.
-@onready var logo := get_node_or_null("Logo")
 #endregion
 
 #region --- 2. INITIALISATION ---
 
 func _ready() -> void:
-	# Au démarrage, on cache les éléments statiques pour laisser place à la vidéo.
-	if fond: fond.visible = false
-	if logo: logo.visible = false
-	# (Note: Assure-toi que la vidéo est en Autoplay dans l'éditeur)
+	# 1. État initial (Caché pour l'animation)
+	panel_score.scale = Vector2.ZERO
+	# On s'assure que le pivot est au centre pour le zoom
+	panel_score.pivot_offset = panel_score.size / 2 
+	
+	panel_quitter.visible = false
+	panel_quitter.modulate.a = 0
+	
+	# 2. Calcul des Scores et du Rang
+	_calculer_resultats()
+	
+	# 3. Setup des Boutons (Juice + Connexions)
+	_setup_boutons()
+	
+	# 4. Lancement de l'animation d'entrée
+	_anim_entree()
+
+func _calculer_resultats() -> void:
+	var comp = PlayerStats.competence
+	var cred = PlayerStats.credibilite
+	
+	# Détermination du Rang
+	var rang_titre = "Stagiaire"
+	var couleur = Color.LIGHT_GRAY
+	
+	if comp >= 18 and cred >= 18:
+		rang_titre = "LÉGENDE DE L'AUDIT"
+		couleur = Color.GOLD
+	elif comp >= 15:
+		rang_titre = "Expert Confirmé"
+		couleur = Color.GREEN_YELLOW
+	elif cred >= 15:
+		rang_titre = "Diplomate de Génie"
+		couleur = Color.CYAN
+	else:
+		rang_titre = "Auditeur Junior"
+		couleur = Color.WHITE
+	
+	# Mise à jour des Labels
+	lbl_score.text = "Compétence : %d  |  Crédibilité : %d" % [comp, cred]
+	lbl_rang.text = rang_titre
+	lbl_rang.modulate = couleur
+
+func _anim_entree() -> void:
+	# Animation "Pop" élastique du panneau de score
+	var t = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(panel_score, "scale", Vector2.ONE, 0.6)
+
 #endregion
 
-#region --- 3. LOGIQUE SÉQUENTIELLE ---
+#region --- 3. GESTION DES BOUTONS (JUICE & CONNEXIONS) ---
 
-## Fonction appelée automatiquement quand la vidéo se termine (Signal "finished").
-## Opère la transition entre "Mode Cinéma" et "Mode Menu".
-func _on_video_stream_player_finished() -> void:
-	# 1. On cache la vidéo
-	if video_victoire:
-		video_victoire.visible = false
-	else:
-		push_warning("EcranVictoire : Le nœud 'video_victoire' est introuvable.")
-
-	# 2. On affiche le fond
-	if fond:
-		fond.visible = true
-	else:
-		push_warning("EcranVictoire : Le nœud 'fond' est introuvable.")
+func _setup_boutons() -> void:
+	# 1. Connexions des boutons principaux
+	# (On suppose que HBoxBoutons contient BtnMenu et BtnQuitter)
+	var btn_menu = main_btns.get_node_or_null("BtnMenu")
+	var btn_quit = main_btns.get_node_or_null("BtnQuitter")
+	
+	if btn_menu:
+		btn_menu.pressed.connect(_on_btn_menu_pressed)
+		_connecter_effets_bouton(btn_menu)
 		
-	# 3. On affiche le logo
-	if logo:
-		logo.visible = true
-	else:
-		push_warning("EcranVictoire : Le nœud 'logo' est introuvable.")
+	if btn_quit:
+		btn_quit.pressed.connect(_on_btn_quitter_pressed)
+		_connecter_effets_bouton(btn_quit)
 
-	# 4. On affiche le panneau de contrôle (Boutons)
-	if panel_victoire:
-		panel_victoire.visible = true
-	else:
-		push_warning("EcranVictoire : Le nœud 'panel_victoire' est introuvable.")
+	# 2. Connexions des boutons du Panel Quitter (Oui/Non)
+	# On utilise find_child pour les trouver même s'ils sont dans des sous-conteneurs
+	var btn_oui = panel_quitter.find_child("BtnOui", true, false)
+	var btn_non = panel_quitter.find_child("BtnNon", true, false)
+	
+	if btn_oui:
+		if not btn_oui.pressed.is_connected(_on_btn_quitter_oui_pressed):
+			btn_oui.pressed.connect(_on_btn_quitter_oui_pressed)
+		_connecter_effets_bouton(btn_oui)
+		
+	if btn_non:
+		if not btn_non.pressed.is_connected(_on_btn_quitter_non_pressed):
+			btn_non.pressed.connect(_on_btn_quitter_non_pressed)
+		_connecter_effets_bouton(btn_non)
+
+## Ajoute l'effet "Juice" (agrandissement) et le son
+func _connecter_effets_bouton(bouton: BaseButton) -> void:
+	bouton.pivot_offset = bouton.size / 2
+	bouton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	
+	# Animation Survol
+	bouton.mouse_entered.connect(func():
+		var t = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		t.tween_property(bouton, "scale", Vector2(1.1, 1.1), 0.3)
+	)
+	
+	bouton.mouse_exited.connect(func():
+		var t = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		t.tween_property(bouton, "scale", Vector2.ONE, 0.3)
+	)
+	
+	# Son
+	if sfx_ui:
+		bouton.pressed.connect(sfx_ui.play)
+
 #endregion
 
 #region --- 4. NAVIGATION ---
 
-## Retourne au menu principal pour rejouer.
-func _on_btn_retour_menu_pressed() -> void:
+func _on_btn_menu_pressed() -> void:
+	PlayerStats.reset_stats()
 	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
+
+func _on_btn_quitter_pressed() -> void:
+	# On ouvre le panneau de confirmation
+	panel_quitter.visible = true
+	# On cache/grise les boutons principaux pour éviter de cliquer deux fois
+	panel_score.visible = false
+	
+	var t = create_tween()
+	t.tween_property(panel_quitter, "modulate:a", 1.0, 0.2)
+
+func _on_btn_quitter_oui_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/Quitter.tscn")
+	
+
+func _on_btn_quitter_non_pressed() -> void:
+	# On ferme le panneau
+	var t = create_tween()
+	t.tween_property(panel_quitter, "modulate:a", 0.0, 0.2)
+	await t.finished
+	
+	panel_quitter.visible = false
+	panel_score.visible = true
+
 #endregion

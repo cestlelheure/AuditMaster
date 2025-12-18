@@ -1,10 +1,84 @@
-[gd_scene load_steps=6 format=3 uid="uid://d1rj3q4uomxre"]
+[gd_scene load_steps=18 format=3 uid="uid://d1rj3q4uomxre"]
 
-[ext_resource type="Script" uid="uid://qran3fn5kuq6" path="res://Scenes/Defaite.gd" id="1_y5mtf"]
+[ext_resource type="Script" uid="uid://ddfblo8yh22d4" path="res://Scenes/defaite.gd" id="1_djyjg"]
+[ext_resource type="AudioStream" uid="uid://bdbxv141m4cq3" path="res://Assets/Sounds/SoundPOP.mp3" id="2_82dor"]
 [ext_resource type="Texture2D" uid="uid://c1k6khc8qwhbn" path="res://Assets/Images/Fonds/Gemini_Generated_Image_1tqkex1tqkex1tqk.png" id="2_djyjg"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="3_21cwn"]
-[ext_resource type="FontFile" uid="uid://do83k2nivj05" path="res://Assets/Police/Exo/Exo-Bold.ttf" id="4_nn8p4"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="5_giy4o"]
+[ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="5_ot0ol"]
+[ext_resource type="Theme" uid="uid://dvrd8noj4hnnu" path="res://Scenes/theme_boutonsV2.tres" id="7_kgrbj"]
+[ext_resource type="StyleBox" uid="uid://bl4ivc56stc5l" path="res://Scenes/theme_boutons_SPpressed.tres" id="8_cvam4"]
+[ext_resource type="StyleBox" uid="uid://cwijbpwsc0oub" path="res://Scenes/theme_boutons_SP.tres" id="9_1squw"]
+[ext_resource type="Texture2D" uid="uid://ci2ekb1hrlxkr" path="res://Assets/Images/Logo/Logo-blanc-pour-credits.png" id="10_82dor"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_afeiu"]
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 0.8901961)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pviir"]
+bg_color = Color(0.19434929, 0.19434926, 0.19434926, 0.8901961)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mg14i"]
+bg_color = Color(0, 0, 0, 1)
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2jdqf"]
+bg_color = Color(0, 0, 0, 1)
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Animation" id="Animation_rcc3w"]
+resource_name = "logo"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(371, -227), Vector2(371, -2)]
+}
+
+[sub_resource type="Animation" id="Animation_harnp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(371, -2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t2fua"]
+_data = {
+&"RESET": SubResource("Animation_harnp"),
+&"logo": SubResource("Animation_rcc3w")
+}
 
 [node name="Defaite" type="Control"]
 layout_mode = 3
@@ -13,9 +87,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_y5mtf")
+script = ExtResource("1_djyjg")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="SfxUI" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_82dor")
+
+[node name="Fond" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,37 +102,222 @@ grow_vertical = 2
 texture = ExtResource("2_djyjg")
 expand_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="PanelDefaite" type="Panel" parent="Fond"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -364.0
+offset_top = -93.0
+offset_right = 364.0
+offset_bottom = 283.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="LabelDefaite" type="Label" parent="VBoxContainer"]
-layout_mode = 2
 theme = ExtResource("3_21cwn")
-theme_override_fonts/font = ExtResource("4_nn8p4")
-theme_override_font_sizes/font_size = 32
-text = "Tu as perdu"
-horizontal_alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_afeiu")
 
-[node name="LblMessage" type="Label" parent="VBoxContainer"]
-layout_mode = 2
+[node name="LblTitre" type="Label" parent="Fond/PanelDefaite"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme = ExtResource("3_21cwn")
+theme_override_font_sizes/font_size = 32
+text = "DEFAITE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LblDescription" type="Label" parent="Fond/PanelDefaite"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -322.0
+offset_top = -83.0
+offset_right = 322.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_ot0ol")
+text = "Blablabli blablabla"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="BtnRetourAcceuil" type="Button" parent="VBoxContainer"]
+[node name="LblScore" type="Label" parent="Fond/PanelDefaite"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = 3.0
+offset_right = 175.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_ot0ol")
+theme_override_font_sizes/font_size = 19
+text = "LblScore"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LblRang" type="Label" parent="Fond/PanelDefaite"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = 64.0
+offset_right = 31.0
+offset_bottom = 87.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_ot0ol")
+text = "LblRang"
+
+[node name="HBoxBoutons" type="HBoxContainer" parent="Fond/PanelDefaite"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -209.0
+offset_top = -63.0
+offset_right = 210.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="BtnMenu" type="Button" parent="Fond/PanelDefaite/HBoxBoutons"]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 theme = ExtResource("5_giy4o")
-theme_override_fonts/font = ExtResource("4_nn8p4")
 theme_override_font_sizes/font_size = 32
-text = "Retour a l'acceuil"
+text = "Menu"
+expand_icon = true
+
+[node name="BtnQuitter" type="Button" parent="Fond/PanelDefaite/HBoxBoutons"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = ExtResource("5_giy4o")
+theme_override_font_sizes/font_size = 32
+text = "Quitter"
+expand_icon = true
+
+[node name="PanelQuitter" type="Panel" parent="Fond"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -221.0
+offset_top = -3.0
+offset_right = 221.0
+offset_bottom = 261.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pviir")
+
+[node name="lbl_title_quitter" type="Label" parent="Fond/PanelQuitter"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme = ExtResource("3_21cwn")
+theme_override_font_sizes/font_size = 50
+text = "Quitter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lbl_confirmation" type="Label" parent="Fond/PanelQuitter"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -12.0
+offset_right = 175.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_ot0ol")
+theme_override_font_sizes/font_size = 19
+text = "Êtes vous sûr de vouloir quitter ?"
+horizontal_alignment = 1
+
+[node name="HBoxBoutons" type="HBoxContainer" parent="Fond/PanelQuitter"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -162.0
+offset_top = -57.0
+offset_right = 162.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="BtnNon" type="Button" parent="Fond/PanelQuitter/HBoxBoutons"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = ExtResource("7_kgrbj")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_mg14i")
+theme_override_styles/pressed = ExtResource("8_cvam4")
+theme_override_styles/hover = ExtResource("9_1squw")
+text = "Non"
+expand_icon = true
+
+[node name="BtnOui" type="Button" parent="Fond/PanelQuitter/HBoxBoutons"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = ExtResource("7_kgrbj")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_2jdqf")
+theme_override_styles/pressed = ExtResource("8_cvam4")
+theme_override_styles/hover = ExtResource("9_1squw")
+text = "Oui"
+expand_icon = true
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -205.0
+offset_top = -2.0
+offset_right = 191.0
+offset_bottom = 238.2315
+grow_horizontal = 2
+texture = ExtResource("10_82dor")
+expand_mode = 5
+stretch_mode = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_t2fua")
+}
+autoplay = "logo"
