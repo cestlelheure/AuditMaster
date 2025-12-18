@@ -328,6 +328,7 @@ func open_qcm(id_batiment: String) -> void:
 ## Appelée lors du clic sur un bâtiment.
 ## Affiche la description si le bâtiment n'est pas déjà audité.
 func _on_batiment_click(id_batiment: String) -> void:
+	$Clic.play()
 	if PlayerStats.a_deja_reussi(id_batiment):
 		if echec_popup: echec_popup.afficher("Déjà audité avec succès !")
 		return
@@ -341,6 +342,7 @@ func _on_batiment_click(id_batiment: String) -> void:
 ## Appelée quand le joueur valide son entrée dans le bâtiment (Bouton "Lancer").
 ## Vérifie les pré-requis (Compétence/Crédibilité).
 func _on_btn_go_qcm_pressed() -> void:
+	$Clic.play()
 	reset_affichage()
 	var data = QuestionManager.get_building_data(nom_audit)
 	
@@ -361,6 +363,7 @@ func _on_btn_go_qcm_pressed() -> void:
 
 ## Gestion du clic sur une réponse (sélection visuelle).
 func _on_reponse_click(bouton: BaseButton) -> void:
+	$Clic.play()
 	var index = qcm_btns.find(bouton)
 	if index != -1:
 		reponse_selectionnee = qcm_labels[index].text
@@ -371,6 +374,7 @@ func _on_reponse_click(bouton: BaseButton) -> void:
 ## Validation finale de la réponse choisie.
 ## Applique les récompenses ou les pénalités.
 func _on_btn_valider_final_pressed() -> void:
+	$Clic.play()
 	if reponse_selectionnee.is_empty(): return
 	
 	var data_batiment = QuestionManager.get_building_data(nom_audit)
@@ -421,6 +425,7 @@ func _declencher_game_over() -> void:
 
 ## Quitte la partie.
 func _on_quitter_oui_pressed() -> void:
+	$Clic.play()
 	SonAmbiant.play()
 	get_tree().change_scene_to_file("res://Scenes/Menus/EcranAccueil.tscn")
 #endregion
@@ -699,6 +704,7 @@ func afficher_etape_tuto() -> void:
 		fin_tutoriel()
 
 func _on_tuto_suivant_pressed() -> void:
+	$Clic.play()
 	etape_tuto += 1
 	afficher_etape_tuto()
 
