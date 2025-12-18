@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=37 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scenes/scene_principale.gd" id="1_t2pxv"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sounds/Ambiant_song.mp3" id="3_acu7q"]
@@ -18,12 +18,14 @@
 [ext_resource type="Texture2D" uid="uid://hfjub3u4t4k" path="res://Assets/Images/Pôles/SUAPS(services sportifs).png" id="13_qasy3"]
 [ext_resource type="StyleBox" uid="uid://cwijbpwsc0oub" path="res://Scenes/theme_boutons_SP.tres" id="14_3c2qn"]
 [ext_resource type="StyleBox" uid="uid://bl4ivc56stc5l" path="res://Scenes/theme_boutons_SPpressed.tres" id="15_e418u"]
-[ext_resource type="Texture2D" uid="uid://hudl48tf6quu" path="res://Images/fondQCM.png" id="16_wj60q"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="17_wj60q"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="18_fh0lf"]
 [ext_resource type="Script" uid="uid://cymvrglnk3c4m" path="res://Scenes/echec_popup.gd" id="19_jol01"]
 [ext_resource type="Material" uid="uid://j7pgn62w107s" path="res://Scenes/style_coins_ronds.tres" id="21_rx734"]
+[ext_resource type="Texture2D" uid="uid://cw7gxhlme5xm4" path="res://Assets/Images/Fonds/Gemini_Generated_Image_8wyi858wyi858wyi.png" id="23_qebj6"]
 [ext_resource type="AudioStream" uid="uid://bdbxv141m4cq3" path="res://Assets/Sounds/SoundPOP.mp3" id="23_rx734"]
+[ext_resource type="Texture2D" uid="uid://c6vvxglf6tor5" path="res://Assets/Images/Fonds/Gemini_Generated_Image_tcczg7tcczg7tccz.png" id="24_jtyv0"]
+[ext_resource type="Texture2D" uid="uid://bu70xhht80g71" path="res://Assets/Images/Fonds/Gemini_Generated_Image_pffcw0pffcw0pffc.png" id="25_qebj6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7s5k2"]
 bg_color = Color(0.2627451, 0.2627451, 0.2627451, 0.5686275)
@@ -79,7 +81,7 @@ corner_radius_bottom_left = 15
 [sub_resource type="Theme" id="Theme_fh0lf"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fh0lf"]
-texture = ExtResource("16_wj60q")
+texture = ExtResource("25_qebj6")
 
 [node name="ScenePrincipale" type="Control"]
 layout_mode = 3
@@ -226,6 +228,7 @@ theme_override_font_sizes/font_size = 20
 text = "AIDE"
 
 [node name="PanelAide" type="Panel" parent="FondSceneP/MainBtns/btnHelp"]
+visible = false
 custom_minimum_size = Vector2(600, 350)
 layout_mode = 1
 anchors_preset = 8
@@ -546,7 +549,7 @@ offset_bottom = 228.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_fh0lf")
-texture = ExtResource("16_wj60q")
+texture = ExtResource("23_qebj6")
 expand_mode = 2
 
 [node name="lbl_title_audit" type="Label" parent="DescAudit"]
@@ -554,11 +557,13 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -200.5
-offset_right = 200.5
+offset_left = -239.0
+offset_top = 27.0
+offset_right = 239.0
 offset_bottom = 88.0
 grow_horizontal = 2
 theme = ExtResource("18_fh0lf")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "Bibliothèque universitaire"
 horizontal_alignment = 1
@@ -571,13 +576,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -22.5
-offset_right = 170.0
-offset_bottom = 22.5
+offset_left = -251.0
+offset_top = -80.0
+offset_right = 251.0
+offset_bottom = 95.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("17_wj60q")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Description de l'audit"
 horizontal_alignment = 1
@@ -592,9 +598,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -237.0
-offset_top = -54.5
+offset_top = -69.0
 offset_right = 238.0
-offset_bottom = -12.5
+offset_bottom = -27.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 100
@@ -626,13 +632,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -284.0
-offset_top = -183.0
+offset_left = -293.0
+offset_top = -242.0
 offset_right = 316.0
-offset_bottom = 238.0
+offset_bottom = 290.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("16_wj60q")
+texture = ExtResource("24_jtyv0")
 expand_mode = 2
 
 [node name="lbl_title_audit" type="Label" parent="QCM"]
@@ -640,11 +646,13 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -200.5
-offset_right = 200.5
-offset_bottom = 88.0
+offset_left = -269.5
+offset_top = 20.0
+offset_right = 271.5
+offset_bottom = 79.0
 grow_horizontal = 2
 theme = ExtResource("18_fh0lf")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "Bibliothèque universitaire"
 horizontal_alignment = 1
@@ -657,13 +665,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -175.0
-offset_top = -122.5
-offset_right = 175.0
-offset_bottom = -65.5
+offset_left = -271.5
+offset_top = -151.0
+offset_right = 274.5
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("17_wj60q")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 19
 text = "bzbbzbzbzbzzzbzb"
 horizontal_alignment = 1
@@ -676,15 +685,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -248.0
-offset_top = -35.5
-offset_right = 248.0
-offset_bottom = 122.5
+offset_left = -267.5
+offset_top = -2.5
+offset_right = 269.5
+offset_bottom = 178.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 4
+alignment = 1
 
 [node name="btnRep1" type="Button" parent="QCM/VBoxRepQCM"]
-custom_minimum_size = Vector2(0, 35)
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("12_bv5cm")
@@ -707,7 +718,7 @@ text = "bzbzzbzz"
 horizontal_alignment = 1
 
 [node name="btnRep2" type="Button" parent="QCM/VBoxRepQCM"]
-custom_minimum_size = Vector2(0, 35)
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("12_bv5cm")
@@ -730,7 +741,7 @@ text = "bzzbbzzbzz"
 horizontal_alignment = 1
 
 [node name="btnRep3" type="Button" parent="QCM/VBoxRepQCM"]
-custom_minimum_size = Vector2(0, 35)
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("12_bv5cm")
@@ -753,7 +764,7 @@ text = "bbzzbzbzzbz"
 horizontal_alignment = 1
 
 [node name="btnRep4" type="Button" parent="QCM/VBoxRepQCM"]
-custom_minimum_size = Vector2(0, 35)
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("12_bv5cm")
@@ -782,10 +793,10 @@ anchor_left = 0.5
 anchor_top = 0.98800004
 anchor_right = 0.5
 anchor_bottom = 0.98800004
-offset_left = -158.0
-offset_top = -55.44803
-offset_right = 209.0
-offset_bottom = -5.4480286
+offset_left = -157.5
+offset_top = -61.616028
+offset_right = 209.5
+offset_bottom = -6.616028
 grow_horizontal = 2
 grow_vertical = 0
 scale = Vector2(0.85, 0.85)
@@ -809,7 +820,6 @@ text = "Valider
 expand_icon = true
 
 [node name="EchecPopup" type="TextureRect" parent="."]
-visible = false
 material = ExtResource("21_rx734")
 layout_mode = 0
 offset_left = 289.0
@@ -817,17 +827,25 @@ offset_top = 203.0
 offset_right = 867.0
 offset_bottom = 488.0
 mouse_filter = 0
-texture = ExtResource("16_wj60q")
+texture = ExtResource("25_qebj6")
 expand_mode = 1
 script = ExtResource("19_jol01")
 
 [node name="LblEchec" type="Label" parent="EchecPopup"]
-layout_mode = 0
-offset_left = 92.0
-offset_top = 58.0
-offset_right = 482.0
-offset_bottom = 181.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -262.0
+offset_top = -117.5
+offset_right = 262.0
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("18_fh0lf")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "xxxxxxx"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -836,9 +854,9 @@ autowrap_mode = 3
 [node name="BtnEchec" type="Button" parent="EchecPopup"]
 layout_mode = 0
 offset_left = 214.0
-offset_top = 218.0
+offset_top = 236.0
 offset_right = 372.0
-offset_bottom = 256.0
+offset_bottom = 274.0
 theme = ExtResource("12_bv5cm")
 text = "Fermer"
 
@@ -854,11 +872,12 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_fh0lf")
 
 [node name="LblExplication" type="Label" parent="PanelTuto"]
 layout_mode = 0
-offset_left = 45.0
+offset_left = 72.0
 offset_top = 46.0
-offset_right = 558.0
-offset_bottom = 173.0
+offset_right = 521.0
+offset_bottom = 217.0
 theme = ExtResource("17_wj60q")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "label pour text"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -884,8 +903,8 @@ text = "Suivant"
 [connection signal="pressed" from="FondSceneP/Control_boutons_audit/Audit SUAPS" to="." method="_on_btn_audit_pressed"]
 [connection signal="value_changed" from="FondSceneP/ProgressBar" to="." method="_on_progress_bar_value_changed"]
 [connection signal="pressed" from="FondSceneP/MainBtns/btnHelp" to="." method="_on_btn_help_pressed"]
-[connection signal="pressed" from="FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
 [connection signal="pressed" from="FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="open_panel"]
+[connection signal="pressed" from="FondSceneP/MainBtns/btnHelp/PanelAide/btnRetour" to="." method="_on_btn_retour_help_pressed"]
 [connection signal="pressed" from="FondSceneP/MainBtns/btnOptions" to="." method="_on_btn_options_pressed"]
 [connection signal="pressed" from="FondSceneP/MainBtns/btnOptions/PanelOptions/btnRetour" to="." method="_on_btn_retour_options_pressed"]
 [connection signal="value_changed" from="FondSceneP/MainBtns/btnOptions/PanelOptions/AudioControl" to="FondSceneP/MainBtns/btnOptions/PanelOptions/AudioControl" method="_on_value_changed"]

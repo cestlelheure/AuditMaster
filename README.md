@@ -71,11 +71,13 @@ Ce simulateur a été conçu pour enseigner :
 
 | Écran d'accueil | Carte de l'université |
 |:---------------:|:---------------------:|
-| *Menu principal* | *Vue des pôles à auditer* |
+| ![Menu Principal](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranAccueil.png) | ![Interface choix Universite](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixUniversite.png) |
+| *Menu principal & Navigation* | *Exploration des bâtiments* |
 
-| Système de QCM | Progression |
+| Choix du Personnage |
 |:--------------:|:-----------:|
-| *Prise de décision durant l'audit* | *Suivi des statistiques* |
+| ![Interface Choix Personnage](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixPersonnage.png) |
+| *Défis de connaissances* | *Suivi des statistiques en temps réel* |
 
 </div>
 
