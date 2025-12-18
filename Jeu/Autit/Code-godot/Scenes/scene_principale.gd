@@ -103,6 +103,7 @@ var action_done: bool = false
 # Mémoire pour détecter les changements de stats et lancer les animations
 var old_comp: int = 0
 var old_cred: int = 0
+
 #endregion
 
 #region --- 4. INITIALISATION (LIFECYCLE) ---
@@ -111,6 +112,7 @@ var old_cred: int = 0
 ## Applique les bonus, connecte les signaux et lance le tutoriel si nécessaire.
 func _ready() -> void:	
 	# Connexion des signaux du Singleton PlayerStats
+	PlayerStats.reset_stats()
 	PlayerStats.audit_reussi.connect(_update_progress_logic)
 	PlayerStats.stats_updated.connect(_update_visuel_boutons)
 	PlayerStats.stats_updated.connect(_update_labels_stats)
@@ -413,10 +415,9 @@ func _verifier_etat_partie() -> void:
 func _declencher_game_over() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Defaite.tscn")
 
-## Quitte la partie et retourne au menu.
+## Quitte la partie.
 func _on_quitter_oui_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
-	PlayerStats.reset_stats()
+	get_tree().change_scene_to_file("res://Scenes/Quitter.tscn")
 #endregion
 
 #region --- 8. SYSTÈME VISUEL & FEEDBACKS ---
@@ -514,7 +515,6 @@ func _update_progress_logic() -> void:
 		# Petit délai pour savourer la barre pleine
 		await get_tree().create_timer(1.0).timeout
 		get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
-		PlayerStats.reset_stats()
 
 # --- ANIMATIONS ---
 
@@ -651,7 +651,7 @@ func demarrer_tutoriel() -> void:
 			"target": null
 		},
 		{
-			"text": "Voici vos RESSOURCES VITALES.\nCompétence (Bleu) et Crédibilité (Orange). C'est votre monnaie d'échange.",
+			"text": "Voici vos points de Compétence.\n Avec les points de crédibilités, ce sont vos portes d'entrées au audits.",
 			"target": lbl_stat_comp
 		},
 		{
@@ -659,7 +659,7 @@ func demarrer_tutoriel() -> void:
 			"target": lbl_stat_cred
 		},
 		{
-			"text": "Surveillez votre SANTÉ (Cœurs).\nUne mauvaise réponse ou un accès refusé, et vous perdez de la vie.",
+			"text": "Surveillez votre SANTÉ.\nUne mauvaise réponse ou un accès refusé, et vous perdez de la vie.",
 			"target": container_vies
 		},
 		{

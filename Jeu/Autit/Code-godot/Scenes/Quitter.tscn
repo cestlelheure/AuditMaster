@@ -23,7 +23,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(978, 593.299), Vector2(115.99988, 72.108215)]
+"values": [Vector2(978, 593.299), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -35,7 +35,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(87, 27.350464), Vector2(518.00006, 287.9459)]
+"values": [Vector2(87, 27.350464), Vector2(576, 324)]
 }
 
 [sub_resource type="Animation" id="Animation_nrs4f"]
@@ -91,15 +91,13 @@ texture = SubResource("GradientTexture1D_shqa6")
 
 [node name="Logo" type="TextureRect" parent="FondNoir"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -57.99994
-offset_top = -36.054108
-offset_right = 774.0
-offset_bottom = 468.67468
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 518.00006
+offset_top = 287.9459
+offset_right = 198.0
+offset_bottom = 233.24487
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_shqa6")

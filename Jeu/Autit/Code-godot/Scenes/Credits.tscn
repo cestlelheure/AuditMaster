@@ -1,16 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://dk4ragvbm7vpq"]
+[gd_scene load_steps=9 format=3 uid="uid://dk4ragvbm7vpq"]
 
-[ext_resource type="Script" path="res://Scenes/credits.gd" id="1_xbebw"]
+[ext_resource type="Script" uid="uid://bqdekdg7d2g0v" path="res://Scenes/credits.gd" id="1_xbebw"]
+[ext_resource type="Texture2D" uid="uid://dy26ptp8gufro" path="res://Assets/Images/Fonds/FondAcceuil.png" id="2_f64u0"]
 [ext_resource type="Texture2D" uid="uid://b72fuhpdc4pjp" path="res://Assets/Images/Logo/Logo-blanc-credits.png" id="2_iynit"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="3_7xmno"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="4_uy3b0"]
-
-[sub_resource type="Gradient" id="Gradient_msqbs"]
-offsets = PackedFloat32Array(0.44642857, 0.9880952, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_i8h6y"]
-gradient = SubResource("Gradient_msqbs")
 
 [sub_resource type="Animation" id="Animation_7xmno"]
 length = 0.001
@@ -65,7 +59,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture1D_i8h6y")
+texture = ExtResource("2_f64u0")
+expand_mode = 3
 
 [node name="VBoxCredits" type="VBoxContainer" parent="Fond"]
 layout_mode = 1
@@ -73,14 +68,14 @@ anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -570.0
+offset_left = -574.5
 offset_top = 627.0
-offset_right = 510.0
+offset_right = 505.5
 offset_bottom = 2508.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="Fond/VBoxCredits"]
+[node name="Logo2" type="TextureRect" parent="Fond/VBoxCredits"]
 custom_minimum_size = Vector2(800, 650)
 layout_mode = 2
 texture = ExtResource("2_iynit")
@@ -92,6 +87,7 @@ custom_minimum_size = Vector2(950, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 theme = ExtResource("3_7xmno")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
 text = "Développé par  l'équipe Fork Games
 
@@ -123,7 +119,7 @@ libraries = {
 }
 autoplay = "descente"
 
-[node name="TextureRect2" type="TextureRect" parent="Fond/VBoxCredits"]
+[node name="Logo" type="TextureRect" parent="Fond/VBoxCredits"]
 custom_minimum_size = Vector2(800, 650)
 layout_mode = 2
 texture = ExtResource("2_iynit")
