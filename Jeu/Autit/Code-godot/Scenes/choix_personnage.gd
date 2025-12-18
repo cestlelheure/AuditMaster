@@ -31,20 +31,20 @@ class_name EcranChoixPersonnage
 ## Les clés (Expert, Genie...) doivent correspondre aux IDs attendus par [PlayerStats].
 var profils_persos = {
 	"Expert": {
-		"titre": "L'EXPERT ANALYTIQUE",
-		"desc": "Devise : \"Les chiffres ne mentent jamais.\"\n\nMéthodique et pointilleux. Il ne brille pas par son charisme, mais sa rigueur est une arme redoutable.\n\nBonus : +5 Compétence, 3 Vies."
+		"titre": "L'ANALYSTE RIGOUREUX",
+		"desc": "Devise : \"La confiance n'exclut pas le contrôle.\"\n\nObsédé par les procédures et la conformité. Il manque parfois de souplesse relationnelle, mais sa maîtrise des règlements est une arme absolue.\n\nBonus : +5 Compétence, 3 Vies."
 	},
 	"Genie": {
-		"titre": "LE GÉNIE INFORMATIQUE",
-		"desc": "Devise : \"J'ai déjà hacké le système.\"\n\nVisionnaire et ultra-connecté. L'administration l'ennuie, mais sa vitesse d'analyse est inégalée.\n\nBonus : +8 Compétence, mais -2 Crédibilité. (2 Vies)"
+		"titre": "L'INNOVATEUR AGILE",
+		"desc": "Devise : \"Pourquoi faire compliqué quand on peut faire simple ?\"\n\nBrillant et ultra-rapide. Il déteste la bureaucratie traditionnelle, préférant trouver des solutions techniques astucieuses (Workarounds).\n\nBonus : +8 Compétence, -2 Crédibilité (Fragile : 2 Vies)."
 	},
-	"Social": { # Corrigé directement ici pour correspondre à PlayerStats
-		"titre": "LE DIPLOMATE",
-		"desc": "Devise : \"On peut s'arranger ?\"\n\nIl obtient des infos confidentielles juste en offrant un café. Il désamorce les conflits.\n\nBonus : +5 Crédibilité, 3 Vies."
+	"Social": {
+		"titre": "LE MÉDIATEUR",
+		"desc": "Devise : \"L'humain avant la procédure.\"\n\nSon intelligence émotionnelle lui ouvre toutes les portes. Il sait obtenir la coopération des services audités sans jamais braquer le personnel.\n\nBonus : +5 Crédibilité, 3 Vies."
 	},
 	"Veteran": {
-		"titre": "LE VÉTÉRAN",
-		"desc": "Devise : \"J'en ai vu d'autres.\"\n\nIl connaît toutes les ficelles. Rien ne le surprend, rien ne le stresse.\n\nBonus : +3 partout et 5 Vies (Tank)."
+		"titre": "L'AUDITEUR SENIOR",
+		"desc": "Devise : \"L'expérience est la seule certitude.\"\n\nIl a connu toutes les crises et toutes les réformes. Sa résilience lui permet d'encaisser la charge de travail sans jamais céder au stress.\n\nBonus : +3 partout et 5 Vies (Résistant)."
 	}
 }
 
