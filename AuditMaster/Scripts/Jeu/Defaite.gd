@@ -131,22 +131,27 @@ func _connecter_effets(btn: BaseButton) -> void:
 #region --- 4. NAVIGATION ---
 
 func _on_btn_retry_pressed() -> void:
+	$Clic.play()
 	PlayerStats.reset_stats()
 	get_tree().change_scene_to_file("res://Scenes/Menus/SelectionPersonnage.tscn")
 
 func _on_btn_menu_pressed() -> void:
+	$Clic.play()
 	PlayerStats.reset_stats()
 	get_tree().change_scene_to_file("res://Scenes/Menus/EcranAccueil.tscn")
 
 func _on_btn_quitter_pressed() -> void:
+	$Clic.play()
 	panel_quitter.visible = true
 	panel_info.visible = false
 	create_tween().tween_property(panel_quitter, "modulate:a", 1.0, 0.2)
 
 func _on_btn_quitter_oui_pressed() -> void:
+	$Clic.play()
 	get_tree().change_scene_to_file("res://Scenes/Menus/Quitter.tscn")
 
 func _on_btn_quitter_non_pressed() -> void:
+	$Clic.play()
 	var t = create_tween()
 	t.tween_property(panel_quitter, "modulate:a", 0.0, 0.2)
 	await t.finished

@@ -1,7 +1,8 @@
-[gd_scene load_steps=18 format=3 uid="uid://d1rj3q4uomxre"]
+[gd_scene load_steps=19 format=3 uid="uid://d1rj3q4uomxre"]
 
 [ext_resource type="Script" uid="uid://ddfblo8yh22d4" path="res://Scripts/Jeu/Defaite.gd" id="1_na6jo"]
 [ext_resource type="AudioStream" uid="uid://bdbxv141m4cq3" path="res://Assets/Sons/Bruitages/Pop.mp3" id="2_42l8j"]
+[ext_resource type="AudioStream" uid="uid://cavyripl2suaf" path="res://Assets/Sons/Bruitages/Clic.mp3" id="2_snsmq"]
 [ext_resource type="Texture2D" uid="uid://b3cil65h1osmy" path="res://Assets/Images/Fonds/FondDefaite.png" id="3_snsmq"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Assets/Styles/PoliceTitres.tres" id="4_whvql"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Assets/Styles/PoliceLabels.tres" id="5_5ojlk"]
@@ -88,6 +89,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_na6jo")
+
+[node name="Clic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_snsmq")
 
 [node name="SfxUI" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_42l8j")

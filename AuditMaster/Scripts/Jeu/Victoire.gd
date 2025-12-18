@@ -129,10 +129,12 @@ func _connecter_effets_bouton(bouton: BaseButton) -> void:
 #region --- 4. NAVIGATION ---
 
 func _on_btn_menu_pressed() -> void:
+	$Clic.play()
 	PlayerStats.reset_stats()
 	get_tree().change_scene_to_file("res://Scenes/Menus/EcranAccueil.tscn")
 
 func _on_btn_quitter_pressed() -> void:
+	$Clic.play()
 	# On ouvre le panneau de confirmation
 	panel_quitter.visible = true
 	# On cache/grise les boutons principaux pour éviter de cliquer deux fois
@@ -142,10 +144,12 @@ func _on_btn_quitter_pressed() -> void:
 	t.tween_property(panel_quitter, "modulate:a", 1.0, 0.2)
 
 func _on_btn_quitter_oui_pressed() -> void:
+	$Clic.play()
 	get_tree().change_scene_to_file("res://Scenes/Menus/Quitter.tscn")
 	
 
 func _on_btn_quitter_non_pressed() -> void:
+	$Clic.play()
 	# On ferme le panneau
 	var t = create_tween()
 	t.tween_property(panel_quitter, "modulate:a", 0.0, 0.2)

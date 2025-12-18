@@ -11,5 +11,6 @@ class_name EcranFinPartie
 ## Fonction appelée quand on clique sur le bouton "Retour au menu".
 ## Change la scène actuelle pour recharger l'écran d'accueil.
 func _on_btn_retour_menu_pressed() -> void:
+	$Clic.play()
 	get_tree().change_scene_to_file("res://Scenes/Menus/EcranAccueil.tscn")
 #endregion
