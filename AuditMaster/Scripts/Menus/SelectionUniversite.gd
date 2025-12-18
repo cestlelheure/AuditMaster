@@ -1,13 +1,16 @@
 extends Control
 class_name EcranSelectionVille
 
-## Écran de Sélection de la Ville (Niveau).
-##
-## Ce script gère l'interface de choix du campus à auditer.
-## Il a un rôle narratif (afficher les descriptions/difficultés) et technique :
-## c'est lui qui ordonne au [QuestionManager] de charger les fichiers de données correspondants (JSON/GDScript).
+## @class EcranSelectionVille
+## @brief Interface de sélection du niveau (Ville).
+## @details Ce script gère l'interface graphique de choix du campus.
+## Il remplit deux fonctions :
+## 1. Narrative : Affiche les descriptions et difficultés des villes.
+## 2. Technique : Ordonne au QuestionManager de pré-charger les fichiers de données correspondants.
 
 #region --- RÉFÉRENCES UI ---
+
+# --- NAVIGATION ---
 @onready var btn_valider: Button = $HBoxBtnsValidations/BtnValider
 @onready var btn_retour: Button = $HBoxBtnsValidations/BtnRetour
 @onready var container_boutons: Control = $ContainerPrincipale/HBoxBouton
@@ -20,8 +23,9 @@ class_name EcranSelectionVille
 
 #region --- DONNÉES NARRATIVES ---
 
-## Base de données textuelle des villes.
-## Contient le Titre, la Description et l'indication de Difficulté pour l'interface.
+## @var textes_villes
+## @brief Dictionnaire contenant les textes d'ambiance.
+## @details Structure : Clé (ID Ville) -> { titre, desc }.
 var textes_villes = {
 	"strasbourg": {
 		"titre": "STRASBOURG - L'Européenne",
@@ -45,15 +49,20 @@ var textes_villes = {
 	}
 }
 
-## Stocke l'ID de la ville sélectionnée (ex: "marseille") avant validation.
+## @var choix_temporaire
+## @brief Tampon de l'ID sélectionné (ex: "marseille") avant validation.
 var choix_temporaire: String = ""
 
-## Référence au Tween en cours pour l'animation du panneau (évite les conflits).
+## @var tween_desc
+## @brief Référence au Tween d'animation pour éviter les conflits lors de clics rapides.
 var tween_desc: Tween
 #endregion
 
 #region --- INITIALISATION ---
 
+## @brief Initialise l'écran de sélection.
+## @details Masque les éléments dynamiques et configure les boutons de ville.
+## @return void
 func _ready() -> void:
 	# Configuration initiale : on cache le bouton valider tant qu'aucun choix n'est fait
 	btn_valider.visible = false
@@ -67,8 +76,10 @@ func _ready() -> void:
 	btn_valider.pressed.connect(_on_btn_valider_pressed)
 	btn_retour.pressed.connect(_on_btn_retour_pressed)
 
-## Configuration dynamique des boutons de ville.
-## Déduit l'ID de la ville à partir du nom du bouton (ex: "BtnParis" -> "paris").
+## @brief Configure dynamiquement les boutons de ville.
+## @details Déduit l'ID de la ville à partir du nom du bouton (Parsing) et connecte les signaux.
+## Exemple : "BtnParis" -> "paris".
+## @return void
 func _setup_boutons_villes() -> void:
 	for bouton in container_boutons.get_children():
 		if bouton is BaseButton:
@@ -90,8 +101,10 @@ func _setup_boutons_villes() -> void:
 
 #region --- LOGIQUE DE SÉLECTION ---
 
-## Action lors du clic sur une ville.
-## Met à jour les textes et affiche le panneau de description.
+## @brief Callback : Clic sur une ville.
+## @details Met à jour les textes descriptifs et déclenche l'affichage du panneau.
+## @param ville_id (String) L'identifiant de la ville cliquée.
+## @return void
 func _on_ville_click(ville_id: String) -> void:
 	choix_temporaire = ville_id
 	$SongClick.play()
@@ -108,7 +121,8 @@ func _on_ville_click(ville_id: String) -> void:
 		var t = create_tween()
 		t.tween_property(btn_valider, "modulate:a", 1.0, 0.3)
 
-## Affiche le panneau de description avec une animation "Pop".
+## @brief Affiche le panneau de description avec une animation "Pop".
+## @return void
 func _afficher_description() -> void:
 	if tween_desc: tween_desc.kill()
 	
@@ -120,7 +134,9 @@ func _afficher_description() -> void:
 	panel_desc.scale = Vector2(0.8, 0.8)
 	tween_desc.tween_property(panel_desc, "scale", Vector2(1.0, 1.0), 0.4)
 
-## Animation générique de survol des boutons (Grossissement).
+## @brief Animation élastique au survol des boutons.
+## @param btn (Control) Le bouton cible.
+## @param echelle_cible (float) L'échelle à atteindre.
 func _animer_bouton(btn: Control, echelle_cible: float) -> void:
 	var t = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	t.tween_property(btn, "scale", Vector2(echelle_cible, echelle_cible), 0.3)
@@ -128,8 +144,9 @@ func _animer_bouton(btn: Control, echelle_cible: float) -> void:
 
 #region --- VALIDATION & NAVIGATION ---
 
-## Valide le choix de la ville et charge les données.
-## C'est ici que la connexion avec le [QuestionManager] se fait.
+## @brief Valide le choix et charge les données du jeu.
+## @details Appelle QuestionManager.charger_ville() pour préparer la phase de jeu.
+## @return void
 func _on_btn_valider_pressed() -> void:
 	$SongClick.play()
 	await get_tree().create_timer(0.1).timeout
@@ -146,6 +163,7 @@ func _on_btn_valider_pressed() -> void:
 		# Passage à l'écran suivant (Choix du perso)
 		get_tree().change_scene_to_file("res://Scenes/Menus/SelectionPersonnage.tscn")
 
+## @brief Retour à l'écran d'accueil.
 func _on_btn_retour_pressed() -> void:
 	$SongClick.play()
 	await get_tree().create_timer(0.1).timeout

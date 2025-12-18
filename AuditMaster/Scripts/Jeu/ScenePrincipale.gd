@@ -1,16 +1,18 @@
 extends Control
 class_name ScenePrincipale
 
-## Scène Principale (Main Scene)
-##
-## Gère l'ensemble de la boucle de jeu principale : la navigation sur la carte,
+## @class ScenePrincipale
+## @brief Contrôleur principal de la phase d'exploration (Main Scene).
+## @details Gère la boucle de jeu principale : la navigation sur la carte,
 ## l'interaction avec les bâtiments, l'affichage du HUD et la gestion des états (Victoire/Défaite).
-## Cette classe agit comme le "Chef d'orchestre" de la phase d'exploration.
+## Cette classe agit comme le "Chef d'orchestre" de la scène.
 
 #region --- 1. CONFIGURATION & DONNÉES ---
 
-## Dictionnaire de mappage entre le nom des boutons (UI) et les ID logiques (Données).
-## Permet de lier l'interface utilisateur (ex: "Audit CROUS") aux données JSON (ex: "logement_crous").
+## @var building_map
+## @brief Dictionnaire de mappage UI <-> Data.
+## @details Permet de lier le nom des boutons de l'interface (ex: "Audit CROUS") 
+## aux ID logiques des fichiers de données (ex: "logement_crous").
 var building_map: Dictionary = {
 	"Audit CROUS": "logement_crous",
 	"Audit BU": "bibliotheque",
@@ -22,12 +24,15 @@ var building_map: Dictionary = {
 	"Audit SUAPS": "salle_de_sport"
 }
 
-## Cache pour accéder rapidement aux boutons sans utiliser [method Node.get_node] à chaque frame.
+## @var boutons_cache
+## @brief Cache d'optimisation pour les nœuds boutons.
+## @details Stocke les références directes pour un accès en O(1) sans utiliser get_node().
 ## Structure : { "nom_batiment_cle": ButtonNode }
 var boutons_cache: Dictionary = {}
 
-## Stockage des Tweens actifs pour pouvoir les annuler proprement.
-## Structure : { "nom_batiment_cle": Tween }
+## @var active_tweens
+## @brief Registre des animations en cours.
+## @details Permet d'annuler proprement les tweens (ex: clignotement) lors d'un changement d'état.
 var active_tweens: Dictionary = {}
 #endregion
 
@@ -88,16 +93,16 @@ var active_tweens: Dictionary = {}
 #endregion
 
 #region --- 3. ÉTAT DU JEU ---
-## Données de la question actuellement posée au joueur.
+## @brief Données de la question actuelle (Dictionary).
 var current_qcm_data: Dictionary
 
-## Identifiant du bâtiment en cours d'audit (ex: "resto_u").
+## @brief ID du bâtiment en cours d'audit.
 var nom_audit: String = ""
 
-## Réponse temporaire sélectionnée par le joueur avant validation.
+## @brief Tampon de la réponse sélectionnée par le joueur.
 var reponse_selectionnee: String = ""
 
-## Sécurité pour empêcher le déclenchement multiple de la victoire.
+## @brief Flag anti-doublon pour la victoire.
 var action_done: bool = false
 
 # Mémoire pour détecter les changements de stats et lancer les animations
@@ -108,8 +113,9 @@ var old_cred: int = 0
 
 #region --- 4. INITIALISATION (LIFECYCLE) ---
 
-## Initialisation de la scène.
-## Applique les bonus, connecte les signaux et lance le tutoriel si nécessaire.
+## @brief Initialisation de la scène.
+## @details Applique les bonus, connecte les signaux (Pattern Observer) et lance le tutoriel.
+## @return void
 func _ready() -> void:	
 	# Connexion des signaux du Singleton PlayerStats
 	PlayerStats.audit_reussi.connect(_update_progress_logic)
@@ -141,8 +147,9 @@ func _ready() -> void:
 	else:
 		panel_tuto.visible = false
 
-## Charge l'arrière-plan et positionne les boutons selon la ville sélectionnée.
-## Utilise les données statiques de [CityData].
+## @brief Configure les assets graphiques selon la ville choisie.
+## @details Charge l'arrière-plan et positionne les boutons via [CityData].
+## @return void
 func configurer_ville_actuelle() -> void:
 	var ville: String = QuestionManager.ville_choisie
 	
@@ -165,8 +172,9 @@ func configurer_ville_actuelle() -> void:
 
 #region --- 5. CONNEXIONS SIGNAUX (OPTIMISÉES) ---
 
-## Connecte les signaux de tous les bâtiments dynamiquement.
-## Lie directement l'ID du bâtiment au signal pressed pour éviter les boucles ultérieures.
+## @brief Connecte les signaux de tous les bâtiments dynamiquement.
+## @details Lie directement l'ID du bâtiment au signal pressed via bind() pour éviter les boucles ultérieures.
+## @return void
 func connecter_boutons_audit() -> void:
 	boutons_cache.clear()
 	var enfants = conteneur_boutons.get_children()
@@ -194,14 +202,17 @@ func connecter_boutons_audit() -> void:
 						enfant.pressed.connect(_on_batiment_click.bind(id_logique))
 					break
 
-## Connecte les 4 boutons de réponse du QCM.
+## @brief Connecte les 4 boutons de réponse du QCM.
+## @return void
 func connecter_boutons_reponse() -> void:
 	for btn in qcm_btns:
 		if not btn.pressed.is_connected(_on_reponse_click):
 			btn.pressed.connect(_on_reponse_click.bind(btn))
 			btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
-## Connecte les boutons des menus (Aide, Options, Quitter) et ajoute les animations.
+## @brief Connecte les boutons des menus (Aide, Options, Quitter).
+## @details Ajoute également les animations de survol.
+## @return void
 func connecter_boutons_menu() -> void:
 	# Références aux boutons
 	var btn_aide = $FondSceneP/MainBtns/btnHelp
@@ -232,16 +243,14 @@ func connecter_boutons_menu() -> void:
 	# QCM & Descriptions
 	$QCM/HBoxBtnsQCM/btnValiderQCM.pressed.connect(_on_btn_valider_final_pressed)
 	$QCM/HBoxBtnsQCM/btnRetourQCM.pressed.connect(reset_affichage)
-	#si ca ne marche pas on l enleve
-	#btn_go_qcm.pressed.connect(_on_btn_go_qcm_pressed)
-	#btn_retour_desc.pressed.connect(reset_affichage)
 
 #endregion
 
 #region --- 6. NAVIGATION & POPUPS ---
 
-## Ferme toutes les fenêtres superposées (Popups, Menus).
-## Appelé avant d'ouvrir une nouvelle fenêtre pour éviter les superpositions.
+## @brief Réinitialise l'affichage de l'interface.
+## @details Ferme toutes les fenêtres superposées (Popups, Menus) et réactive les boutons du jeu.
+## @return void
 func reset_affichage() -> void:
 	var overlays: Array[Control] = [panel_aide, panel_options, panel_quitter, qcm, desc_audit]
 	
@@ -258,17 +267,16 @@ func reset_affichage() -> void:
 	changer_etat_boutons_jeu(true)
 
 
-## Ouvre un panneau cible avec une animation d'apparition.
-## [param target_panel]: Le Panel à afficher.
+## @brief Ouvre un panneau spécifique avec animation.
+## @param target_panel (Panel) Le panneau à afficher.
 func open_panel(target_panel: Panel) -> void:
 	if target_panel.visible: return
 	reset_affichage()
 	animer_ouverture_popup(target_panel)
 	changer_etat_boutons_jeu(false)
 
-## Active ou désactive tous les boutons interactifs du jeu.
-## Utilisé pour bloquer les clics en arrière-plan quand un popup est ouvert.
-## [param actif]: [code]true[/code] pour débloquer, [code]false[/code] pour bloquer.
+## @brief Active ou désactive l'interactivité des boutons de la carte.
+## @param actif (bool) True pour activer, False pour bloquer (pendant un popup).
 func changer_etat_boutons_jeu(actif: bool) -> void:
 	# C'est pour bloquer tous les bouttons qui sont dans le background
 	for bouton in conteneur_boutons.get_children():
@@ -279,9 +287,9 @@ func changer_etat_boutons_jeu(actif: bool) -> void:
 	$FondSceneP/MainBtns/btnToMenu.disabled = not actif
 	
 	
-## Affiche la fiche descriptive d'un bâtiment (pré-QCM).
-## [param id_batiment]: L'ID unique (ex: "resto_u").
-## [param data]: Le dictionnaire de données associé.
+## @brief Affiche la fiche descriptive pré-audit.
+## @param id_batiment (String) L'ID unique (ex: "resto_u").
+## @param data (Dictionary) Le dictionnaire de données associé.
 func afficher_description(id_batiment: String, data: Dictionary) -> void:
 	reset_affichage()
 	var popup_desc = $DescAudit
@@ -295,8 +303,9 @@ func afficher_description(id_batiment: String, data: Dictionary) -> void:
 		lbl_desc.text = data.get("description", "Aucune description disponible.")
 	changer_etat_boutons_jeu(false)
 
-## Prépare et affiche le QCM pour le bâtiment donné.
-## Pioche une question au hasard via le QuestionManager.
+## @brief Lance la séquence QCM pour un bâtiment.
+## @details Récupère une question via QuestionManager et configure l'UI.
+## @param id_batiment (String) L'identifiant du bâtiment.
 func open_qcm(id_batiment: String) -> void:
 	reset_affichage()
 	animer_ouverture_popup(qcm)
@@ -325,8 +334,9 @@ func open_qcm(id_batiment: String) -> void:
 
 #region --- 7. LOGIQUE GAMEPLAY ---
 
-## Appelée lors du clic sur un bâtiment.
-## Affiche la description si le bâtiment n'est pas déjà audité.
+## @brief Callback : Clic sur un bâtiment.
+## @details Affiche la description si le bâtiment n'est pas déjà audité.
+## @param id_batiment (String) L'ID du bâtiment cliqué.
 func _on_batiment_click(id_batiment: String) -> void:
 	$Clic.play()
 	if PlayerStats.a_deja_reussi(id_batiment):
@@ -339,8 +349,8 @@ func _on_batiment_click(id_batiment: String) -> void:
 	nom_audit = id_batiment
 	afficher_description(id_batiment, data)
 
-## Appelée quand le joueur valide son entrée dans le bâtiment (Bouton "Lancer").
-## Vérifie les pré-requis (Compétence/Crédibilité).
+## @brief Callback : Validation de l'entrée (Gatekeeper).
+## @details Vérifie si le joueur possède les compétences/crédibilité requises.
 func _on_btn_go_qcm_pressed() -> void:
 	$Clic.play()
 	reset_affichage()
@@ -361,7 +371,7 @@ func _on_btn_go_qcm_pressed() -> void:
 		_bloquer_bouton_temporaire(nom_audit)
 		_verifier_etat_partie()
 
-## Gestion du clic sur une réponse (sélection visuelle).
+## @brief Callback : Sélection d'une réponse (UI).
 func _on_reponse_click(bouton: BaseButton) -> void:
 	$Clic.play()
 	var index = qcm_btns.find(bouton)
@@ -371,8 +381,8 @@ func _on_reponse_click(bouton: BaseButton) -> void:
 		for b in qcm_btns: b.modulate = Color.WHITE
 		bouton.modulate = Color(0.445, 0.585, 0.865, 1.0)
 
-## Validation finale de la réponse choisie.
-## Applique les récompenses ou les pénalités.
+## @brief Callback : Validation finale du QCM.
+## @details Compare la réponse choisie à la solution et applique Gain ou Malus.
 func _on_btn_valider_final_pressed() -> void:
 	$Clic.play()
 	if reponse_selectionnee.is_empty(): return
@@ -387,7 +397,7 @@ func _on_btn_valider_final_pressed() -> void:
 		PlayerStats.completer_audit(nom_audit)
 		PlayerStats.modifier_stats(recompense.competence, recompense.credibilite)
 	else:
-		# Mauvaise Reponse
+		# MAUVAISE REPONSE
 		print("Raté !")
 		if sfx_echec: sfx_echec.play()
 		PlayerStats.points_de_vie -= 1
@@ -401,7 +411,7 @@ func _on_btn_valider_final_pressed() -> void:
 	_verifier_etat_partie()
 	reponse_selectionnee = ""
 
-## Vérifie si la partie est gagnée ou perdue après chaque action.
+## @brief Vérifie les conditions de Victoire ou de Game Over.
 func _verifier_etat_partie() -> void:
 	# Condition de Défaite
 	if PlayerStats.points_de_vie <= 0:
@@ -418,12 +428,12 @@ func _verifier_etat_partie() -> void:
 		SonAmbiant.play()
 		# La transition est gérée par le signal audit_reussi -> _update_progress_logic
 
-## Lance la séquence de Game Over.
+## @brief Lance la scène de défaite.
 func _declencher_game_over() -> void:
 	SonAmbiant.play()
 	get_tree().change_scene_to_file("res://Scenes/Jeu/Defaite.tscn")
 
-## Quitte la partie.
+## @brief Retour au menu principal.
 func _on_quitter_oui_pressed() -> void:
 	$Clic.play()
 	SonAmbiant.play()
@@ -432,8 +442,11 @@ func _on_quitter_oui_pressed() -> void:
 
 #region --- 8. SYSTÈME VISUEL & FEEDBACKS ---
 
-## Met à jour les labels de stats avec une animation si les valeurs changent.
-## Reconstruit les cœurs de vie uniquement si nécessaire.
+## @brief Met à jour l'affichage des stats (HUD).
+## @details Déclenche des animations si les valeurs ont changé.
+## @param comp (int) Compétence actuelle.
+## @param cred (int) Crédibilité actuelle.
+## @param vie (int) Points de vie restants.
 func _update_labels_stats(comp: int, cred: int, vie: int) -> void:
 	if comp != old_comp:
 		lbl_stat_comp.text = "Compétence : %d" % comp
@@ -460,8 +473,9 @@ func _update_labels_stats(comp: int, cred: int, vie: int) -> void:
 			var tween = create_tween()
 			tween.tween_property(coeur, "modulate:a", 1.0, 0.3)
 
-## Gère l'état visuel des boutons de la carte (Actif, Grisé, Clignotant).
-## Détecte également les situations de Soft-Lock.
+## @brief Met à jour l'état interactif des boutons sur la carte.
+## @details Gère les états : Grisé (Fini), Actif (Disponible), Clignotant (Bonus Génie).
+## Détecte également le SOFT-LOCK.
 func _update_visuel_boutons(comp: int, cred: int, vie: int) -> void:
 	var nombre_options_jouables = 0
 	var tout_est_fini = true
@@ -511,7 +525,7 @@ func _update_visuel_boutons(comp: int, cred: int, vie: int) -> void:
 		PlayerStats.message_defaite = "Plus d'actions possibles (Soft Lock)"
 		_declencher_game_over()
 
-## Met à jour la barre de progression et gère la transition de victoire.
+## @brief Met à jour la barre de progression.
 func _update_progress_logic() -> void:
 	var total = building_map.size()
 	var fait = PlayerStats.audits_reussis.size()
@@ -528,7 +542,7 @@ func _update_progress_logic() -> void:
 
 # --- ANIMATIONS ---
 
-## Animation d'ouverture "Pop-up" élastique avec son.
+## @brief Animation d'ouverture popup (Scale Elastic).
 func animer_ouverture_popup(element: Control) -> void:
 	if not element: return
 	element.visible = true
@@ -543,7 +557,7 @@ func animer_ouverture_popup(element: Control) -> void:
 	if sfx_ui and sfx_ui.stream:
 		sfx_ui.play()
 
-## Animation de fermeture : Rétrécit l'élément avant de le cacher.
+## @brief Animation de fermeture popup.
 func animer_fermeture_popup(element: Control) -> void:
 	if not element: return
 	
@@ -552,7 +566,7 @@ func animer_fermeture_popup(element: Control) -> void:
 	
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_BACK) # Effet d'anticipation (recul)
-	tween.set_ease(Tween.EASE_IN)     # EASE_IN pour le début du mouvement
+	tween.set_ease(Tween.EASE_IN)
 	
 	# On réduit l'échelle vers 0 en 0.3 seconde
 	tween.tween_property(element, "scale", Vector2.ZERO, 0.3)
@@ -562,7 +576,7 @@ func animer_fermeture_popup(element: Control) -> void:
 	# IMPORTANT : On remet l'échelle à 1 pour la prochaine ouverture
 	tween.tween_callback(func(): element.scale = Vector2.ONE)
 
-## Animation lente et lisible lors d'un gain ou d'une perte de stats.
+## @brief Animation Flash sur un label lors d'un changement de valeur.
 func animer_changement_stat(label: Label, est_positif: bool) -> void:
 	label.pivot_offset = label.size / 2
 	var tween = create_tween()
@@ -578,7 +592,7 @@ func animer_changement_stat(label: Label, est_positif: bool) -> void:
 	tween.parallel().tween_property(label, "modulate", Color.WHITE, 0.7)
 	tween.parallel().tween_property(label, "scale", Vector2(1.0, 1.0), 0.7)
 
-## Lance le clignotement infini d'un bouton.
+## @brief Animation Loop : Clignotement.
 func _animer_clignotement(btn: Control, nom_btn: String) -> void:
 	var tween = create_tween().set_loops()
 	tween.set_trans(Tween.TRANS_SINE)
@@ -587,7 +601,7 @@ func _animer_clignotement(btn: Control, nom_btn: String) -> void:
 	tween.tween_property(btn, "modulate", Color.WHITE, 0.8)
 	active_tweens[nom_btn] = tween
 
-## Arrête proprement le clignotement d'un bouton.
+## @brief Arrêt animation clignotement.
 func _stop_clignotement(nom_btn: String) -> void:
 	if active_tweens.has(nom_btn):
 		var t = active_tweens[nom_btn]
@@ -604,7 +618,7 @@ func _on_bouton_exit(btn: BaseButton) -> void:
 	var tween = create_tween()
 	tween.tween_property(btn, "scale", Vector2(1.0, 1.0), 0.1).set_trans(Tween.TRANS_SINE)
 
-## Désactive un bouton temporairement pour éviter le spam après un échec.
+## @brief Désactive temporairement un bouton (Cooldown UX).
 func _bloquer_bouton_temporaire(id_batiment: String) -> void:
 	for nom_btn_map in building_map.keys():
 		if building_map[nom_btn_map] == id_batiment:
@@ -615,8 +629,7 @@ func _bloquer_bouton_temporaire(id_batiment: String) -> void:
 				btn.disabled = false
 			return
 			
-## Ajoute l'effet élastique au survol d'un bouton.
-## Utilise des Tweens pour une animation fluide.
+## @brief Ajoute des effets de survol élastiques aux boutons.
 func _ajouter_anim_survol(btn: BaseButton) -> void:
 	if not btn: return
 	
@@ -650,8 +663,8 @@ var etape_tuto: int = 0
 var tween_tuto: Tween
 var steps_tuto: Array = []
 
-## Lance la séquence de tutoriel si le joueur ne l'a pas encore vue.
-## Configure les étapes (textes et éléments à mettre en surbrillance).
+## @brief Démarre la séquence de tutoriel.
+## @details Initialise les étapes textuelles et les cibles visuelles.
 func demarrer_tutoriel() -> void:
 	panel_tuto.visible = true
 	etape_tuto = 0
@@ -690,7 +703,7 @@ func demarrer_tutoriel() -> void:
 	changer_etat_boutons_jeu(false)
 	afficher_etape_tuto()
 
-## Affiche l'étape actuelle du tuto et fait clignoter l'élément concerné.
+## @brief Affiche l'étape courante du tuto.
 func afficher_etape_tuto() -> void:
 	if tween_tuto: tween_tuto.kill()
 	reset_couleurs_tuto()
@@ -708,7 +721,7 @@ func _on_tuto_suivant_pressed() -> void:
 	etape_tuto += 1
 	afficher_etape_tuto()
 
-## Fait clignoter un élément d'interface en jaune pour guider l'œil du joueur.
+## @brief Aide visuelle : Clignotement de l'élément ciblé.
 func clignoter_element(node: Control) -> void:
 	if not is_instance_valid(node): return
 	tween_tuto = create_tween().set_loops()
@@ -716,14 +729,14 @@ func clignoter_element(node: Control) -> void:
 	tween_tuto.tween_property(node, "modulate", Color(2, 2, 0), 0.5)
 	tween_tuto.tween_property(node, "modulate", Color.WHITE, 0.5)
 
-## Remet les couleurs normales sur tous les éléments après le tuto.
+## @brief Reset des couleurs modifiées par le tuto.
 func reset_couleurs_tuto() -> void:
 	var elements_a_reset = [lbl_stat_comp, lbl_stat_cred, container_vies, conteneur_boutons]
 	for item in elements_a_reset:
 		if is_instance_valid(item):
 			item.modulate = Color.WHITE
 
-## Termine le tutoriel et rend le contrôle au joueur.
+## @brief Fin du tutoriel.
 func fin_tutoriel() -> void:
 	if tween_tuto: tween_tuto.kill()
 	reset_couleurs_tuto()

@@ -1,32 +1,50 @@
 extends Control
+class_name Victoire
 
-## ÉCRAN DE VICTOIRE
-## Affiche le score, le rang, et gère la navigation avec confirmation de sortie.
+## @class Victoire
+## @brief Écran de fin de partie (Succès).
+## @details Affiche le score final, calcule le rang obtenu selon les performances (Compétence/Crédibilité)
+## et gère la navigation pour retourner au menu ou quitter.
 
 #region --- 1. RÉFÉRENCES ---
-# Le panneau principal avec les scores
+
+## @var panel_score
+## @brief Le panneau principal contenant les résultats.
 @onready var panel_score: Panel = $Fond/PanelVictoire
+
+## @var lbl_score
+## @brief Affiche les valeurs brutes (Compétence / Crédibilité).
 @onready var lbl_score: Label = $Fond/PanelVictoire/LblScore
+
+## @var lbl_rang
+## @brief Affiche le titre honorifique obtenu (ex: "Légende de l'Audit").
 @onready var lbl_rang: Label = $Fond/PanelVictoire/LblRang
 
-# Les boutons principaux (Menu, Quitter)
+## @var main_btns
+## @brief Conteneur horizontal des boutons d'action principaux.
 @onready var main_btns: HBoxContainer = $Fond/PanelVictoire/HBoxBoutons
 
-# Le panneau de confirmation "Quitter"
+## @var panel_quitter
+## @brief Panneau de confirmation de sortie (Modal).
 @onready var panel_quitter: Panel = $Fond/PanelQuitter
 
-# Audio (Optionnel)
-@onready var sfx_ui: AudioStreamPlayer = $SfxUI 
+## @var sfx_ui
+## @brief Lecteur audio pour les effets d'interface.
+@onready var sfx_ui: AudioStreamPlayer = $SfxUI
 
 #endregion
 
 #region --- 2. INITIALISATION ---
 
+## @brief Initialise la scène de victoire.
+## @details Prépare les éléments graphiques (cachés au départ), lance le calcul des scores
+## et déclenche l'animation d'entrée.
+## @return void
 func _ready() -> void:
 	# 1. État initial (Caché pour l'animation)
 	panel_score.scale = Vector2.ZERO
 	# On s'assure que le pivot est au centre pour le zoom
-	panel_score.pivot_offset = panel_score.size / 2 
+	panel_score.pivot_offset = panel_score.size / 2
 	
 	panel_quitter.visible = false
 	panel_quitter.modulate.a = 0
@@ -40,6 +58,14 @@ func _ready() -> void:
 	# 4. Lancement de l'animation d'entrée
 	_anim_entree()
 
+## @brief Calcule le rang du joueur basé sur ses statistiques finales.
+## @details Récupère les données depuis PlayerStats et attribue un titre et une couleur.
+## Algorithme de classement :
+## - Stats > 18 : Légende (Or)
+## - Comp > 15 : Expert (Vert)
+## - Cred > 15 : Diplomate (Cyan)
+## - Sinon : Junior (Blanc)
+## @return void
 func _calculer_resultats() -> void:
 	var comp = PlayerStats.competence
 	var cred = PlayerStats.credibilite
@@ -62,10 +88,13 @@ func _calculer_resultats() -> void:
 		couleur = Color.WHITE
 	
 	# Mise à jour des Labels
-	lbl_score.text = "Compétence : %d  |  Crédibilité : %d" % [comp, cred]
+	lbl_score.text = "Compétence : %d  |  Crédibilité : %d" % [comp, cred]
 	lbl_rang.text = rang_titre
 	lbl_rang.modulate = couleur
 
+## @brief Anime l'apparition du panneau de score.
+## @details Utilise un Tween avec transition ELASTIC pour un effet de "Pop".
+## @return void
 func _anim_entree() -> void:
 	# Animation "Pop" élastique du panneau de score
 	var t = create_tween().set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
@@ -75,6 +104,9 @@ func _anim_entree() -> void:
 
 #region --- 3. GESTION DES BOUTONS (JUICE & CONNEXIONS) ---
 
+## @brief Configure et connecte tous les boutons de l'interface.
+## @details Recherche les boutons dans l'arborescence et leur applique [_connecter_effets_bouton].
+## @return void
 func _setup_boutons() -> void:
 	# 1. Connexions des boutons principaux
 	# (On suppose que HBoxBoutons contient BtnMenu et BtnQuitter)
@@ -104,7 +136,10 @@ func _setup_boutons() -> void:
 			btn_non.pressed.connect(_on_btn_quitter_non_pressed)
 		_connecter_effets_bouton(btn_non)
 
-## Ajoute l'effet "Juice" (agrandissement) et le son
+## @brief Ajoute des effets visuels et sonores aux boutons.
+## @details Connecte les signaux mouse_entered/exited pour créer un effet de zoom (Juice).
+## @param bouton (BaseButton) Le bouton à modifier.
+## @return void
 func _connecter_effets_bouton(bouton: BaseButton) -> void:
 	bouton.pivot_offset = bouton.size / 2
 	bouton.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -128,11 +163,17 @@ func _connecter_effets_bouton(bouton: BaseButton) -> void:
 
 #region --- 4. NAVIGATION ---
 
+## @brief Callback : Retour au menu principal.
+## @details Réinitialise les stats via PlayerStats avant de changer de scène.
+## @return void
 func _on_btn_menu_pressed() -> void:
 	$Clic.play()
 	PlayerStats.reset_stats()
 	get_tree().change_scene_to_file("res://Scenes/Menus/EcranAccueil.tscn")
 
+## @brief Callback : Ouvre la demande de confirmation de sortie.
+## @details Affiche le panneau 'panel_quitter' et cache le score.
+## @return void
 func _on_btn_quitter_pressed() -> void:
 	$Clic.play()
 	# On ouvre le panneau de confirmation
@@ -143,11 +184,14 @@ func _on_btn_quitter_pressed() -> void:
 	var t = create_tween()
 	t.tween_property(panel_quitter, "modulate:a", 1.0, 0.2)
 
+## @brief Callback : Quitte le jeu (Confirmé).
+## @return void
 func _on_btn_quitter_oui_pressed() -> void:
 	$Clic.play()
 	get_tree().change_scene_to_file("res://Scenes/Menus/Quitter.tscn")
 	
-
+## @brief Callback : Annule la sortie.
+## @return void
 func _on_btn_quitter_non_pressed() -> void:
 	$Clic.play()
 	# On ferme le panneau

@@ -1,39 +1,49 @@
 extends Control
 class_name EcranAccueil
 
-## Écran d'Accueil (Menu Principal).
-##
-## Point d'entrée du jeu. Ce script gère :
+## @class EcranAccueil
+## @brief Écran d'Accueil (Menu Principal).
+## @details Point d'entrée du jeu. Ce script gère :
 ## 1. L'animation d'introduction (avec possibilité de la passer).
 ## 2. Les effets visuels "Juice" sur les boutons (agrandissement élastique).
-## 3. La navigation vers le jeu (Sélection Université), les Crédits ou la sortie.
+## 3. La navigation vers le jeu, les crédits ou la sortie.
 
 #region --- 1. RÉFÉRENCES & CONFIG ---
 
-## La scène à charger quand on clique sur "Jouer" (Sélection de l'université).
+## @var selection_scene
+## @brief La scène à charger quand on clique sur "Jouer" (Sélection Université).
 @onready var selection_scene: PackedScene = preload("res://Scenes/Menus/SelectionUniversite.tscn")
 
-## Le panneau de confirmation pour quitter le jeu.
+## @var panel_quitter
+## @brief Le panneau modal de confirmation pour quitter le jeu.
 @onready var panel_quitter: Panel = $PanelQuitter
 
-## Le conteneur des boutons principaux (Jouer, Crédits, Quitter).
+## @var main_btns
+## @brief Le conteneur des boutons principaux (Jouer, Crédits, Quitter).
 @onready var main_btns: Control = $btnsAcc
 
 # Nouveaux nœuds pour l'animation et le son
+## @var anim_player
+## @brief Gestionnaire d'animation pour l'intro.
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
-@onready var sfx_ui: AudioStreamPlayer = $SfxUI # Optionnel (pour le son)
+
+## @var sfx_ui
+## @brief Lecteur audio pour les bruitages d'interface.
+@onready var sfx_ui: AudioStreamPlayer = $SfxUI
 
 # --- ÉTAT ---
 
-## Indique si l'animation d'intro est finie.
-## Utilisé pour empêcher de relancer l'intro ou pour permettre de la passer (Skip).
+## @var intro_terminee
+## @brief Flag indiquant si l'animation d'intro est finie.
+## @details Utilisé pour empêcher de relancer l'intro ou pour permettre de la passer (Skip).
 var intro_terminee: bool = false
 #endregion
 
 #region --- 2. INITIALISATION ---
 
-## Initialisation de la scène.
-## Cache les popups, configure les boutons et lance l'animation d'intro.
+## @brief Initialisation de la scène.
+## @details Cache les popups, configure les effets boutons et lance l'animation d'intro.
+## @return void
 func _ready() -> void:
 	# 1. On cache le panneau quitter au départ
 	panel_quitter.visible = false
@@ -55,16 +65,18 @@ func _ready() -> void:
 
 #region --- 3. GESTION DU SKIP (PASSER L'INTRO) ---
 
-## Détecte les clics ou touches pour passer l'intro.
-## [param event] : L'événement d'entrée (clavier/souris).
+## @brief Détecte les clics ou touches pour passer l'intro.
+## @param event (InputEvent) L'événement d'entrée (clavier/souris).
+## @return void
 func _unhandled_input(event: InputEvent) -> void:
 	# Si l'intro tourne encore et que le joueur clique ou appuie sur une touche
 	if not intro_terminee and (event is InputEventKey or event is InputEventMouseButton):
 		if event.is_pressed():
 			_forcer_fin_intro()
 
-## Force la fin immédiate de l'animation d'intro.
-## Appelé si le joueur est impatient et clique pendant l'intro.
+## @brief Force la fin immédiate de l'animation d'intro.
+## @details Appelé si le joueur est impatient et clique pendant l'intro.
+## @return void
 func _forcer_fin_intro() -> void:
 	print("Intro passée par le joueur")
 	intro_terminee = true
@@ -77,14 +89,16 @@ func _forcer_fin_intro() -> void:
 	# On s'assure que le menu est bien visible
 	main_btns.modulate.a = 1.0
 
-## Callback appelé automatiquement à la fin de l'animation (via l'éditeur).
+## @brief Callback appelé automatiquement à la fin de l'animation.
+## @return void
 func _on_intro_finished() -> void:
 	intro_terminee = true
 #endregion
 
 #region --- 4. EFFETS VISUELS (JUICE) ---
 
-## Parcourt tous les boutons de la scène pour leur ajouter des effets.
+## @brief Initialise les effets sur tous les boutons de la scène.
+## @return void
 func _setup_boutons() -> void:
 	# Menu Principal
 	for bouton in main_btns.get_children():
@@ -96,8 +110,10 @@ func _setup_boutons() -> void:
 	for bouton in boutons_quitter:
 		_connecter_effets_bouton(bouton)
 
-## Ajoute dynamiquement des Tweens (animations) aux boutons.
-## Fait grossir le bouton quand la souris passe dessus et joue un son au clic.
+## @brief Ajoute dynamiquement des Tweens (animations) aux boutons.
+## @details Fait grossir le bouton quand la souris passe dessus et joue un son au clic.
+## @param bouton (BaseButton) Le bouton cible.
+## @return void
 func _connecter_effets_bouton(bouton: BaseButton) -> void:
 	# IMPORTANT : Pivot au centre pour un agrandissement propre
 	bouton.pivot_offset = bouton.size / 2
@@ -122,20 +138,23 @@ func _connecter_effets_bouton(bouton: BaseButton) -> void:
 
 #region --- 5. NAVIGATION & BOUTONS ---
 
-## Lance le jeu (Scène de sélection).
+## @brief Callback : Lance le jeu (Scène de sélection).
+## @return void
 func _on_btn_start_button_down() -> void:
 	# Petit délai pour laisser le temps au son du clic de se jouer
 	$SongClick.play()
 	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_packed(selection_scene)
 
-## Ouvre la scène des Crédits.
+## @brief Callback : Ouvre la scène des Crédits.
+## @return void
 func _on_btn_credits_pressed() -> void:
 	$SongClick.play()
 	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_file("res://Scenes/Menus/Credits.tscn")
 
-## Affiche le panneau de confirmation "Quitter".
+## @brief Callback : Affiche le panneau de confirmation "Quitter".
+## @return void
 func _on_btn_quitter_pressed() -> void:
 	# Apparition fluide du panneau Quitter
 	panel_quitter.visible = true
@@ -144,11 +163,13 @@ func _on_btn_quitter_pressed() -> void:
 	var t = create_tween()
 	t.tween_property(panel_quitter, "modulate:a", 1.0, 0.2)
 
-## Confirme la fermeture du jeu.
+## @brief Callback : Confirme la fermeture du jeu.
+## @return void
 func _on_btn_quitter_oui_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Menus/Quitter.tscn")
 
-## Annule la fermeture et revient au menu.
+## @brief Callback : Annule la fermeture et revient au menu.
+## @return void
 func _on_btn_quitter_non_pressed() -> void:
 	# Disparition fluide du panneau Quitter
 	var t = create_tween()

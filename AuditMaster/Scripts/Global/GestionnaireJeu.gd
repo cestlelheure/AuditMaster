@@ -1,38 +1,40 @@
 extends Node
 class_name ControleurVille
 
-## Contrôleur de la Ville et des Interactions.
-##
-## Ce script gère la logique "métier" de la phase d'exploration :
-## 1. Il relie les boutons de l'interface aux données JSON (via [member building_map]).
-## 2. Il vérifie les conditions d'accès (Stats suffisantes ?).
-## 3. Il gère le déroulement du QCM (Affichage question -> Validation réponse).
-## 4. Il met à jour l'interface via le pattern Observer (Signaux).
+# --- CONTROLEUR DE LA VILLE (BUSINESS LOGIC) ---
+# Ce script agit comme le "Cerveau" de la phase d'exploration.
+# ARCHITECTURE : Il fait le pont entre la Vue (l'interface graphique) et le Modèle (PlayerStats/QuestionManager).
+#
+# RESPONSABILITÉS :
+# 1. Mapping : Relie les boutons physiques aux IDs logiques des données JSON.
+# 2. Gatekeeper : Vérifie si le joueur a les stats pour entrer (Compétence/Crédibilité).
+# 3. Game Flow : Gère l'apparition du QCM et la validation de la réponse.
+# 4. Feedback : Met à jour l'UI via le pattern Observer.
 
-#region --- RÉFÉRENCES INTERFACE ---
+#region --- RÉFÉRENCES INTERFACE (DEPENDENCY INJECTION) ---
+# On utilise des @export pour lier les nœuds directement dans l'éditeur.
+# C'est plus robuste que de faire des get_node("Chemin/Vers/Truc") qui cassent si on déplace un objet.
 
 @export_group("Interface Globale")
-## Le nœud racine de l'interface (ScenePrincipale) pour appeler les fonctions d'ouverture/fermeture.
-@export var scene_ui: Control
+@export var scene_ui: Control # Référence vers la racine pour gérer les popups
 @export var lbl_competence: Label
 @export var lbl_credibilite: Label
 @export var progress_bar: ProgressBar
 @export var conteneur_boutons_ville: Control
-## Le popup utilisé pour afficher les erreurs ou les messages "Accès refusé".
-@export var echec_popup: PanelContainer
+@export var echec_popup: PanelContainer # Feedback visuel en cas d'erreur
 
 @export_group("Interface QCM")
 @export var lbl_titre_audit: Label
 @export var lbl_question: Label
-## Liste des 4 boutons de réponse.
 @export var boutons_reponse: Array[Button] 
 #endregion
 
-#region --- DONNÉES & ÉTAT ---
+#region --- DONNÉES & OPTIMISATION ---
 
-## Table de correspondance (Mapping).
-## Associe le [b]Nom du bouton[/b] (Scène) à l'[b]ID du bâtiment[/b] (JSON).
-## Exemple : "Button1" -> "salle_de_sport"
+# MAPPING UI <-> DATA
+# Dictionnaire de correspondance statique.
+# Clé : Le nom du bouton dans la scène (Vue).
+# Valeur : L'ID unique du bâtiment dans les données (Modèle).
 var building_map = {
 	"Button1": "salle_de_sport",
 	"Button2": "logement_crous",
@@ -44,179 +46,181 @@ var building_map = {
 	"Button8": "orientation"
 }
 
-## Mémoire tampon : ID du bâtiment en cours d'audit.
-## Permet de savoir quel bâtiment valider une fois que le joueur a répondu.
+# Variable d'état pour savoir quel audit est en cours de traitement.
 var nom_audit_en_cours: String = ""
 
-## Données de la question active (Question, Réponses, Solution).
+# Stockage temporaire de la question piochée (Question + Réponses + Solution).
 var current_qcm_data = null
 
-## Cache d'optimisation (Dictionnaire).
-## Permet d'accéder aux boutons instantanément (O(1)) sans faire de [method Node.get_node] à chaque clic.
+# OPTIMISATION (CACHE) :
+# Dictionnaire "Lookup Table" pour stocker les références directes aux boutons.
+# AVANTAGE : Permet d'accéder à un bouton en complexité O(1) (instantané)
+# au lieu de parcourir tout l'arbre de scène à chaque fois.
 var boutons_cache = {}
 #endregion
 
-#region --- INITIALISATION ---
+#region --- INITIALISATION (LIFECYCLE) ---
 
 func _ready() -> void:
-	# On lance la partie avec les bonus liés au personnage choisi (Singleton)
+	# 1. Setup du joueur
+	# On applique les bonus passifs du personnage choisi (Strategy Pattern via le Singleton).
 	PlayerStats.appliquer_bonus_demarrage()
 	
-	# Observer Pattern : L'interface écoute les changements de stats pour se mettre à jour toute seule
+	# 2. PATTERN OBSERVER (Signaux)
+	# On s'abonne aux signaux du Singleton PlayerStats.
+	# Dès que les données changent (PV, XP...), l'interface se met à jour automatiquement.
+	# Cela découple totalement la logique de jeu de l'affichage.
 	PlayerStats.stats_updated.connect(_update_labels)
 	PlayerStats.audit_reussi.connect(_update_barre)
 	
-	# Initialisation des bâtiments : On boucle sur les boutons pour les connecter et créer un index rapide
+	# 3. Initialisation et Mise en Cache
 	boutons_cache.clear()
 	for bouton in conteneur_boutons_ville.get_children():
 		if bouton is BaseButton:
-			# On connecte le clic s'il ne l'est pas déjà
+			# Connexion dynamique des signaux (évite de le faire à la main dans l'éditeur)
 			if not bouton.pressed.is_connected(_on_batiment_click):
 				bouton.pressed.connect(_on_batiment_click.bind(bouton))
 			
-			# Optimisation Cache : On associe l'ID du bâtiment au vrai bouton 
+			# Remplissage du cache d'optimisation
 			var nom_btn = bouton.name
 			if building_map.has(nom_btn):
 				var id_batiment = building_map[nom_btn]
 				boutons_cache[id_batiment] = bouton
 	
-	# On connecte les boutons de réponse du QCM à la fonction de vérification
+	# 4. Setup des boutons de réponse QCM
 	for btn in boutons_reponse:
 		if not btn.pressed.is_connected(_on_reponse_click):
 			btn.pressed.connect(_on_reponse_click.bind(btn))
 	
-	# Premier affichage : on synchronise les textes et la barre avec les valeurs actuelles
+	# 5. Premier rendu (Force update)
 	_update_labels(PlayerStats.competence, PlayerStats.credibilite)
 	_update_barre()
-	_colorier_boutons()
 	
-	# Persistance : Si le joueur revient sur cette ville, on grise direct ce qu'il a déjà validé
+	# 6. Gestion de la persistance (State Management)
+	# Si on recharge la scène, on doit griser les bâtiments déjà complétés.
 	for id_batiment in building_map.values():
 		if PlayerStats.a_deja_reussi(id_batiment):
 			_griser_bouton(id_batiment)
 #endregion
 
-#region --- LOGIQUE DE JEU (GAMEPLAY) ---
+#region --- LOGIQUE MÉTIER (CORE GAMEPLAY) ---
 
-## Gestion du clic sur un bâtiment (Gatekeeper).
-## Vérifie si le joueur a le droit d'entrer (Stats suffisantes & Pas encore validé).
-##
-## [param bouton]: Le bouton physique sur lequel le joueur a cliqué.
+# FONCTION "GATEKEEPER" (Garde-Barrière)
+# C'est ici qu'on filtre les interactions du joueur.
+# [param bouton] : Le nœud bouton cliqué.
 func _on_batiment_click(bouton: BaseButton) -> void:
-	# On récupère l'ID logique du bâtiment grâce au nom du bouton dans la map
+	# Récupération de l'ID logique via le mapping
 	var id_batiment = building_map.get(bouton.name)
-	if id_batiment == null: return
+	if id_batiment == null: return # Sécurité
 	
-	# Premier check : si le joueur a déjà réussi cet audit, on l'arrête tout de suite
+	# CHECK 1 : Déjà fait ?
 	if PlayerStats.a_deja_reussi(id_batiment):
 		if echec_popup: echec_popup.afficher("Déjà audité avec succès !")
 		return
 	
-	# Deuxième check : on vérifie si le joueur a les stats nécessaires pour tenter l'audit
+	# CHECK 2 : Stats suffisantes ?
+	# On interroge le Data Manager pour connaître les pré-requis.
 	var data = QuestionManager.get_building_data(id_batiment)
 	
 	if PlayerStats.competence >= data.requis.competence and PlayerStats.credibilite >= data.requis.credibilite:
-		# SUCCÈS : On stocke l'ID en cours, on prépare la question et on ouvre la fenêtre QCM
+		# ACCÈS AUTORISÉ -> Transition vers la phase QCM
 		nom_audit_en_cours = id_batiment
 		_preparer_qcm(id_batiment)
 		if scene_ui.has_method("open_qcm"):
 			scene_ui.open_qcm("Audit : " + id_batiment.capitalize())
 	else:
-		# ÉCHEC : Pas le niveau
+		# ACCÈS REFUSÉ -> Feedback Utilisateur (UX)
 		var msg = "Niveau insuffisant !\nRequis : Comp %d | Créd %d" % [data.requis.competence, data.requis.credibilite]
 		if echec_popup: echec_popup.afficher(msg)
 		
-		# UX : On désactive le bouton 2 secondes pour éviter le spam clic de frustration
+		# Petit détail UX : On désactive le bouton temporairement pour éviter
+		# que le joueur ne clique 50 fois de suite par frustration.
 		bouton.disabled = true
 		await get_tree().create_timer(2.0).timeout
 		bouton.disabled = false
 
-## Prépare les données et l'affichage du QCM.
-## Récupère une question aléatoire via le [QuestionManager].
+# PRÉPARATION DES DONNÉES
+# Fait le lien avec le QuestionManager pour obtenir du contenu.
 func _preparer_qcm(id_batiment):
-	# On demande au Manager une question aléatoire liée à ce bâtiment spécifique
+	# Appel au Shuffle Bag du Manager pour avoir une question unique
 	current_qcm_data = QuestionManager.get_random_question(id_batiment)
 	
-	# Si on a bien récupéré une question (pas d'erreur de config), on lance l'affichage
 	if current_qcm_data:
-		# On met à jour le texte de la question dans l'interface
+		# Injection des données dans la Vue
 		lbl_question.text = current_qcm_data.question
 		
-		# On boucle sur nos boutons physiques pour assigner les réponses
 		var reponses = current_qcm_data.reponses
+		# Boucle d'affichage dynamique selon le nombre de réponses (3 ou 4)
 		for i in range(boutons_reponse.size()):
 			if i < reponses.size():
 				boutons_reponse[i].text = reponses[i]
 				boutons_reponse[i].visible = true
 			else:
-				# Si la question a 3 réponses mais qu'on a 4 boutons, on cache le dernier
 				boutons_reponse[i].visible = false
 
-## Traitement de la réponse du joueur.
-## Compare la réponse choisie avec la solution et applique les gains/malus.
+# VERIFICATION DE LA RÉPONSE
 func _on_reponse_click(bouton: Button) -> void:
 	var texte = bouton.text
 	var data_batiment = QuestionManager.get_building_data(nom_audit_en_cours)
 	
-	# On ferme proprement le QCM visuellement avant de traiter le résultat
+	# Reset de l'interface avant traitement
 	if scene_ui.has_method("reset_affichage"):
 		scene_ui.reset_affichage()
 	
-	# Moment de vérité : comparaison de string
+	# Comparaison Logique
 	if texte == current_qcm_data.correcte:
-		# --- BONNE RÉPONSE ---
+		# --- CAS DE VICTOIRE ---
 		print("Bonne réponse !")
 		var recompense = data_batiment.recompense
 		
-		# On donne les stats, on valide l'audit dans le Singleton et on grise le bouton
+		# Mise à jour du Modèle (Singleton)
 		PlayerStats.modifier_stats(recompense.competence, recompense.credibilite)
 		PlayerStats.completer_audit(nom_audit_en_cours)
+		
+		# Feedback Visuel immédiat
 		_griser_bouton(nom_audit_en_cours)
 	else:
-		# --- MAUVAISE RÉPONSE ---
+		# --- CAS D'ÉCHEC ---
 		print("Raté !")
 		var ville_data = QuestionManager.get_city_data()
 		var malus = ville_data.penalite_qcm
 		
-		# On applique le malus et on affiche la popup pédagogique
+		# Pénalité et Pédagogie (on explique pourquoi c'est faux)
 		PlayerStats.modifier_stats(malus, malus)
 		if echec_popup:
 			echec_popup.afficher("Fausse Reponse !\n\n" + current_qcm_data.explication)
 #endregion
 
-#region --- MISES À JOUR VISUELLES ---
+#region --- SYSTÈME DE VISUAL FEEDBACK ---
 
-## Met à jour les textes des compteurs de stats.
+# Met à jour les labels (Appelé via Signal)
 func _update_labels(comp, cred):
-	# Sécurité au cas où les labels ne sont pas prêts
 	if lbl_competence: lbl_competence.text = "Compétence : " + str(comp)
 	if lbl_credibilite: lbl_credibilite.text = "Crédibilité : " + str(cred)
 
-## Met à jour la barre de progression globale de la ville.
-## Déclenche la victoire si la barre atteint 100%.
+# Gestion de la progression globale
 func _update_barre():
 	if progress_bar:
-		# On ajuste la barre selon le nombre total de bâtiments de la ville
 		progress_bar.max_value = building_map.size()
 		progress_bar.value = PlayerStats.audits_reussis.size()
 		
-		# Si la barre est pleine, petite pause d'une seconde pour le feeling avant la victoire
+		# Condition de Victoire de la scène
 		if progress_bar.value >= progress_bar.max_value:
+			# Petite latence (1s) pour laisser le joueur savourer la barre pleine
 			await get_tree().create_timer(1.0).timeout
 			get_tree().change_scene_to_file("res://Scenes/Victoire.tscn")
 
-## Désactive visuellement un bouton une fois l'audit réussi.
+# Change l'état visuel d'un bouton terminé
 func _griser_bouton(id_batiment):
-	# Optimisation : On chope le bouton direct dans le cache
+	# Utilisation du Cache pour l'accès O(1)
 	if boutons_cache.has(id_batiment):
 		var btn = boutons_cache[id_batiment]
-		# On l'assombrit pour montrer qu'il est "fini" et on bloque le clic
-		btn.modulate = Color(0.5, 0.5, 0.5)
-		btn.disabled = true
+		btn.modulate = Color(0.5, 0.5, 0.5) # Effet "Disabled" visuel
+		btn.disabled = true # Blocage physique
 	else:
+		# Log d'erreur pour le débogage
 		print("Erreur : Bouton introuvable dans le cache pour ", id_batiment)
 
 func _colorier_boutons():
-	# Placeholder : à remplir si je veux remettre le système de bordures colorées plus tard
 	pass
 #endregion

@@ -1,19 +1,21 @@
 extends CheckButton
 class_name BoutonModeFenetre
 
-## Contrôleur du mode d'affichage (Plein écran / Fenêtré).
-##
-## Ce script est attaché à un CheckButton (souvent dans les options).
-## Il communique directement avec le [DisplayServer] pour modifier la fenêtre du jeu.
+## @class BoutonModeFenetre
+## @brief Contrôleur du mode d'affichage (Plein écran / Fenêtré).
+## @details Ce script est attaché à un CheckButton dans les options. 
+## Il agit comme une interface entre l'UI et le DisplayServer de l'OS.
 
 #region --- LOGIQUE D'AFFICHAGE ---
 
-## Fonction appelée automatiquement lorsque le joueur clique sur le bouton.
-## Bascule le mode d'affichage selon l'état du bouton (Coché/Décoché).
+## @brief Bascule le mode d'affichage de la fenêtre.
+## @details Fonction de callback déclenchée par le signal 'toggled'.
+## Utilise l'API DisplayServer pour une compatibilité cross-platform.
 ##
-## [param toggled_on] : L'état du bouton.
-## - [code]true[/code] (Coché) : Passe le jeu en mode **FENÊTRÉ**.
-## - [code]false[/code] (Décoché) : Passe le jeu en mode **PLEIN ÉCRAN**.
+## @param toggled_on (bool) L'état du bouton :
+## - false : Passe en mode FENÊTRÉ (Windowed).
+## - true : Passe en mode PLEIN ÉCRAN (Fullscreen).
+## @return void
 func _on_toggled(toggled_on: bool) -> void:
 	if toggled_on == false:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
