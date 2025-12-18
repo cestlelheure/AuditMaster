@@ -4,9 +4,9 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)"
-          srcset="Jeu/Autit/Code-godot/Assets/Images/Logo/Logo-blanc.png">
+         srcset="AuditMaster/Assets/Images/Divers/CaptureAccueil.png">
   <source media="(prefers-color-scheme: light)"
-          srcset="Jeu/Autit/Code-godot/Assets/Images/Logo/Logo-noir.png">
+          srcset="AuditMaster/Assets/Images/Logos/LogoNoir.png">
   <img alt="Audit Master"
        src="Jeu/Autit/Code-godot/Assets/Images/Logo/Logo-noir.png">
 </picture>
