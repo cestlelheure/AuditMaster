@@ -1,8 +1,9 @@
-[gd_scene load_steps=37 format=3 uid="uid://c6q5ogggbxmyu"]
+[gd_scene load_steps=38 format=3 uid="uid://c6q5ogggbxmyu"]
 
 [ext_resource type="Script" uid="uid://d3moa18k4ocfo" path="res://Scripts/Jeu/ScenePrincipale.gd" id="1_0cwun"]
 [ext_resource type="AudioStream" uid="uid://5lx7or445cka" path="res://Assets/Sons/Musiques/MusiqueSceneP.mp3" id="2_xpous"]
 [ext_resource type="AudioStream" uid="uid://cjor4qs1qimei" path="res://Assets/Sons/Bruitages/Erreur.mp3" id="3_lwny0"]
+[ext_resource type="AudioStream" uid="uid://cavyripl2suaf" path="res://Assets/Sons/Bruitages/Clic.mp3" id="3_xpous"]
 [ext_resource type="AudioStream" uid="uid://bdbxv141m4cq3" path="res://Assets/Sons/Bruitages/Pop.mp3" id="4_i35s3"]
 [ext_resource type="Texture2D" uid="uid://c72gyhletvilw" path="res://Assets/Images/Fonds/FondBordeaux.png" id="5_ajmq7"]
 [ext_resource type="Texture2D" uid="uid://h3wk0n37k8ng" path="res://Assets/Images/Poles/Logements.png" id="6_m83x1"]
@@ -92,11 +93,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0cwun")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="MusiqueJeu" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_xpous")
-autoplay = true
 bus = &"AmbiantMusic"
 parameters/looping = true
+
+[node name="Clic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_xpous")
 
 [node name="SfxEchec" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_lwny0")
