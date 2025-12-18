@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="T3"
-run/main_scene="uid://bdiy4favdy40o"
+run/main_scene="uid://sejhvhac3h3o"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 <<<<<<<HEADrun/main_scene="res://main.tscn"
@@ -19,8 +19,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 PlayerStats="*res://Scenes/PlayerStats.gd"
-Global="*res://Global.gd"
 QuestionManager="*res://Scenes/QuestionManager.gd"
+SonAmbiant="*res://Scenes/SonAmbiant.tscn"
 
 [display]
 

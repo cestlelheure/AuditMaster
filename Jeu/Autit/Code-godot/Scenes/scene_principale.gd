@@ -116,6 +116,9 @@ func _ready() -> void:
 	PlayerStats.stats_updated.connect(_update_visuel_boutons)
 	PlayerStats.stats_updated.connect(_update_labels_stats)
 	
+	# On arrete le son ambiant pour le son de la sceneP
+	SonAmbiant.stop()
+	
 	# Configuration initiale de l'interface
 	connecter_boutons_audit()
 	connecter_boutons_reponse()
@@ -408,14 +411,17 @@ func _verifier_etat_partie() -> void:
 	
 	if batiments_faits >= total_batiments:
 		print("BRAVO : Victoire !")
+		SonAmbiant.play()
 		# La transition est gérée par le signal audit_reussi -> _update_progress_logic
 
 ## Lance la séquence de Game Over.
 func _declencher_game_over() -> void:
+	SonAmbiant.play()
 	get_tree().change_scene_to_file("res://Scenes/Defaite.tscn")
 
 ## Quitte la partie.
 func _on_quitter_oui_pressed() -> void:
+	SonAmbiant.play()
 	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
 #endregion
 

@@ -144,7 +144,8 @@ offset_bottom = 9.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("5_1h2l8")
-text = "Blablabli blablabla"
+text = "Félicitations, Vous aves réussi à auditer tout l'université.
+Votre compétence et votre crédibilité font de vous le maitre de tout les auditeurs."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -163,7 +164,6 @@ offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("5_1h2l8")
-theme_override_font_sizes/font_size = 19
 text = "LblScore"
 horizontal_alignment = 1
 vertical_alignment = 1
