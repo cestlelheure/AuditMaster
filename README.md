@@ -76,7 +76,7 @@ Ce simulateur a été conçu pour enseigner :
 
 | Choix du Personnage | Progression & Victoire |
 |:--------------:|:-----------:|
-| ![Interface Choix Personnage](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixPersonnage.png) | ![Victoire](Jeu/Autit/Code-godot/Assets/ScreenReadme/stats.png) |
+| ![Interface Choix Personnage](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixPersonnage.png) |
 | *Défis de connaissances* | *Suivi des statistiques en temps réel* |
 
 </div>
