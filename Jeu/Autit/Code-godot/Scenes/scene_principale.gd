@@ -112,7 +112,6 @@ var old_cred: int = 0
 ## Applique les bonus, connecte les signaux et lance le tutoriel si nécessaire.
 func _ready() -> void:	
 	# Connexion des signaux du Singleton PlayerStats
-	PlayerStats.reset_stats()
 	PlayerStats.audit_reussi.connect(_update_progress_logic)
 	PlayerStats.stats_updated.connect(_update_visuel_boutons)
 	PlayerStats.stats_updated.connect(_update_labels_stats)
@@ -417,7 +416,7 @@ func _declencher_game_over() -> void:
 
 ## Quitte la partie.
 func _on_quitter_oui_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/Quitter.tscn")
+	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
 #endregion
 
 #region --- 8. SYSTÈME VISUEL & FEEDBACKS ---

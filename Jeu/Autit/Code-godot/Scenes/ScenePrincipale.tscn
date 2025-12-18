@@ -400,7 +400,7 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme = ExtResource("12_bv5cm")
 theme_override_font_sizes/font_size = 20
-text = "QUITTER"
+text = "MENU"
 expand_icon = true
 
 [node name="PanelQuitter" type="Panel" parent="FondSceneP/MainBtns/btnToMenu"]
@@ -429,7 +429,7 @@ offset_bottom = 116.0
 grow_horizontal = 2
 theme = ExtResource("18_fh0lf")
 theme_override_font_sizes/font_size = 50
-text = "Quitter"
+text = "Retourner au menu"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -448,7 +448,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("17_wj60q")
 theme_override_font_sizes/font_size = 19
-text = "Êtes vous sûr de vouloir quitter ?
+text = "Êtes vous sûr de vouloir retourner au menu  ?
 (Aucune donnée ne sera sauvegardée)"
 horizontal_alignment = 1
 
