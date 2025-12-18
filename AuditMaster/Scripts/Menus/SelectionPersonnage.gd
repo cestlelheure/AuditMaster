@@ -166,6 +166,5 @@ func _on_btn_valider_pressed() -> void:
 
 func _on_btn_retour_pressed() -> void:
 	$SongClick.play()
-	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_file("res://Scenes/Menus/SelectionUniversite.tscn")
 #endregion

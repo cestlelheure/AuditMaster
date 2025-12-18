@@ -822,6 +822,7 @@ text = "Valider
 expand_icon = true
 
 [node name="EchecPopup" type="TextureRect" parent="."]
+visible = false
 material = ExtResource("22_ltgii")
 layout_mode = 0
 offset_left = 289.0
