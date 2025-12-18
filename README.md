@@ -4,11 +4,11 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)"
-         srcset="AuditMaster/Assets/Images/Divers/CaptureAccueil.png">
+          srcset="AuditMaster/Assets/Images/Logos/LogoBlanc.png">
   <source media="(prefers-color-scheme: light)"
           srcset="AuditMaster/Assets/Images/Logos/LogoNoir.png">
   <img alt="Audit Master"
-       src="Jeu/Autit/Code-godot/Assets/Images/Logo/Logo-noir.png">
+       src="AuditMaster/Assets/Images/Logos/LogoNoir.png">
 </picture>
 
 **Un simulateur d'audit pédagogique développé par Fork Games**
@@ -37,7 +37,7 @@
 
 ## 🎯 Présentation du projet
 
-**Audit Master** est un jeu vidéo éducatif qui plonge le joueur dans la peau d'un **auditeur débutant** au sein d'une université. L'objectif ?  Réaliser un audit complet de l'établissement en parcourant ses différents pôles, tout en développant ses compétences professionnelles et en maintenant sa crédibilité. 
+**Audit Master** est un jeu vidéo éducatif qui plonge le joueur dans la peau d'un **auditeur débutant** au sein d'une université. L'objectif ? Réaliser un audit complet de l'établissement en parcourant ses différents pôles, tout en développant ses compétences professionnelles et en maintenant sa crédibilité. 
 
 ### Objectifs pédagogiques
 
@@ -56,12 +56,12 @@ Ce simulateur a été conçu pour enseigner :
 
 **Fork Games** - Projet T3
 
-| Membre | Rôle |
-|--------|------|
-| Arthur ALEXANDRE | Développeur |
-| Andy PHAN | Développeur |
-| Ilian AKGUL | Développeur |
-| Omar Farouk LASFAR | Développeur |
+| Membre | Rôle | Lien Github |
+|--------|------|-------------|
+| Arthur ALEXANDRE | Développeur | https://github.com/ArthurALEXANDRE-29 |
+| Andy PHAN | Développeur | https://github.com/cestlelheure |
+| Ilian AKGUL | Développeur | https://github.com/Chrisnac11 |
+| Omar Farouk LASFAR | Développeur | https://github.com/oflasfar |
 
 ---
 
@@ -71,17 +71,17 @@ Ce simulateur a été conçu pour enseigner :
 
 | Écran d'accueil |
 |:---------------:|
-| ![Menu d'accuiel](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranAccueil.png) |
+| ![Menu d'accuiel](AuditMaster/Assets/Images/Divers/CaptureAccueil.png) |
 | *Menu principal & Navigation* |
 
-| Carte de l'université | Choix du Personnage | 
+| Choix de l'université | Choix du Personnage | 
 | :---------------------:| :---------------:|
-| ![Interface choix Universite](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixUniversite.png) | ![Interface Choix Personnage](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixPersonnage.png) |
-| *Exploration des bâtiments* | *Choix d'un personnage* |
+| ![Interface choix Universite](AuditMaster/Assets/Images/Divers/CaptureChoixUniv.png) | ![Interface Choix Personnage](AuditMaster/Assets/Images/Divers/CaptureChoixPerso.png) |
+| *Choix d'une université* | *Choix d'un personnage* |
 
 | Écran principal | Système de QCM | 
 | :---------------:| :---------------:|
-| ![Ecran principal](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranPrincipal.png) | ![Interface QCM](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranQCM.png) |
+| ![Ecran principal](AuditMaster/Assets/Images/Divers/CapturePrincipal.png) | ![Interface QCM](AuditMaster/Assets/Images/Divers/CaptureQCM.png) |
 | *Exploration de la carte* | *Prise de décision durant l'audit* |
 
 
@@ -94,10 +94,10 @@ Ce simulateur a été conçu pour enseigner :
 
 ### 🎮 Gameplay
 
-- **8 pôles à auditer** : CROUS, Bibliothèque, Informatique, Restaurant Universitaire, Orientation, Infirmerie, Services Administratifs, SUAPS
-- **Système de QCM** : Prenez des décisions stratégiques durant chaque audit
-- **Exploration stratégique** : Découvrez l'état des pôles adjacents en progressant
-- **Difficulté dynamique** : Plus un pôle est en mauvaise santé, plus la récompense est élevée
+- **8 pôles à auditer** : CROUS, Bibliothèque (BU), Informatique, Restaurant Universitaire (RU), Orientation, Infirmerie, Services Administratifs, SUAPS.
+- **Système de QCM** : Prenez des décisions stratégiques durant chaque audit.
+- **Exploration stratégique** : Découvrez l'état des pôles adjacents en progressant.
+- **Difficulté dynamique** : Plus un pôle est en mauvaise santé, plus la récompense est élevée.
 
 ### 📊 Système de progression
 
@@ -105,7 +105,6 @@ Ce simulateur a été conçu pour enseigner :
 |-------------|-------------|
 | 💪 **Compétence** | Votre expertise technique d'auditeur |
 | ⭐ **Crédibilité** | La confiance que l'organisation vous accorde |
-| 💚 **Confiance** | Augmente avec vos réussites, débloque des bonus |
 | ❤️ **Points de vie** | Votre endurance - épuisement = défaite |
 | 🏆 **Route du succès** | Progression globale vers la victoire (100%) |
 
@@ -115,10 +114,10 @@ Choisissez votre style de jeu parmi 4 profils uniques :
 
 | Profil | Avantage |
 |--------|----------|
-| 🗣️ **Sociable et aimable** | Progression de la confiance plus rapide |
+| 🗣️ **Sociable et aimable** | Bonus initial en crédibilité |
 | 🔧 **Expert technique** | Bonus initial en compétences |
-| 🔍 **Analyste de génie** | Visualise la santé des pôles voisins |
-| 🛡️ **Résistant** | Plus de points de vie |
+| 🔍 **Analyste de génie** | Visualise la santé des pôles voisins + bonus initial en compétences |
+| 🛡️ **Résistant** | Plus de points de vie + petits bonus initiaux en compétence et crédibilité |
 
 ### 🎚️ Niveaux de difficulté
 
@@ -129,7 +128,6 @@ Choisissez votre style de jeu parmi 4 profils uniques :
 ---
 
 ## 🕹️ Comment jouer
-
 ### Démarrage rapide
 
 1. **Lancez le jeu** et sélectionnez "Nouvelle partie"
@@ -140,6 +138,7 @@ Choisissez votre style de jeu parmi 4 profils uniques :
 ### Déroulement d'un audit
 
 ```
+
 1️⃣ Sélection du pôle → Vérification des prérequis de compétence
                               ↓
 2️⃣ Ordre de mission → Lecture du contexte et des indices
@@ -156,7 +155,7 @@ Choisissez votre style de jeu parmi 4 profils uniques :
 |-------------|------------|
 | Atteindre 100% sur la Route du Succès | Points de vie épuisés |
 
-> 💡 **Conseil** : La santé des pôles n'est pas visible directement.  Analysez les indices pour identifier les zones à risque ! 
+> 💡 **Conseil** : La santé des pôles n'est pas visible directement.  Analysez les indices pour identifier les zones à risque !
 
 ---
 
@@ -169,12 +168,13 @@ Choisissez votre style de jeu parmi 4 profils uniques :
 ### Installation
 
 1. **Clonez le repository**
+
    ```bash
    git clone https://github. com/cestlelheure/AuditMaster.git
    cd AuditMaster
    ```
-
 2. **Ouvrez le projet dans Godot**
+
    ```bash
    # Lancez Godot Engine et importez le projet
    # Naviguez vers : Jeu/Autit/Code-godot/
@@ -186,6 +186,7 @@ Choisissez votre style de jeu parmi 4 profils uniques :
 ### Build (Export)
 
 Pour créer un exécutable :
+
 1. Allez dans `Projet > Exporter... `
 2.  Sélectionnez votre plateforme cible (Windows, Linux, macOS, Web)
 3.  Cliquez sur `Exporter le projet`
@@ -194,48 +195,54 @@ Pour créer un exécutable :
 
 ## 🏗️ Architecture technique
 
-### Structure du projet
 
 ```
 AuditMaster/
 ├── 📄 README.md
 ├── 📄 LICENSE.txt
-├── 📄 e19_License.pdf
-├── 🖼️ schema.jpg
+├── 📄 project.godot            # Configuration principale du projet
 │
-└── 📁 Jeu/
-    └── 📁 Autit/
-        └── 📁 Code-godot/
-            ├── 📄 project.godot            # Configuration principale du projet
-            ├── 📜 Global.gd                # Singleton : variables globales
-            ├── 📜 CityData.gd              # Classe : définition des données d'une ville
-            │
-            ├── 📁 Assets/                  # Ressources artistiques
-            │   ├── 📁 Images/              # Fonds (Villes, Pôles), Logos, UI
-            │   ├── 📁 Police/              # Polices de caractères (Exo, Ubuntu)
-            │   ├── 📁 Sounds/              # Effets sonores (Pop, Ambiance)
-            │   └── 📁 Video/               # Cinématiques de victoire/accueil
-            │
-            └── 📁 Scenes/                  # Scènes (.tscn) et scripts (.gd)
-                ├── 📁 Questions_Villes/    # Données spécifiques par université
-                │   ├── 📜 DataBordeaux.gd
-                │   ├── 📜 DataMarseille.gd
-                │   ├── 📜 DataParis.gd
-                │   ├── 📜 DataRennes.gd
-                │   └── 📜 DataStrasbourg.gd
-                │
-                ├── 🎬 EcranAccueil.tscn    # Menu principal
-                ├── 🎬 ScenePrincipale.tscn # Cœur du jeu (Main Loop)
-                ├── 🎬 ChoixPersonnage.tscn # Sélection de l'avatar
-                ├── 🎬 selection_universite.tscn # Choix du niveau
-                ├── 🎬 Victoire.tscn        # Écran de fin
-                ├── 🎬 Defaite.tscn         # Game Over
-                │
-                ├── 📜 QuestionManager.gd   # Singleton : gestionnaire de QCM
-                ├── 📜 PlayerStats.gd       # Singleton : statistiques du joueur
-                ├── 📜 GameManager.gd       # Logique de déroulement de partie
-                ├── 📜 audio_control.gd     # Gestionnaire audio
-                └── 📜 credits.gd           # Logique de l'écran de crédits
+├── 📁 Assets/                  # Ressources artistiques
+│   ├── 📁 Images/              # Fonds, Logos, Pôles, UI...
+│   ├── 📁 Polices/             # Polices (Exo, Ubuntu)
+│   ├── 📁 Sons/                # Musiques et bruitages
+│   └── 📁 Styles/              # Thèmes et shaders
+│
+├── 📁 Documentation/           # Documentation générée (Doxygen)
+│
+├── 📁 Scenes/                  # Scènes (.tscn)
+│   ├── 📁 Global/              # Scènes persistantes (ex: SonAmbiant)
+│   ├── 📁 Jeu/                 # Scènes de gameplay (Principal, Victoire, Défaite)
+│   ├── 📁 Menus/               # Menus (Accueil, Choix persos, Universités...)
+│   └── ...
+│
+└── 📁 Scripts/                 # Code source (.gd)
+    ├── 📁 Donnees/             # Données et logique des villes
+    │   ├── 📜 VillesDonnees.gd # Classe mère pour les données
+    │   ├── 📜 DonneesParis.gd
+    │   ├── 📜 DonneesBordeaux.gd
+    │   └── ...
+    │
+    ├── 📁 Global/              # Singletons et gestionnaires
+    │   ├── 📜 GestionnaireJeu.gd       # Logique globale (GameManager)
+    │   ├── 📜 GestionnaireQuestions.gd # Gestion des QCM
+    │   └── 📜 ControleAudio.gd         # Gestion du son
+    │
+    ├── 📁 Interfaces/          # Scripts UI (Popups, Boutons)
+    │
+    ├── 📁 Jeu/                 # Logique de la boucle de jeu
+    │   ├── 📜 ScenePrincipale.gd
+    │   ├── 📜 Victoire.gd
+    │   └── 📜 Defaite.gd
+    │
+    ├── 📁 Joueur/              # Données du joueur
+    │   └── 📜 StatsJoueur.gd   # Statistiques (Compétence, Vie, etc.)
+    │
+    └── 📁 Menus/               # Logique des menus
+        ├── 📜 EcranAccueil.gd
+        ├── 📜 SelectionPersonnage.gd
+        └── ...
+
 ```
 
 ### Technologies utilisées
@@ -249,8 +256,9 @@ AuditMaster/
 ### Patterns de conception
 
 - **Singleton** : `PlayerStats` pour la gestion globale des données joueur
-- **Signal Pattern** : Communication événementielle (`stats_updated`, `audit_reussi`)
-- **Scene Management** : Navigation fluide entre les écrans
+- **L'Observateur (Observer)** : Communication événementielle (`stats_updated`, `audit_reussi`)
+- **La Stratégie (Strategy) / Héritage** : classes enfants (stratégies concrètes) : `DonneesParis.gd`, `DonneesBordeaux.gd`, `DonneesMarseille.gd`, ...
+- **Composite** : un nœud qui contient des enfants (UI, Carte, Joueur), qui eux-mêmes contiennent des enfants (Sprites, Labels, Boutons)...
 
 ---
 
@@ -274,9 +282,9 @@ Voir le fichier [LICENSE.txt](LICENSE.txt) pour plus de détails.
 
 ## 🙏 Remerciements
 
-- **Romain Boully** - Responsable du service audit interne de l'Unistra, pour son expertise et ses conseils pédagogiques
 - **L'équipe Godot** - Pour ce moteur de jeu open source extraordinaire
 - **Nos enseignants** - Pour leur accompagnement tout au long du projet
+- **Les Youtubeurs Godot** - Pour leur apprentissage clair et précis sur les bases du moteur
 
 ---
 
