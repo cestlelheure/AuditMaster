@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://25lwqnwc0vef"]
+[gd_scene load_steps=12 format=3 uid="uid://25lwqnwc0vef"]
 
 [ext_resource type="Texture2D" uid="uid://b0vjj01qmau0p" path="res://Images/T3_expert_analytique.png" id="1_23r3i"]
 [ext_resource type="Script" uid="uid://bagshw3rad6yl" path="res://Scenes/choix_personnage.gd" id="1_jyvlr"]
@@ -9,6 +9,7 @@
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="3_ngw2v"]
 [ext_resource type="Texture2D" uid="uid://dljl3phgp0jju" path="res://Images/T3_sociable.png" id="5_d3hee"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="7_cna5y"]
+[ext_resource type="AudioStream" uid="uid://cavyripl2suaf" path="res://Assets/Sounds/Song-Click.mp3" id="10_32l8h"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cna5y"]
 
@@ -180,3 +181,6 @@ custom_minimum_size = Vector2(80, 35)
 layout_mode = 2
 theme = ExtResource("7_cna5y")
 text = "Valider"
+
+[node name="SongClick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_32l8h")

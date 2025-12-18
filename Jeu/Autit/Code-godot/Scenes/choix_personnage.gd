@@ -32,19 +32,19 @@ class_name EcranChoixPersonnage
 var profils_persos = {
 	"Expert": {
 		"titre": "L'ANALYSTE RIGOUREUX",
-		"desc": "Devise : \"La confiance n'exclut pas le contrôle.\"\n\nObsédé par les procédures et la conformité. Il manque parfois de souplesse relationnelle, mais sa maîtrise des règlements est une arme absolue.\n\nBonus : +5 Compétence, 3 Vies."
+		"desc": "Devise : \"La confiance n'exclut pas le contrôle.\"\n\nObsédé par la conformité. Il manque de souplesse, mais sa maîtrise des règlements est une arme absolue pour réussir les audits complexes.\n\nBonus : +5 Compétence, 3 Vies."
 	},
 	"Genie": {
-		"titre": "L'INNOVATEUR AGILE",
-		"desc": "Devise : \"Pourquoi faire compliqué quand on peut faire simple ?\"\n\nBrillant et ultra-rapide. Il déteste la bureaucratie traditionnelle, préférant trouver des solutions techniques astucieuses (Workarounds).\n\nBonus : +8 Compétence, -2 Crédibilité (Fragile : 2 Vies)."
+		"titre": "L'INNOVATEUR VISIONNAIRE",
+		"desc": "Devise : \"J'ai déjà une longueur d'avance.\"\n\nIl déteste la paperasse, mais possède un don unique : **il repère immédiatement le 'bon' pôle à auditer.** Il sait toujours où aller pour optimiser le parcours.\n\nBonus : +8 Compétence. (Fragile : 2 Vies)"
 	},
 	"Social": {
 		"titre": "LE MÉDIATEUR",
-		"desc": "Devise : \"L'humain avant la procédure.\"\n\nSon intelligence émotionnelle lui ouvre toutes les portes. Il sait obtenir la coopération des services audités sans jamais braquer le personnel.\n\nBonus : +5 Crédibilité, 3 Vies."
+		"desc": "Devise : \"L'humain avant la procédure.\"\n\nSon intelligence émotionnelle lui ouvre toutes les portes. Il sait obtenir la coopération des services sans jamais braquer le personnel.\n\nBonus : +5 Crédibilité, 3 Vies."
 	},
 	"Veteran": {
 		"titre": "L'AUDITEUR SENIOR",
-		"desc": "Devise : \"L'expérience est la seule certitude.\"\n\nIl a connu toutes les crises et toutes les réformes. Sa résilience lui permet d'encaisser la charge de travail sans jamais céder au stress.\n\nBonus : +3 partout et 5 Vies (Résistant)."
+		"desc": "Devise : \"L'expérience est la seule certitude.\"\n\nIl a connu toutes les crises. Sa résilience légendaire lui permet d'encaisser une charge de travail énorme sans céder au stress.\n\nBonus : +3 partout et 5 Vies (Résistant)."
 	}
 }
 
@@ -103,6 +103,7 @@ func _setup_bouton(bouton: Button) -> void:
 ## Action lors du clic sur un avatar.
 ## Met à jour le texte descriptif et affiche le bouton de validation.
 func _on_perso_click(perso_id: String) -> void:
+	$SongClick.play()
 	choix_temporaire = perso_id
 	
 	# Mise à jour du texte depuis le dictionnaire
@@ -139,6 +140,8 @@ func _animer_bouton(btn: Control, echelle: float) -> void:
 ## Valide le choix définitif du personnage.
 ## Enregistre les stats dans [PlayerStats] et lance la scène principale.
 func _on_btn_valider_pressed() -> void:
+	$SongClick.play()
+	await get_tree().create_timer(0.1).timeout
 	if choix_temporaire != "":
 		if PlayerStats:
 			# 1. Enregistrement de l'ID (ex: "Expert")
@@ -159,5 +162,7 @@ func _on_btn_valider_pressed() -> void:
 		get_tree().change_scene_to_file("res://Scenes/ScenePrincipale.tscn")
 
 func _on_btn_retour_pressed() -> void:
+	$SongClick.play()
+	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_file("res://Scenes/selection_universite.tscn")
 #endregion

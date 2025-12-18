@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cx8ifjfhyoe5f"]
+[gd_scene load_steps=13 format=3 uid="uid://cx8ifjfhyoe5f"]
 
 [ext_resource type="Script" uid="uid://b2r0brx4jkrfi" path="res://Scenes/selection_universite.gd" id="1_lngea"]
 [ext_resource type="Texture2D" uid="uid://c445k50ljxomi" path="res://Assets/Images/Fonds/FondUniversite.png" id="2_gj3xv"]
@@ -10,6 +10,7 @@
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Scenes/theme_boutonsV1.tres" id="8_gj3xv"]
 [ext_resource type="Theme" uid="uid://c3jaccc01cp3f" path="res://Scenes/PoliceTitres.tres" id="9_gj3xv"]
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Scenes/PoliceLabels.tres" id="10_7ykgc"]
+[ext_resource type="AudioStream" uid="uid://cavyripl2suaf" path="res://Assets/Sounds/Song-Click.mp3" id="11_sgdxr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gj3xv"]
 bg_color = Color(0, 0, 0, 0)
@@ -192,3 +193,6 @@ theme = ExtResource("10_7ykgc")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="SongClick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_sgdxr")

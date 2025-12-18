@@ -125,11 +125,14 @@ func _connecter_effets_bouton(bouton: BaseButton) -> void:
 ## Lance le jeu (Scène de sélection).
 func _on_btn_start_button_down() -> void:
 	# Petit délai pour laisser le temps au son du clic de se jouer
+	$SongClick.play()
 	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_packed(selection_scene)
 
 ## Ouvre la scène des Crédits.
 func _on_btn_credits_pressed() -> void:
+	$SongClick.play()
+	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_file("res://Scenes/Credits.tscn")
 
 ## Affiche le panneau de confirmation "Quitter".

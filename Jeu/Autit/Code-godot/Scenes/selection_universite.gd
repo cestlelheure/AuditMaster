@@ -94,7 +94,7 @@ func _setup_boutons_villes() -> void:
 ## Met à jour les textes et affiche le panneau de description.
 func _on_ville_click(ville_id: String) -> void:
 	choix_temporaire = ville_id
-	
+	$SongClick.play()
 	# Mise à jour des textes depuis le dictionnaire
 	if textes_villes.has(ville_id):
 		lbl_titre.text = textes_villes[ville_id]["titre"]
@@ -131,6 +131,8 @@ func _animer_bouton(btn: Control, echelle_cible: float) -> void:
 ## Valide le choix de la ville et charge les données.
 ## C'est ici que la connexion avec le [QuestionManager] se fait.
 func _on_btn_valider_pressed() -> void:
+	$SongClick.play()
+	await get_tree().create_timer(0.1).timeout
 	if choix_temporaire != "":
 		# Petite animation de sortie
 		var t = create_tween()
@@ -145,5 +147,7 @@ func _on_btn_valider_pressed() -> void:
 		get_tree().change_scene_to_file("res://Scenes/Choix_Personnage.tscn")
 
 func _on_btn_retour_pressed() -> void:
+	$SongClick.play()
+	await get_tree().create_timer(0.1).timeout
 	get_tree().change_scene_to_file("res://Scenes/EcranAccueil.tscn")
 #endregion
