@@ -12,9 +12,8 @@ var data = {
 		
 		# --- TIER 1 : LE SEUL ACCÈS (Début de partie) ---
 		# Requis : Comp 10 / Cred 8. C'est la seule porte d'entrée pour les profils faibles.
-		
 		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 8}, # Accessible au Génie (Cred 8) de justesse
+			"requis": {"competence": 10, "credibilite": 8},
 			"recompense": {"competence": 8, "credibilite": 5},
 			"penalite": {"competence": -3, "credibilite": -3},
 			"description": "Inspection du Sport. [Niveau : Facile] Règles de sécurité pointues. Commencez ici.",
@@ -46,7 +45,7 @@ var data = {
 			]
 		},
 		"orientation": {
-			"requis": {"competence": 10, "credibilite": 12}, # Demande un peu plus de crédibilité que le sport
+			"requis": {"competence": 10, "credibilite": 12}, 
 			"recompense": {"competence": 10, "credibilite": 5},
 			"penalite": {"competence": -3, "credibilite": -3},
 			"description": "Audit des Cursus. [Niveau : Facile] Règles techniques sur les diplômes.",
@@ -213,7 +212,6 @@ var data = {
 		},
 
 		# --- TIER 4 : LE FINAL (Requis 50+) ---
-		# Très difficile à atteindre sans avoir tout réussi avant
 		
 		"infirmerie": {
 			"requis": {"competence": 50, "credibilite": 40},

@@ -6,9 +6,8 @@ var data = {
 	"penalite_qcm": -2, 
 	"batiments": {
 		
-		# --- TIER 1 : ACCESSIBLE À TOUS (Même au Génie avec Cred 8) ---
+		# --- TIER 1 : ACCESSIBLE À TOUS ---
 		"orientation": {
-			# J'ai baissé les requis pour que ce soit la première étape facile
 			"requis": {"competence": 5, "credibilite": 5},
 			"recompense": {"competence": 5, "credibilite": 5},
 			"penalite": {"competence": -2, "credibilite": -2},
@@ -41,9 +40,8 @@ var data = {
 			]
 		},
 		"salle_de_sport": {
-			# Accessible au Génie (Cred 8) de justesse
 			"requis": {"competence": 8, "credibilite": 8},
-			"recompense": {"competence": 5, "credibilite": 8}, # Donne beaucoup de crédibilité pour la suite
+			"recompense": {"competence": 5, "credibilite": 8},
 			"penalite": {"competence": -2, "credibilite": -2},
 			"description": "Audit du Sport. Vérifiez l'équité. [Niveau : Facile]",
 			"questions": [
@@ -74,9 +72,8 @@ var data = {
 			]
 		},
 		
-		# --- TIER 2 : INTERMÉDIAIRE (Nécessite d'avoir réussi le Tier 1) ---
+		# --- TIER 2 : INTERMÉDIAIRE ---
 		"resto_u": {
-			# Devient accessible après avoir fait Sport ou Orientation
 			"requis": {"competence": 15, "credibilite": 15},
 			"recompense": {"competence": 8, "credibilite": 8},
 			"penalite": {"competence": -2, "credibilite": -2},
@@ -207,7 +204,7 @@ var data = {
 			]
 		},
 
-		# --- TIER 4 : LES BOSS (Fin de jeu) ---
+		# --- TIER 4 : LES BOSS ---
 		"batiment_informatique": {
 			"requis": {"competence": 35, "credibilite": 30},
 			"recompense": {"competence": 15, "credibilite": 15},

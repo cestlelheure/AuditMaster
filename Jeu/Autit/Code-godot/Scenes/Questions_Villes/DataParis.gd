@@ -3,18 +3,15 @@ extends Node
 
 # Données pour le niveau MOYEN (Paris)
 # Pénalité QCM = -1.
-
 var data = {
 	"difficulte": "moyen",
 	"penalite_qcm": -1, 
 	"batiments": {
 		
-		# --- TIER 1 : LE DÉMARRAGE (Accessibles à tous) ---
-		# Requis : Competence <= 10, Credibilite <= 8 (Pour le Génie)
-		
+		# --- TIER 1 : LE DÉMARRAGE ---
 		"salle_de_sport": {
-			"requis": {"competence": 10, "credibilite": 7}, # Accessible au Génie (Cred 8)
-			"recompense": {"competence": 8, "credibilite": 8}, # Boost pour la suite
+			"requis": {"competence": 10, "credibilite": 7},
+			"recompense": {"competence": 8, "credibilite": 8},
 			"penalite": {"competence": -2, "credibilite": -2},
 			"description": "Audit des Sportifs. [Niveau : Débutant] Commencez par ici pour obtenir vos premiers points.",
 			"questions": [
@@ -46,7 +43,6 @@ var data = {
 		},
 		
 		# --- TIER 2 : INTERMÉDIAIRE (Requis 15-20) ---
-		# Accessibles après avoir réussi la Salle de Sport
 		
 		"orientation": {
 			"requis": {"competence": 15, "credibilite": 12},
@@ -212,7 +208,7 @@ var data = {
 			]
 		},
 		
-		# --- TIER 4 : EXPERT (Fin de jeu) ---
+		# --- TIER 4 : EXPERT ---
 
 		"service_admin": {
 			"requis": {"competence": 40, "credibilite": 40},

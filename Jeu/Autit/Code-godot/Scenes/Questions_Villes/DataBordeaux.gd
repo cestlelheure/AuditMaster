@@ -7,11 +7,10 @@ var data = {
 	"batiments": {
 		
 		# --- TIER 1 : LES MISSIONS DE DÉPART (Accessibles à tous) ---
-		# Requis très bas (Comp <= 10, Cred <= 8) pour que le Génie puisse entrer.
 		
 		"salle_de_sport": {
-			"requis": {"competence": 8, "credibilite": 5}, # Très facile (Le Génie a 8)
-			"recompense": {"competence": 5, "credibilite": 8}, # Boost la crédibilité pour la suite
+			"requis": {"competence": 8, "credibilite": 5},
+			"recompense": {"competence": 5, "credibilite": 8},
 			"penalite": {"competence": -1, "credibilite": -1},
 			"description": "Inspection du Sport. [Niveau : Débutant] Idéal pour votre première mission. Risque faible.",
 			"questions": [
@@ -42,7 +41,7 @@ var data = {
 			]
 		},
 		"orientation": {
-			"requis": {"competence": 10, "credibilite": 8}, # Accessible de justesse au début
+			"requis": {"competence": 10, "credibilite": 8},
 			"recompense": {"competence": 8, "credibilite": 5},
 			"penalite": {"competence": -1, "credibilite": -1},
 			"description": "Audit du Service Orientation. [Niveau : Facile] Parfait pour gagner de l'expérience rapidement.",
@@ -75,7 +74,6 @@ var data = {
 		},
 
 		# --- TIER 2 : MISSIONS INTERMÉDIAIRES (Requis 15-20) ---
-		# Accessibles après avoir réussi le Tier 1
 
 		"resto_u": {
 			"requis": {"competence": 15, "credibilite": 15},
@@ -174,8 +172,7 @@ var data = {
 			]
 		},
 
-		# --- TIER 3 : LES EXPERTS (Fin de partie) ---
-		
+		# --- TIER 3 : LES BOSS ---
 		"batiment_informatique": {
 			"requis": {"competence": 30, "credibilite": 30},
 			"recompense": {"competence": 15, "credibilite": 15},
