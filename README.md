@@ -69,15 +69,22 @@ Ce simulateur a été conçu pour enseigner :
 
 <div align="center">
 
-| Écran d'accueil | Carte de l'université |
-|:---------------:|:---------------------:|
-| ![Menu Principal](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranAccueil.png) | ![Interface choix Universite](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixUniversite.png) |
-| *Menu principal & Navigation* | *Exploration des bâtiments* |
+| Écran d'accueil |
+|:---------------:|
+| ![Menu d'accuiel](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranAccueil.png) |
+| *Menu principal & Navigation* |
 
-| Choix du Personnage |
-|:--------------:|:-----------:|
-| ![Interface Choix Personnage](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixPersonnage.png) |
-| *Défis de connaissances* | *Suivi des statistiques en temps réel* |
+| Carte de l'université | Choix du Personnage | 
+| :---------------------:| :---------------:|
+| ![Interface choix Universite](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixUniversite.png) | ![Interface Choix Personnage](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranChoixPersonnage.png) |
+| *Exploration des bâtiments* | *Choix d'un personnage* |
+
+| Écran principal | Système de QCM | 
+| :---------------:| :---------------:|
+| ![Ecran principal](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranPricipal.png) | ![Interface QCM](Jeu/Autit/Code-godot/Assets/ScreenReadme/EcranQCM.png) |
+| *Exploration de la carte* | *Prise de décision durant l'audit* |
+
+
 
 </div>
 
