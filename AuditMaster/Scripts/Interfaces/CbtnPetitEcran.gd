@@ -15,7 +15,7 @@ class_name BoutonModeFenetre
 ## - [code]true[/code] (Coché) : Passe le jeu en mode **FENÊTRÉ**.
 ## - [code]false[/code] (Décoché) : Passe le jeu en mode **PLEIN ÉCRAN**.
 func _on_toggled(toggled_on: bool) -> void:
-	if toggled_on == true:
+	if toggled_on == false:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)

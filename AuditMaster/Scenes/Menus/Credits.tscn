@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dk4ragvbm7vpq"]
+[gd_scene load_steps=10 format=3 uid="uid://dk4ragvbm7vpq"]
 
 [ext_resource type="Script" uid="uid://bqdekdg7d2g0v" path="res://Scripts/Menus/Credits.gd" id="1_bktca"]
 [ext_resource type="Texture2D" uid="uid://dy26ptp8gufro" path="res://Assets/Images/Fonds/FondAccueil.png" id="2_tqkf6"]
@@ -6,19 +6,26 @@
 [ext_resource type="Theme" uid="uid://dhniia3rjjbwk" path="res://Assets/Styles/PoliceLabels.tres" id="4_u4td2"]
 [ext_resource type="Theme" uid="uid://bvky3gxt2haha" path="res://Assets/Styles/theme_boutonsV1.tres" id="5_po7rp"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bktca"]
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 0.8901961)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
 [sub_resource type="Animation" id="Animation_7xmno"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("..:position")
+tracks/0/path = NodePath("../..:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 10.1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(6, 627), Vector2(6, -1841)]
+"values": [Vector2(6, 627)]
 }
 
 [sub_resource type="Animation" id="Animation_xbebw"]
@@ -27,14 +34,14 @@ length = 20.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("..:position")
+tracks/0/path = NodePath("../..:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 20),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(109.5, 600), Vector2(110, -1660)]
+"values": [Vector2(40.5, 647), Vector2(40.5, -1727)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uy3b0"]
@@ -64,16 +71,18 @@ expand_mode = 3
 
 [node name="VBoxCredits" type="VBoxContainer" parent="Fond"]
 layout_mode = 1
-anchors_preset = 13
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
+anchor_bottom = 0.5
 offset_left = -574.5
-offset_top = 627.0
+offset_top = 303.0
 offset_right = 505.5
-offset_bottom = 2508.0
+offset_bottom = 2671.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
 
 [node name="Logo2" type="TextureRect" parent="Fond/VBoxCredits"]
 custom_minimum_size = Vector2(800, 650)
@@ -82,12 +91,27 @@ texture = ExtResource("3_a2kxq")
 expand_mode = 1
 stretch_mode = 2
 
-[node name="lblCredits" type="Label" parent="Fond/VBoxCredits"]
-custom_minimum_size = Vector2(950, 0)
+[node name="Panel" type="Panel" parent="Fond/VBoxCredits"]
+custom_minimum_size = Vector2(1000, 1060)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bktca")
+
+[node name="lblCredits" type="Label" parent="Fond/VBoxCredits/Panel"]
+custom_minimum_size = Vector2(950, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -475.0
+offset_top = -483.0
+offset_right = 475.0
+offset_bottom = 483.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 0
 theme = ExtResource("4_u4td2")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
 text = "Développé par  l'équipe Fork Games
 
@@ -110,10 +134,9 @@ Merci à la communauté Godot
 et à toute les vidéos sur youtube"
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Animation" type="AnimationPlayer" parent="Fond/VBoxCredits"]
-root_node = NodePath("../lblCredits")
+root_node = NodePath("../Panel/lblCredits")
 libraries = {
 &"": SubResource("AnimationLibrary_uy3b0")
 }

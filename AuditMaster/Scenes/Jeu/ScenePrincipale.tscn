@@ -238,10 +238,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -623.0
-offset_top = 116.0
-offset_right = -23.0
-offset_bottom = 466.0
+offset_left = -642.0
+offset_top = 72.0
+offset_right = -4.0
+offset_bottom = 510.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7s5k2")
@@ -250,13 +250,34 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_7s5k2")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 112.0
+offset_bottom = 285.0
 grow_horizontal = 2
 theme = ExtResource("16_0slpq")
-theme_override_font_sizes/font_size = 50
-text = "Bulle d'aide"
+theme_override_font_sizes/font_size = 11
+text = "GUIDE DE SURVIE DE L'AUDITEUR
+VOTRE MISSION
+
+1. EXPLORATION
+• Inspectez et validez tous les bâtiments du campus pour remporter la victoire.
+
+2. VOS RESSOURCES
+• Compétence : Votre expertise technique.
+• Crédibilité : Votre diplomatie et influence.
+Ces deux stats sont vos \"clés\" pour ouvrir les portes. Augmentez-les en réussissant des audits !
+
+3. RÈGLES D'ENGAGEMENT
+• Vérifiez les Coûts : Cliquez sur un lieu pour voir ses pré-requis.
+• ATTENTION : Si vous tentez d'entrer sans le niveau requis, l'accès sera REFUSÉ. Vous perdrez des ressources et de la Vie.
+• QCM : Une bonne réponse augmente vos stats. Une erreur vous coûte de la Vie.
+
+4. GAME OVER
+La partie est terminée si :
+- Vous n'avez plus de Cœurs.
+- Vous n'avez plus assez de ressources pour entrer nulle part.
+Bonne chance !"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="btnRetour" type="Button" parent="FondSceneP/MainBtns/btnHelp/PanelAide"]
 layout_mode = 1
@@ -265,14 +286,12 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -113.0
-offset_top = -102.0
-offset_right = 113.0
-offset_bottom = -10.0
+offset_left = -75.0
+offset_top = -30.0
+offset_right = 75.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("15_ekg1f")
-theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = ExtResource("17_23voo")
 theme_override_styles/pressed = ExtResource("18_atfpd")
 theme_override_styles/hover = ExtResource("17_23voo")
@@ -287,7 +306,6 @@ theme_override_font_sizes/font_size = 20
 text = "OPTIONS"
 
 [node name="PanelOptions" type="Panel" parent="FondSceneP/MainBtns/btnOptions"]
-visible = false
 custom_minimum_size = Vector2(600, 350)
 layout_mode = 1
 anchors_preset = -1
@@ -322,10 +340,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -113.0
-offset_top = -102.0
-offset_right = 113.0
-offset_bottom = -10.0
+offset_left = -75.0
+offset_top = -70.0
+offset_right = 75.0
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("15_ekg1f")
@@ -375,7 +393,8 @@ theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = ExtResource("17_23voo")
 theme_override_styles/pressed = ExtResource("18_atfpd")
 theme_override_styles/hover = ExtResource("17_23voo")
-text = "Petit écran"
+button_pressed = true
+text = "Grand écran"
 alignment = 1
 script = ExtResource("20_a25l0")
 
