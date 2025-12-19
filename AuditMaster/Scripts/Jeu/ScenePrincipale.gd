@@ -136,7 +136,7 @@ func _ready() -> void:
 	_update_progress_logic()
 	_update_visuel_boutons(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
 	_update_labels_stats(PlayerStats.competence, PlayerStats.credibilite, PlayerStats.points_de_vie)
-	lbl_ville.text = QuestionManager.ville_choisie
+	lbl_ville.text = QuestionManager.ville_choisie.to_upper()
 	# Gestion du tutoriel (Première fois uniquement)
 	if has_node("PanelTuto/BtnSuivant"):
 		if not btn_tuto.pressed.is_connected(_on_tuto_suivant_pressed):
