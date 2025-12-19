@@ -95,6 +95,7 @@ script = ExtResource("1_0cwun")
 
 [node name="MusiqueJeu" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_xpous")
+autoplay = true
 bus = &"AmbiantMusic"
 parameters/looping = true
 
