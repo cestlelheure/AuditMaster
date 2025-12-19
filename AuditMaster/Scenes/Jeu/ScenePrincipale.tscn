@@ -934,5 +934,3 @@ text = "Suivant"
 [connection signal="pressed" from="FondSceneP/MainBtns/btnToMenu/PanelQuitter/HBoxContainer/btnOui" to="." method="_on_btn_quitter_oui_pressed"]
 [connection signal="pressed" from="DescAudit/HBoxBtnsDescriptionAudit/btnRetourEcranP" to="." method="reset_affichage"]
 [connection signal="pressed" from="DescAudit/HBoxBtnsDescriptionAudit/btnGoQCM" to="." method="_on_btn_go_qcm_pressed"]
-[connection signal="pressed" from="QCM/HBoxBtnsQCM/btnRetourQCM" to="." method="reset_affichage"]
-[connection signal="pressed" from="QCM/HBoxBtnsQCM/btnValiderQCM" to="." method="_on_btn_valider_final_pressed"]
